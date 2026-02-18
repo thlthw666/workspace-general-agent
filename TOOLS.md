@@ -1,0 +1,86 @@
+# TOOLS.md - Local Notes
+
+Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
+
+## What Goes Here
+
+Things like:
+
+- Camera names and locations
+- SSH hosts and aliases
+- Preferred voices for TTS
+- Speaker/room names
+- Device nicknames
+- Anything environment-specific
+
+## Examples
+
+```markdown
+### Cameras
+
+- living-room → Main area, 180° wide angle
+- front-door → Entrance, motion-triggered
+
+### SSH
+
+- home-server → 192.168.1.100, user: admin
+
+### TTS
+
+- Preferred voice: "Nova" (warm, slightly British)
+- Default speaker: Kitchen HomePod
+```
+
+## Why Separate?
+
+Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
+
+---
+Add whatever helps you do your job. This is your cheat sheet.
+
+---
+
+## 🔧 已配置工具
+
+### Tavily AI 搜索引擎
+
+**API Key**: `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`  
+**API URL**: `https://api.tavily.com`  
+**技能路径**: `skills/tavily-search/`
+
+**使用方式**:
+```bash
+# 命令行搜索
+python3 skills/tavily-search/search.py "搜索内容" --max-results 5
+
+# Python API
+from skills.tavily_search import tavily_search
+results = tavily_search("搜索内容")
+```
+
+**环境变量**:
+```bash
+export TAVILY_API_KEY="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"
+export TAVILY_BASE_URL="https://api.tavily.com"
+```
+
+**搜索优先级**: Tavily > web_fetch > browser
+
+---
+
+## 🔍 搜索策略
+
+| 场景 | 推荐工具 | 原因 |
+|------|---------|------|
+| 结构化信息/新闻 | **Tavily** | AI优化的摘要，结构化结果 |
+| 简单静态页面 | web_fetch | 直接获取，速度快 |
+| 复杂动态页面 | browser | 需要渲染和交互 |
+| 实时数据 | Tavily | 最新信息聚合 |
+
+---
+
+## 📝 记忆管理工具
+
+- **Memory Optimizer**: `skills/memory-optimizer/` - 记忆压缩优化
+- **OpenClaw Mem**: `skills/openclaw-mem/` - Session-first 记忆策展
+- **Memory System Integration**: `skills/memory-system-integration/` - 三层记忆管理整合
