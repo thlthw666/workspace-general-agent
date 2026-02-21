@@ -1,3 +1,4 @@
+tags: [memory, flush, operations]
 # Flush History
 
 | 时间 | 上下文占用 | 触发级别 | 原因 | 动作 |

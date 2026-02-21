@@ -1,3 +1,4 @@
+tags: [memory, research, wechat]
 # 《曾国藩的12条人生准则》1234认知分析卡片
 
 ## 基础信息
