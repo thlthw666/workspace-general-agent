@@ -37,6 +37,13 @@ def _unique_paths(paths):
         yield Path(rp)
 
 
+def _discover_workspaces():
+    base = Path.home() / '.openclaw'
+    if not base.exists():
+        return []
+    return sorted([p for p in base.glob('workspace*') if p.is_dir()])
+
+
 def resolve_workspace() -> Path:
     env_workspace = os.environ.get('OPENCLAW_WORKSPACE')
     script_workspace = Path(__file__).resolve().parents[2]
@@ -47,12 +54,27 @@ def resolve_workspace() -> Path:
         script_workspace,
         cwd,
         cwd.parent,
+        *_discover_workspaces(),
         DEFAULT_WORKSPACE,
     ]))
 
-    for candidate in candidates:
-        if _is_workspace(candidate):
-            return candidate
+    valid = [candidate for candidate in candidates if _is_workspace(candidate)]
+    if valid:
+        def _rank(path: Path):
+            memory_dir = path / 'memory'
+            today_file = memory_dir / f"{datetime.now().strftime('%Y-%m-%d')}.md"
+            try:
+                latest_mtime = max((f.stat().st_mtime for f in memory_dir.glob('20*.md')), default=0)
+            except Exception:
+                latest_mtime = 0
+            return (
+                1 if today_file.exists() else 0,
+                1 if (path / 'AGENTS.md').exists() else 0,
+                int(latest_mtime),
+                1 if path != DEFAULT_WORKSPACE else 0,
+            )
+
+        return max(valid, key=_rank)
 
     return Path(env_workspace).expanduser().resolve() if env_workspace else DEFAULT_WORKSPACE
 
