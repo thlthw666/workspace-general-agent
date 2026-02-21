@@ -42,6 +42,25 @@ Add whatever helps you do your job. This is your cheat sheet.
 
 ## 🔧 已配置工具
 
+### Context7 MCP（全代理可用）
+
+**安装方式**: `mcporter`（home scope）  
+**配置文件**: `/root/.mcporter/mcporter.json`  
+**服务名**: `context7`  
+**启动命令**: `npx -y @upstash/context7-mcp`
+
+**快速调用**:
+```bash
+# 查看 Context7 可用工具
+mcporter list context7 --schema
+
+# 先解析库 ID
+mcporter call context7.resolve-library-id query="我要查 Next.js App Router" libraryName="next.js"
+
+# 再查文档
+mcporter call context7.query-docs libraryId="/vercel/next.js" query="App Router 中如何处理服务端数据获取"
+```
+
 ### Tavily AI 搜索引擎
 
 **API Key**: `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`  
