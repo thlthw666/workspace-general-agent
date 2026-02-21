@@ -10,3 +10,4 @@ tags: [memory, flush, operations]
 | 2026-02-21 18:06 +08 | 94% (189k/200k) | Emergency (>85%) | 心跳巡检触发应急阈值 | 完成全量检查并写入应急摘要，避免上下文压缩丢失 |
 | 2026-02-21 22:04 +08 | 72% (145k/200k) | Active (>70%) | 心跳巡检触发主动 Flush 阈值 | 写入本轮巡检与状态摘要到 `memory/2026-02-21.md`；执行 `scripts/trigger.py` 并确认 `status=ok` |
 | 2026-02-21 22:34 +08 | 74% (148k/200k) | Active (>70%) | 心跳巡检触发主动 Flush 阈值 | 写入本轮巡检与状态摘要到 `memory/2026-02-21.md`；执行 `scripts/trigger.py` 并确认 `status=ok` |
+| 2026-02-21 23:34 +08 | 74% (149k/200k) | Active (>70%) | 心跳巡检触发主动 Flush 阈值 | 写入本轮巡检与状态摘要到 `memory/2026-02-21.md`；执行 `scripts/trigger.py` 并确认 `status=ok` |
