@@ -47,7 +47,7 @@ Add whatever helps you do your job. This is your cheat sheet.
 **安装方式**: `mcporter`（home scope）  
 **配置文件**: `/root/.mcporter/mcporter.json`  
 **服务名**: `context7`  
-**启动命令**: `npx -y @upstash/context7-mcp`
+**启动命令**: `context7-mcp`（由 `npm -g @upstash/context7-mcp` 安装）
 
 **快速调用**:
 ```bash
