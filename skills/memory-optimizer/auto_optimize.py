@@ -44,14 +44,21 @@ def _discover_workspaces():
 
 def resolve_workspace() -> Path:
     env_workspace = os.environ.get('OPENCLAW_WORKSPACE')
+    env_path = Path(env_workspace).expanduser().resolve() if env_workspace else None
     script_workspace = Path(__file__).resolve().parents[2]
     cwd = Path.cwd()
 
+    # 1) 显式指定优先（避免多工作区下漂移）
+    if env_path and _is_workspace(env_path):
+        return env_path
+
+    # 2) 本地执行上下文优先（脚本所在工作区 / 当前目录）
+    for candidate in _unique_paths([script_workspace, cwd, cwd.parent]):
+        if _is_workspace(candidate):
+            return candidate
+
+    # 3) 无明确上下文时，再按质量与活跃度选择
     candidates = list(_unique_paths([
-        env_workspace,
-        script_workspace,
-        cwd,
-        cwd.parent,
         *_discover_workspaces(),
         DEFAULT_WORKSPACE,
     ]))
@@ -74,7 +81,7 @@ def resolve_workspace() -> Path:
 
         return max(valid, key=_rank)
 
-    return Path(env_workspace).expanduser().resolve() if env_workspace else DEFAULT_WORKSPACE
+    return env_path if env_path else DEFAULT_WORKSPACE
 
 
 WORKSPACE = resolve_workspace()
