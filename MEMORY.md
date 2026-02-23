@@ -89,3 +89,8 @@ _这是一份活的文档。随着每次互动而更新。_
 4. 默认落盘目录固定为：`https://tanghailin.feishu.cn/drive/folder/DJ9WfQRWulkwIxdeUqqcKDvunDb`（folder_token: `DJ9WfQRWulkwIxdeUqqcKDvunDb`）
 5. 若写入目录报 403，先提示用户给机器人补充该目录访问权限，再执行写入
 
+
+## 时间基准（永久）
+- TIMEZONE_BASELINE_LOCK_2026-02-23
+- 自 2026-02-23 起，所有时间相关表达、计划、截止时间、日报日期、定时任务解释，统一以北京时间（Asia/Shanghai，UTC+8）为唯一基准。
+- 如外部数据源使用其他时区，必须先转换为北京时间再输出。
