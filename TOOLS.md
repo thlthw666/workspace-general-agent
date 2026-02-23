@@ -103,3 +103,10 @@ export TAVILY_BASE_URL="https://api.tavily.com"
 - **Memory Optimizer**: `skills/memory-optimizer/` - 记忆压缩优化
 - **OpenClaw Mem**: `skills/openclaw-mem/` - Session-first 记忆策展
 - **Memory System Integration**: `skills/memory-system-integration/` - 三层记忆管理整合
+
+### Feishu 默认云文档目录（用户指定）
+
+- folder_token: `DJ9WfQRWulkwIxdeUqqcKDvunDb`
+- 链接: `https://tanghailin.feishu.cn/drive/folder/DJ9WfQRWulkwIxdeUqqcKDvunDb`
+- 约定: 后续新生成的飞书云文档优先写入此目录
+- 注意: 需确保该目录已对机器人可见（当前检查返回 403）

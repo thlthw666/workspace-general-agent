@@ -86,4 +86,6 @@ _这是一份活的文档。随着每次互动而更新。_
 1. 用 `feishu_doc` 的 `create` action 创建文档
 2. 用 `write` 或 `append` action 写入内容（注意飞书不支持 Markdown 表格，需转为列表格式）
 3. 将文档链接返回给用户
+4. 默认落盘目录固定为：`https://tanghailin.feishu.cn/drive/folder/DJ9WfQRWulkwIxdeUqqcKDvunDb`（folder_token: `DJ9WfQRWulkwIxdeUqqcKDvunDb`）
+5. 若写入目录报 403，先提示用户给机器人补充该目录访问权限，再执行写入
 
