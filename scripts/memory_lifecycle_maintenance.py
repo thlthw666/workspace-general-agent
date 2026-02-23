@@ -227,6 +227,22 @@ def patch_agents_md(workspace: Path) -> bool:
     return True
 
 
+def write_shared_pointer(memory_dir: Path) -> None:
+    """在每个 workspace 的 memory 下写入共享层指针，保证现有检索链路可发现 shared-memory。"""
+    pointer = memory_dir / "shared-memory-pointer.md"
+    content = f"""tags: [memory, shared, lifecycle:P1]
+lifecycle: P1
+
+# Shared Memory Pointer
+
+- Shared path: `{SHARED_DIR}`
+- Index file: `{SHARED_DIR / '.abstract'}`
+- Rule: 跨 Agent 的稳定结论写入 shared-memory；原始私密上下文保留在各自本地 memory。
+- Compatibility: 现有 `memory_search` 默认只检索当前 workspace 的 `memory/*.md`，因此保留本指针文件用于可发现性。
+"""
+    pointer.write_text(content, encoding="utf-8")
+
+
 def process_workspace(workspace: Path, archive_days: int, do_archive: bool) -> Dict[str, int]:
     memory_dir = workspace / "memory"
     memory_dir.mkdir(exist_ok=True)
@@ -265,6 +281,7 @@ def process_workspace(workspace: Path, archive_days: int, do_archive: bool) -> D
 
     entries.sort(key=lambda x: x[0], reverse=False)
     write_memory_abstract(memory_dir, entries)
+    write_shared_pointer(memory_dir)
 
     return {
         "scanned": scanned,
