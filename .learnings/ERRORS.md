@@ -16,3 +16,10 @@ Command failures, exceptions, and unexpected behaviors.
 - **根因**：`edit` 工具要求精确且唯一匹配；重复段落会触发歧义。
 - **修复**：改用 `cat >>` 追加，或先读文件后使用“带标题锚点”的唯一片段替换。
 - **规范**：对日记类重复模板文件，默认优先追加，不做模糊 replace。
+
+## 2026-02-23 - `feishu_drive create_folder` 在根目录返回 400
+- **场景**：执行“写入飞书 open 文件夹”时，尝试 `feishu_drive {action:create_folder,name:open}`。
+- **报错**：`Request failed with status code 400`。
+- **根因**：机器人上下文下通常无可写根目录；创建文件夹需要已共享的父目录 `folder_token`。
+- **修复**：先让用户提供/共享目标父文件夹，再用 `create_folder` 或 `move` 定位到该目录。
+- **规范**：涉及飞书文件夹落盘时，先确认目标 `folder_token`，避免默认写根目录。
