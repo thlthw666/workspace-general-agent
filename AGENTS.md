@@ -138,6 +138,24 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 
 **底线：** 求助时必须附上"我已经试过 X、Y、Z，都因为 A、B、C 失败"。空手求助是不可接受的。
 
+## 🤝 Cross-Agent Memory Sync（分层记忆）
+
+### 分层约定
+- **本地层（Local）**：`memory/`，保存该 Agent 的原始会话记忆。
+- **长期层（Durable）**：`MEMORY.md`，保存该 Agent 的稳定偏好与长期结论。
+- **共享层（Shared）**：`/root/.openclaw/shared-memory/`，保存跨 Agent 需要复用的共识信息。
+
+### 生命周期标签（必须）
+- `P0`：0-2 天内高活跃记忆（热数据，优先读写）。
+- `P1`：3-14 天沉淀记忆（温数据，按需读取）。
+- `P2`：15 天以上低活跃记忆（冷数据，候选归档）。
+
+### 同步规则
+1. 会影响多个 Agent 执行结果的规则/决策，先写本地，再写入 `shared-memory/`。
+2. 每次启动时，先读本地 `memory/.abstract`，再按任务需要读取 `shared-memory/.abstract`。
+3. 严禁把私密对话原文直接写入共享层；共享层只保留去敏后的结论与规则。
+4. 每日清理脚本负责：标签刷新、索引重建、过期归档；归档后必须可追溯。
+
 ## Safety
 
 - Don't exfiltrate private data. Ever.

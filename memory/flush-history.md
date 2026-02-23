@@ -1,4 +1,5 @@
-tags: [memory, flush, operations]
+tags: [memory, flush, operations, lifecycle:P0]
+lifecycle: P0
 # Flush History
 
 | 时间 | 上下文占用 | 触发级别 | 原因 | 动作 |
