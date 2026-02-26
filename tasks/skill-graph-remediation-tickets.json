@@ -1,0 +1,185 @@
+[
+  {
+    "ticket_id": "SGR-self-improvement",
+    "skill": "self-improvement",
+    "status": "open",
+    "priority": "P1",
+    "severity": "critical",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-02-26T03:00:10+08:00",
+    "occurrences": 1,
+    "lines": 651,
+    "bytes": 19770,
+    "issues": [
+      "SKILL.md 行数 651 超过阈值 400",
+      "SKILL.md 体积 19770B 超过阈值 16384B",
+      "3 个碎片文件缺少 YAML frontmatter",
+      "3 个碎片的 description 质量不达标（占位符或机械截取）"
+    ],
+    "suggestions": [
+      "需要碎片化拆分：将详细内容移到 references/ 目录",
+      "为碎片文件添加 YAML description，提升 agent 路由精度",
+      "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+    ],
+    "default_actions": [
+      "确认是否存在重复技能；若重复，保留一份并删除冗余副本。",
+      "执行 fragmenter 拆分超长 SKILL.md 到 references/。",
+      "补齐 references/* 的 YAML frontmatter + description（语义化一句话）。",
+      "执行 validator 验证索引表、碎片覆盖和 YAML 完整性。"
+    ],
+    "possible_duplicate_with": [
+      "self-improving-agent"
+    ],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "notes": ""
+  },
+  {
+    "ticket_id": "SGR-self-improving-agent",
+    "skill": "self-improving-agent",
+    "status": "open",
+    "priority": "P1",
+    "severity": "critical",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-02-26T03:00:10+08:00",
+    "occurrences": 1,
+    "lines": 651,
+    "bytes": 19770,
+    "issues": [
+      "SKILL.md 行数 651 超过阈值 400",
+      "SKILL.md 体积 19770B 超过阈值 16384B",
+      "3 个碎片文件缺少 YAML frontmatter",
+      "3 个碎片的 description 质量不达标（占位符或机械截取）"
+    ],
+    "suggestions": [
+      "需要碎片化拆分：将详细内容移到 references/ 目录",
+      "为碎片文件添加 YAML description，提升 agent 路由精度",
+      "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+    ],
+    "default_actions": [
+      "确认是否存在重复技能；若重复，保留一份并删除冗余副本。",
+      "执行 fragmenter 拆分超长 SKILL.md 到 references/。",
+      "补齐 references/* 的 YAML frontmatter + description（语义化一句话）。",
+      "执行 validator 验证索引表、碎片覆盖和 YAML 完整性。"
+    ],
+    "possible_duplicate_with": [
+      "self-improvement"
+    ],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "notes": ""
+  },
+  {
+    "ticket_id": "SGR-agent-browser-clawdbot",
+    "skill": "agent-browser-clawdbot",
+    "status": "open",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-02-26T03:00:10+08:00",
+    "occurrences": 1,
+    "lines": 206,
+    "bytes": 5548,
+    "issues": [
+      "SKILL.md 行数 206 超过警告阈值 200",
+      "大文件但没有 references/ 目录"
+    ],
+    "suggestions": [
+      "建议碎片化：将示例和详细说明移到 references/",
+      "创建 references/ 目录并拆分内容"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "notes": ""
+  },
+  {
+    "ticket_id": "SGR-knowbster",
+    "skill": "knowbster",
+    "status": "open",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-02-26T03:00:10+08:00",
+    "occurrences": 1,
+    "lines": 307,
+    "bytes": 8792,
+    "issues": [
+      "SKILL.md 行数 307 超过警告阈值 200",
+      "SKILL.md 体积 8792B 超过警告阈值 8192B",
+      "大文件但没有 references/ 目录"
+    ],
+    "suggestions": [
+      "建议碎片化：将示例和详细说明移到 references/",
+      "创建 references/ 目录并拆分内容"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "notes": ""
+  },
+  {
+    "ticket_id": "SGR-memory-optimizer",
+    "skill": "memory-optimizer",
+    "status": "open",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-02-26T03:00:10+08:00",
+    "occurrences": 1,
+    "lines": 249,
+    "bytes": 5051,
+    "issues": [
+      "SKILL.md 行数 249 超过警告阈值 200",
+      "大文件但没有 references/ 目录"
+    ],
+    "suggestions": [
+      "建议碎片化：将示例和详细说明移到 references/",
+      "创建 references/ 目录并拆分内容"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "notes": ""
+  },
+  {
+    "ticket_id": "SGR-openclaw-mem",
+    "skill": "openclaw-mem",
+    "status": "open",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-02-26T03:00:10+08:00",
+    "occurrences": 1,
+    "lines": 215,
+    "bytes": 4401,
+    "issues": [
+      "SKILL.md 行数 215 超过警告阈值 200",
+      "大文件但没有 references/ 目录"
+    ],
+    "suggestions": [
+      "建议碎片化：将示例和详细说明移到 references/",
+      "创建 references/ 目录并拆分内容"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "notes": ""
+  }
+]

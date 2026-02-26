@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenClaw Skill Graph Auto Remediation Ticket Sync
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/.openclaw/workspace-general-agent
+ExecStart=/usr/bin/python3 /root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py
+StandardOutput=append:/root/.openclaw/workspace-general-agent/logs/skill-graph-remediation.log
+StandardError=append:/root/.openclaw/workspace-general-agent/logs/skill-graph-remediation.log
+
+[Install]
+WantedBy=multi-user.target

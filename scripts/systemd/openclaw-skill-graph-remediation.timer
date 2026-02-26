@@ -1,0 +1,10 @@
+[Unit]
+Description=Run OpenClaw Skill Graph Remediation Ticket Sync Daily
+
+[Timer]
+OnCalendar=*-*-* 03:12:00
+Persistent=true
+Unit=openclaw-skill-graph-remediation.service
+
+[Install]
+WantedBy=timers.target

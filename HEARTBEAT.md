@@ -163,6 +163,9 @@ grep -r "^tags:" memory/ | wc -l
   - `skills/memory-optimizer/` 目录存在
   - `analyze.py` 和 `optimize.py` 可执行
 - [ ] 检查 cron 任务是否正常运行（如有配置）
+- [ ] 检查 Skill-Graph 自动整改工单链路
+  - `openclaw-skill-graph-remediation.timer` 为 active/waiting
+  - `logs/skill-graph-remediation.log` 最近写入 < 26h
 - [ ] 检查日志文件大小（> 10MB 需清理）
 
 **命令示例**:
@@ -174,6 +177,10 @@ test -x skills/memory-optimizer/optimize.py && echo "optimize.py OK"
 
 # 检查 cron 任务
 openclaw cron list
+
+# 检查 skill-graph 自动整改 timer + 日志
+systemctl status openclaw-skill-graph-remediation.timer --no-pager | sed -n '1,20p'
+stat logs/skill-graph-remediation.log | grep Modify
 
 # 检查日志大小
 find . -name "*.log" -size +10M -ls
