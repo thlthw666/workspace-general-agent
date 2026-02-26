@@ -2,7 +2,7 @@
   {
     "ticket_id": "SGR-self-improvement",
     "skill": "self-improvement",
-    "status": "open",
+    "status": "resolved-auto",
     "priority": "P1",
     "severity": "critical",
     "owner": "",
@@ -32,7 +32,8 @@
       "self-improving-agent"
     ],
     "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
-    "notes": ""
+    "notes": "",
+    "resolved_at": "2026-02-26T21:26:17+08:00"
   },
   {
     "ticket_id": "SGR-self-improving-agent",
@@ -42,8 +43,8 @@
     "severity": "critical",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T03:00:10+08:00",
-    "occurrences": 1,
+    "last_seen": "2026-02-26T21:26:17+08:00",
+    "occurrences": 2,
     "lines": 651,
     "bytes": 19770,
     "issues": [
@@ -63,10 +64,8 @@
       "补齐 references/* 的 YAML frontmatter + description（语义化一句话）。",
       "执行 validator 验证索引表、碎片覆盖和 YAML 完整性。"
     ],
-    "possible_duplicate_with": [
-      "self-improvement"
-    ],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
     "notes": ""
   },
   {
@@ -77,8 +76,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T03:00:10+08:00",
-    "occurrences": 1,
+    "last_seen": "2026-02-26T21:26:17+08:00",
+    "occurrences": 2,
     "lines": 206,
     "bytes": 5548,
     "issues": [
@@ -94,7 +93,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
     "notes": ""
   },
   {
@@ -105,8 +104,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T03:00:10+08:00",
-    "occurrences": 1,
+    "last_seen": "2026-02-26T21:26:17+08:00",
+    "occurrences": 2,
     "lines": 307,
     "bytes": 8792,
     "issues": [
@@ -123,7 +122,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
     "notes": ""
   },
   {
@@ -134,8 +133,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T03:00:10+08:00",
-    "occurrences": 1,
+    "last_seen": "2026-02-26T21:26:17+08:00",
+    "occurrences": 2,
     "lines": 249,
     "bytes": 5051,
     "issues": [
@@ -151,7 +150,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
     "notes": ""
   },
   {
@@ -162,8 +161,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T03:00:10+08:00",
-    "occurrences": 1,
+    "last_seen": "2026-02-26T21:26:17+08:00",
+    "occurrences": 2,
     "lines": 215,
     "bytes": 4401,
     "issues": [
@@ -179,7 +178,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_030010.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
     "notes": ""
   }
 ]
