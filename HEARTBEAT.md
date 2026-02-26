@@ -11,19 +11,27 @@
 
 **执行条件**: 每次 Heartbeat
 
-- [ ] 检查 `trigger.py` 上次运行状态
-- [ ] 查看 `logs/trigger.log` 是否有异常
-- [ ] 确认触发条件是否满足（文件变动、阈值等）
-- [ ] 如需手动触发，执行: `python3 scripts/trigger.py`
+- [ ] 检查 systemd 定时器 `openclaw-trigger.timer` 是否 active（自动每 30 分钟触发）
+- [ ] 查看 `logs/trigger.log` 最新时间戳是否延迟 > 35 分钟
+- [ ] 若定时器异常：先重启 timer，再验证一次 service 手动跑通
+- [ ] 仅在异常时手动补触发：`python3 scripts/trigger.py`
 
 **命令示例**:
 ```bash
-# 检查触发器状态
+# 1) 检查定时器状态（应为 active/waiting）
+systemctl status openclaw-trigger.timer --no-pager | sed -n '1,40p'
+
+# 2) 检查最近触发日志
 ls -la logs/trigger.log 2>/dev/null || echo "无触发日志"
 tail -20 logs/trigger.log 2>/dev/null
 
-# 手动运行触发器
-cd /home/node/.openclaw/workspace && python3 scripts/trigger.py
+# 3) 异常修复（定时器停掉/日志滞后）
+sudo systemctl daemon-reload
+sudo systemctl enable --now openclaw-trigger.timer
+sudo systemctl start openclaw-trigger.service
+
+# 4) 手动补触发（仅异常时）
+cd /root/.openclaw/workspace-general-agent && python3 scripts/trigger.py
 ```
 
 ---
@@ -293,5 +301,6 @@ ls -la AGENTS.md USER.md SOUL.md 2>/dev/null
 
 | 日期 | 操作 | 说明 |
 |------|------|------|
-| $(date +%Y-%m-%d) | 创建 | 初始化 HEARTBEAT.md |
+| 2026-02-16 | 创建 | 初始化 HEARTBEAT.md |
 | 2026-02-16 | 更新 | 添加智能触发、MEMORY.md 自动更新、跨代理同步检查项 |
+| 2026-02-26 | 更新 | 智能触发链路切换为 systemd timer（openclaw-trigger.timer），并修正手动命令路径到 `/root/.openclaw/workspace-general-agent` |
