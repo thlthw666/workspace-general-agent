@@ -30,3 +30,5 @@ lifecycle: P0
 - 助手: 完成触发器/上下文/记忆巡检；trigger.timer active，trigger.log延迟<1分钟，context=65%（未达flush阈值），memory质量良好。
 
 - 2026-02-27 20:00 Heartbeat轮：用户触发心跳检查；已核验trigger/remediation定时器、日志时效、MEMORY结构、今日记忆、memory-optimizer分析与优化，未发现异常（上下文66%，未触发>70% flush）。
+
+[2026-02-27 20:31:06 CST] 用户: Heartbeat巡检请求。助理: 已完成HEARTBEAT高优先+中优先检查，触发器/定时器/记忆维护/cron均正常，无需告警，返回HEARTBEAT_OK。
