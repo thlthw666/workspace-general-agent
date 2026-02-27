@@ -21,3 +21,51 @@ lifecycle: P0
 | 2026-02-22 03:04 +08 | 81% (162k/200k) | Active (>70%) | 心跳巡检触发主动 Flush 阈值 | 写入本轮巡检与状态摘要到 `memory/2026-02-22.md`；执行 `scripts/trigger.py` |
 | 2026-02-22 03:34 +08 | 82% (164k/200k) | Active (>70%) | 心跳巡检触发主动 Flush 阈值 | 写入本轮巡检与状态摘要到 `memory/2026-02-22.md`；执行 `scripts/trigger.py` |
 | 2026-02-22 15:25 +08:00 | 93% (186k/200k) | Emergency (>85%) | 心跳巡检触发应急阈值 | 立即执行应急落盘：记录技能分析结论、飞书文档链接与待确认安装动作；手动执行 `python3 scripts/trigger.py`（输出 `trigger memory=today:2026-02-22.md`）恢复触发日志写入 |
+- [2026-02-25 22:02 +0800] Active Flush（context=73%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：cron 排查结论（20:50任务投递失败已修复并启用 bestEffort）、本轮 heartbeat 巡检结果（trigger ok / memory analyze+optimize / cron 全绿）
+  - 行动：写入 daily memory + working-buffer，避免后续压缩丢上下文
+- [2026-02-25 22:32 +0800] Active Flush（context=75%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检结果（trigger手动触发后ok、cron全ok、memory质量良好无需优化）
+  - 行动：更新 daily memory 与 working-buffer，防止后续上下文压缩丢信息
+- [2026-02-25 23:02 +0800] Active Flush（context=76%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 23:01 status=ok、memory analyze=质量良好无需优化、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，维持可恢复上下文
+- [2026-02-25 23:32 +0800] Active Flush（context=78%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 23:31 status=ok、memory analyze=质量良好无需优化、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，防止高上下文丢失关键状态
+- [2026-02-26 00:02 +0800] Active Flush（context=79%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：跨日 heartbeat 巡检结果（新建今日记忆文件、trigger 00:02 status=ok、memory analyze=质量良好无需优化、cron 全部 ok）
+  - 行动：写入 2026-02-26 daily memory 与 working-buffer，防止上下文压缩丢状态
+- [2026-02-26 00:32 +0800] Active Flush（context=81%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 00:31 status=ok、memory analyze=质量良好无需优化、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，降低上下文压缩风险
+- [2026-02-26 01:02 +0800] Active Flush（context=82%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 01:01 status=ok、memory analyze=质量良好无需优化、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，防止高上下文阶段信息丢失
+- [2026-02-26 01:31 +0800] Active Flush（context=83%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 01:31 status=ok、memory analyze 后执行 optimize、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，持续防止高上下文阶段信息丢失
+- [2026-02-26 02:02 +0800] Active Flush（context=83%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 02:01 status=ok、memory analyze 后执行 optimize、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，维持高上下文下的可恢复性
+- [2026-02-26 02:32 +0800] Active Flush（context=84%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 02:31 status=ok、memory analyze 后执行 optimize、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，保障高上下文可恢复
+- [2026-02-26 03:02 +0800] Active Flush（context=84%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（trigger 03:01 status=ok、memory analyze 后执行 optimize、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，维持高上下文阶段可恢复性
+- [2026-02-26 03:32 +0800] Active Flush（context=81%）
+  - 触发原因：session_status 超过 70%
+  - 已落盘：heartbeat巡检（2026-02-26T03:31:12+08:00 status=ok memory=today:2026-02-26.md、memory analyze 后执行 optimize、cron 全部 ok）
+  - 行动：更新 daily memory 与 working-buffer，维持可恢复上下文
