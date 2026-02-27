@@ -20,3 +20,4 @@ lifecycle: P0
 - 用户：触发心跳巡检（要求按 HEARTBEAT.md 执行，若无异常回复 HEARTBEAT_OK）。
 - 执行：检查 trigger.timer active=1；trigger.log 延迟 7 秒；context 64%（<70% 无需 flush）；MEMORY.md 结构正常；今日记忆存在；memory-optimizer 分析建议无需优化；30天前候选=0。
 - 回复：HEARTBEAT_OK。
+2026-02-27 17:00:40 | user: Heartbeat poll at 2026-02-27 17:00 | assistant: completed heartbeat checks, all core timers/memory health normal, no alert required
