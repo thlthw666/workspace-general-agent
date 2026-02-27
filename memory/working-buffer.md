@@ -21,3 +21,5 @@ lifecycle: P0
 - 执行：检查 trigger.timer active=1；trigger.log 延迟 7 秒；context 64%（<70% 无需 flush）；MEMORY.md 结构正常；今日记忆存在；memory-optimizer 分析建议无需优化；30天前候选=0。
 - 回复：HEARTBEAT_OK。
 2026-02-27 17:00:40 | user: Heartbeat poll at 2026-02-27 17:00 | assistant: completed heartbeat checks, all core timers/memory health normal, no alert required
+[2026-02-27 17:30:17 CST] USER(heartbeat): 执行 HEARTBEAT.md 巡检。
+[2026-02-27 17:30:17 CST] ASSISTANT: 已检查 trigger.timer/trigger.log、session context、MEMORY 结构、今日 memory 与 memory-optimizer；均正常，无需告警。
