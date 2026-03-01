@@ -37,3 +37,4 @@ lifecycle: P0
 - 用户：Heartbeat巡检请求（09:52）。
 - 助手：完成 HEARTBEAT.md 全量巡检；未发现异常项（全部正常）；进入 working-buffer 记录模式（context 62%）。
 
+- [2026-03-01 11:03 +0800] 用户：Heartbeat巡检请求。助手：完成 HEARTBEAT.md 全量巡检；发现上下文 80% 触发主动 Flush（已写 flush-history + daily memory）；其余检查项正常，准备回复 HEARTBEAT_OK。

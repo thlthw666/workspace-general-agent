@@ -1,5 +1,5 @@
-tags: [memory, flush, operations, lifecycle:P0]
-lifecycle: P0
+tags: [memory, flush, operations, lifecycle:P1]
+lifecycle: P1
 # Flush History
 
 | 时间 | 上下文占用 | 触发级别 | 原因 | 动作 |
@@ -69,3 +69,4 @@ lifecycle: P0
   - 触发原因：session_status 超过 70%
   - 已落盘：heartbeat巡检（2026-02-26T03:31:12+08:00 status=ok memory=today:2026-02-26.md、memory analyze 后执行 optimize、cron 全部 ok）
   - 行动：更新 daily memory 与 working-buffer，维持可恢复上下文
+- [2026-03-01 11:03 +0800] Active Flush：session_status 上下文 80%（>70%阈值）。已执行关键信息落盘（heartbeat 巡检结果、系统状态、下一步策略）并更新 working-buffer。
