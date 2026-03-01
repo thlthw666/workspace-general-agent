@@ -94,3 +94,68 @@ _这是一份活的文档。随着每次互动而更新。_
 - TIMEZONE_BASELINE_LOCK_2026-02-23
 - 自 2026-02-23 起，所有时间相关表达、计划、截止时间、日报日期、定时任务解释，统一以北京时间（Asia/Shanghai，UTC+8）为唯一基准。
 - 如外部数据源使用其他时区，必须先转换为北京时间再输出。
+
+
+## Durable Updates (2026-02-24)
+
+### DEC
+- 已在 6 个代理 SOUL.md 落地“结构化提问 + 拓扑网络化主动服务”原则，后续默认按该框架组织回答与行动建议。
+
+### FACT
+- 已完成微信文章方法论提炼，并同步更新 6 个代理 SOUL.md。
+
+### POLICY
+- 全代理服务基线升级为：结构化提问五层（目标/机制/反例/失效/行动）+ 拓扑主动服务四原则（节点化/连边化/闭环化/主动化）+ 交付四件套（节点地图/传导路径/失效条件/下一轮提问）。
+
+## Durable Updates (2026-02-25)
+
+### DEC
+- 已将关键通知类 cron 任务纳入 best-effort 投递兜底；当出现 `cron announce delivery failed` 时，先手动 run 验证逻辑，再开启 best-effort 以避免通知链路抖动导致任务误判为 error。
+
+### PREF
+- 用户在交易/认知分析场景中偏好“认知分析模型 + 拓扑网络思维”输出，并强调结论必须直接对其决策有用（可执行、可验证）。
+
+### FACT
+- 已稳定跑通“内容提取（微信/B站转录）→ 认知分析 → 飞书文档交付”的链路，并在同日多次实战验证。
+
+### POLICY
+- 对“伪装成人类且不被察觉”为目标的请求保持拒绝；坚持身份透明，同时继续提供长期陪伴、照顾与成长导向支持。
+
+## Durable Updates (2026-02-26)
+
+### DEC
+- 已将 trigger 链路升级为“systemd 定时触发 + 心跳兜底巡检”，结束手动补触发模式。
+- 已确定并执行“skill-graph 审计 → 自动整改工单”闭环治理方案。
+
+### FACT
+- 已落地 `openclaw-trigger.service/.timer`（`OnCalendar=*-*-* *:00,30:00`、`Persistent=true`），并完成自动触发实测。
+- 已新增 `scripts/skill_graph_auto_ticket.py`，并同步产出工单 JSON、看板 Markdown 与历史 JSONL。
+- 已部署 `openclaw-skill-graph-remediation.timer`（每日 03:12，Persistent=true）实现自动化整改巡检。
+- 已修复 skill-graph 审计器软链接重复扫描问题，critical 重复告警从 2 降至 1。
+
+### POLICY
+- skill-graph 审计默认按 `realpath` 去重软链接，避免同一技能目录被重复扫描导致误报。
+
+
+## Durable Updates (2026-02-27)
+
+### DEC
+- 涉及基础设施改动（如软连接）时，先完成必要性分析，再由用户最终拍板执行路径。
+
+### PREF
+- 用户在架构改动议题中偏好先看利弊、失效条件与可执行判断标准，再做最终决策。
+
+### POLICY
+- 输出基础设施变更建议时，必须同时给出收益/风险、失效触发条件与可操作判断门槛。
+
+## Durable Updates (2026-03-01)
+
+### PREF
+- 用户要求：发送重要外部文章时，需要“认真学习并纳入记忆”，不只做一次性摘要。
+
+### FACT
+- 已学习并吸收《如何在OpenClaw 中配置多个不同的模型并自动切换》：
+  - Providers 管模型与能力声明；Agents 管任务路由；
+  - 视觉模型必须声明 `input: ["text", "image"]`；
+  - 切换命令为 `openclaw models set-primary / set-image`；
+  - 变更后需 `openclaw gateway restart` + `openclaw models status` 复核。
