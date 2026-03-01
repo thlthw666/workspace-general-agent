@@ -22,3 +22,5 @@ lifecycle: P0
 - [2026-03-01 18:12 +0800] HEARTBEAT紧急Flush：trigger/memory/system/cron检查均正常；context=89%，已执行紧急落盘。
 - [2026-03-01 21:40 +0800] USER(heartbeat): 要求按 HEARTBEAT.md 执行巡检并在无异常时 HEARTBEAT_OK。
 - [2026-03-01 21:40 +0800] ASSISTANT(summary): 完成trigger/memory/context/optimizer/health巡检；context=84%已主动flush并记录；其余指标正常。
+- [2026-03-01 21:42 +0800] USER(heartbeat): 按 HEARTBEAT.md 巡检并在无事项时 HEARTBEAT_OK。
+- [2026-03-01 21:42 +0800] ASSISTANT(summary): trigger.timer active、trigger.log 12m、MEMORY结构正常、today memory/optimized存在、analyze后已optimize；context=82%已主动flush记录。

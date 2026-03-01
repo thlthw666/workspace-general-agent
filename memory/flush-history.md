@@ -86,3 +86,4 @@ lifecycle: P1
 - 2026-03-01 17:41 +0800 | context=88% | trigger=紧急Flush阈值(>85%) | action=落盘本轮心跳关键结论到daily+working-buffer，后续输出保持告警级摘要
 - 2026-03-01 18:12 +0800 | context=89% | trigger=紧急Flush阈值(>85%) | action=写入本轮巡检摘要到daily+working-buffer，提示高上下文风险
 - [2026-03-01 21:40 +0800] Active Flush: session context 84% (>70%). Heartbeat巡检触发；已落盘关键状态（trigger/log/memory/optimizer/health），并更新working-buffer。
+- 2026-03-01 21:42 +0800 | context=82% | trigger=heartbeat | action=active_flush | notes=已完成本轮关键状态落盘（trigger/memory/optimizer/health），并更新 working-buffer。
