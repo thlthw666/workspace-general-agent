@@ -84,3 +84,4 @@ lifecycle: P1
 - 2026-03-01 16:41 +0800 | context=87% | trigger=紧急Flush阈值(>85%) | action=执行紧急上下文摘要落盘（daily+working-buffer），后续回答压缩到告警级摘要
 - 2026-03-01 17:11 +0800 | context=88% | trigger=紧急Flush阈值(>85%) | action=写入本轮心跳关键摘要到daily+working-buffer，后续回复压缩
 - 2026-03-01 17:41 +0800 | context=88% | trigger=紧急Flush阈值(>85%) | action=落盘本轮心跳关键结论到daily+working-buffer，后续输出保持告警级摘要
+- 2026-03-01 18:12 +0800 | context=89% | trigger=紧急Flush阈值(>85%) | action=写入本轮巡检摘要到daily+working-buffer，提示高上下文风险
