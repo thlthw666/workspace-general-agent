@@ -24,3 +24,4 @@ lifecycle: P0
 - [2026-03-01 21:40 +0800] ASSISTANT(summary): 完成trigger/memory/context/optimizer/health巡检；context=84%已主动flush并记录；其余指标正常。
 - [2026-03-01 21:42 +0800] USER(heartbeat): 按 HEARTBEAT.md 巡检并在无事项时 HEARTBEAT_OK。
 - [2026-03-01 21:42 +0800] ASSISTANT(summary): trigger.timer active、trigger.log 12m、MEMORY结构正常、today memory/optimized存在、analyze后已optimize；context=82%已主动flush记录。
+- [2026-03-01 21:50 +0800] 用户触发Heartbeat；已完成清单巡检。关键结论：trigger链路正常、上下文81%已主动flush、发现2条SEM cron为error待排障。

@@ -87,3 +87,4 @@ lifecycle: P1
 - 2026-03-01 18:12 +0800 | context=89% | trigger=紧急Flush阈值(>85%) | action=写入本轮巡检摘要到daily+working-buffer，提示高上下文风险
 - [2026-03-01 21:40 +0800] Active Flush: session context 84% (>70%). Heartbeat巡检触发；已落盘关键状态（trigger/log/memory/optimizer/health），并更新working-buffer。
 - 2026-03-01 21:42 +0800 | context=82% | trigger=heartbeat | action=active_flush | notes=已完成本轮关键状态落盘（trigger/memory/optimizer/health），并更新 working-buffer。
+- 2026-03-01 21:50 +0800 | context=81% | trigger=heartbeat | action=active_flush | notes=按 HEARTBEAT 清单完成巡检并落盘；发现两条 cron（SEM-每日高价值经验写回、SEM-每周深度对齐与缝合）状态为 error，需后续排障。
