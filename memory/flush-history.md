@@ -81,3 +81,4 @@ lifecycle: P1
 - 2026-03-01 15:11 +0800 | context=78% | trigger=主动Flush阈值(>=70%) | action=记录本轮心跳结论到daily+working-buffer
 - 2026-03-01 15:41 +0800 | context=82% | trigger=主动Flush阈值(>=70%) | action=写入本轮巡检结论到daily+working-buffer
 - 2026-03-01 16:11 +0800 | context=84% | trigger=主动Flush阈值(>=70%) | action=写入本轮心跳巡检结论到daily+working-buffer
+- 2026-03-01 16:41 +0800 | context=87% | trigger=紧急Flush阈值(>85%) | action=执行紧急上下文摘要落盘（daily+working-buffer），后续回答压缩到告警级摘要
