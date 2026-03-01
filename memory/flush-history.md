@@ -75,3 +75,4 @@ lifecycle: P1
 - 2026-03-01 12:11 +0800 | context=82% | trigger=heartbeat | action=active_flush | notes=已将本轮关键状态写入 daily memory，并更新 working-buffer，避免后续上下文压缩丢失。
 - 2026-03-01 12:42 +0800 | context=84% | trigger=主动Flush阈值(>70%) | action=记录本轮关键上下文到daily+working-buffer，继续压缩输出
 - 2026-03-01 13:11 +0800 | context=85% | trigger=主动Flush阈值(>=70%) | action=记录本轮心跳关键结论到daily+working-buffer
+- 2026-03-01 13:41 +0800 | context=86% | trigger=主动Flush阈值(>=70%) | action=写入心跳巡检结论到daily+working-buffer，压缩输出并提示高上下文风险
