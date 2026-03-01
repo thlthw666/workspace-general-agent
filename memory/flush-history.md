@@ -73,3 +73,4 @@ lifecycle: P1
 - [2026-03-01 11:28 +0800] 主动Flush（阈值触发）：session_status context=80%（>70%）。已执行：记录关键状态、更新 working-buffer、继续启用高频写盘。
 - [2026-03-01 11:41 +0800] Context 82% (>70%)，执行主动 Flush：写入当轮关键结论到 memory/2026-03-01.md，并更新 working-buffer。
 - 2026-03-01 12:11 +0800 | context=82% | trigger=heartbeat | action=active_flush | notes=已将本轮关键状态写入 daily memory，并更新 working-buffer，避免后续上下文压缩丢失。
+- 2026-03-01 12:42 +0800 | context=84% | trigger=主动Flush阈值(>70%) | action=记录本轮关键上下文到daily+working-buffer，继续压缩输出
