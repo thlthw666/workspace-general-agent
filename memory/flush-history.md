@@ -71,3 +71,4 @@ lifecycle: P1
   - 行动：更新 daily memory 与 working-buffer，维持可恢复上下文
 - [2026-03-01 11:03 +0800] Active Flush：session_status 上下文 80%（>70%阈值）。已执行关键信息落盘（heartbeat 巡检结果、系统状态、下一步策略）并更新 working-buffer。
 - [2026-03-01 11:28 +0800] 主动Flush（阈值触发）：session_status context=80%（>70%）。已执行：记录关键状态、更新 working-buffer、继续启用高频写盘。
+- [2026-03-01 11:41 +0800] Context 82% (>70%)，执行主动 Flush：写入当轮关键结论到 memory/2026-03-01.md，并更新 working-buffer。
