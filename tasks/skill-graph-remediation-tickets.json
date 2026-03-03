@@ -36,39 +36,6 @@
     "resolved_at": "2026-02-26T21:26:17+08:00"
   },
   {
-    "ticket_id": "SGR-self-improving-agent",
-    "skill": "self-improving-agent",
-    "status": "open",
-    "priority": "P1",
-    "severity": "critical",
-    "owner": "",
-    "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T21:26:17+08:00",
-    "occurrences": 2,
-    "lines": 651,
-    "bytes": 19770,
-    "issues": [
-      "SKILL.md 行数 651 超过阈值 400",
-      "SKILL.md 体积 19770B 超过阈值 16384B",
-      "3 个碎片文件缺少 YAML frontmatter",
-      "3 个碎片的 description 质量不达标（占位符或机械截取）"
-    ],
-    "suggestions": [
-      "需要碎片化拆分：将详细内容移到 references/ 目录",
-      "为碎片文件添加 YAML description，提升 agent 路由精度",
-      "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
-    ],
-    "default_actions": [
-      "确认是否存在重复技能；若重复，保留一份并删除冗余副本。",
-      "执行 fragmenter 拆分超长 SKILL.md 到 references/。",
-      "补齐 references/* 的 YAML frontmatter + description（语义化一句话）。",
-      "执行 validator 验证索引表、碎片覆盖和 YAML 完整性。"
-    ],
-    "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
-    "notes": ""
-  },
-  {
     "ticket_id": "SGR-agent-browser-clawdbot",
     "skill": "agent-browser-clawdbot",
     "status": "open",
@@ -76,8 +43,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T21:26:17+08:00",
-    "occurrences": 2,
+    "last_seen": "2026-03-03T22:18:33+08:00",
+    "occurrences": 8,
     "lines": 206,
     "bytes": 5548,
     "issues": [
@@ -93,7 +60,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221833.json",
     "notes": ""
   },
   {
@@ -104,8 +71,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T21:26:17+08:00",
-    "occurrences": 2,
+    "last_seen": "2026-03-03T22:18:33+08:00",
+    "occurrences": 8,
     "lines": 307,
     "bytes": 8792,
     "issues": [
@@ -122,7 +89,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221833.json",
     "notes": ""
   },
   {
@@ -133,8 +100,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T21:26:17+08:00",
-    "occurrences": 2,
+    "last_seen": "2026-03-03T22:18:33+08:00",
+    "occurrences": 8,
     "lines": 249,
     "bytes": 5051,
     "issues": [
@@ -150,7 +117,7 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221833.json",
     "notes": ""
   },
   {
@@ -161,8 +128,8 @@
     "severity": "warning",
     "owner": "",
     "first_seen": "2026-02-26T03:00:10+08:00",
-    "last_seen": "2026-02-26T21:26:17+08:00",
-    "occurrences": 2,
+    "last_seen": "2026-03-03T22:18:33+08:00",
+    "occurrences": 8,
     "lines": 215,
     "bytes": 4401,
     "issues": [
@@ -178,7 +145,88 @@
       "补充索引表（文档/描述/何时读取），减少全量加载。"
     ],
     "possible_duplicate_with": [],
-    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-02-26_212617.json",
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221833.json",
     "notes": ""
+  },
+  {
+    "ticket_id": "SGR-proactive-agent",
+    "skill": "proactive-agent",
+    "status": "resolved-auto",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-03-03T03:00:08+08:00",
+    "last_seen": "2026-03-03T22:16:14+08:00",
+    "occurrences": 2,
+    "lines": 55,
+    "bytes": 4379,
+    "issues": [
+      "29 个碎片的 description 质量不达标（占位符或机械截取）"
+    ],
+    "suggestions": [
+      "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221614.json",
+    "notes": "",
+    "resolved_at": "2026-03-03T22:18:33+08:00"
+  },
+  {
+    "ticket_id": "SGR-self-improving-agent",
+    "skill": "self-improving-agent",
+    "status": "resolved-auto",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-02-26T03:00:10+08:00",
+    "last_seen": "2026-03-03T22:16:14+08:00",
+    "occurrences": 7,
+    "lines": 45,
+    "bytes": 3651,
+    "issues": [
+      "19 个碎片的 description 质量不达标（占位符或机械截取）"
+    ],
+    "suggestions": [
+      "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221614.json",
+    "notes": "",
+    "resolved_at": "2026-03-03T22:18:33+08:00"
+  },
+  {
+    "ticket_id": "SGR-trading-agents-cn",
+    "skill": "trading-agents-cn",
+    "status": "resolved-auto",
+    "priority": "P2",
+    "severity": "warning",
+    "owner": "",
+    "first_seen": "2026-03-03T03:00:08+08:00",
+    "last_seen": "2026-03-03T22:16:14+08:00",
+    "occurrences": 2,
+    "lines": 32,
+    "bytes": 3483,
+    "issues": [
+      "7 个碎片的 description 质量不达标（占位符或机械截取）"
+    ],
+    "suggestions": [
+      "用 agent 润色碎片 description，确保是语义提炼的一句话总结"
+    ],
+    "default_actions": [
+      "创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。",
+      "补充索引表（文档/描述/何时读取），减少全量加载。"
+    ],
+    "possible_duplicate_with": [],
+    "last_report": "/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-03_221614.json",
+    "notes": "",
+    "resolved_at": "2026-03-03T22:18:33+08:00"
   }
 ]
