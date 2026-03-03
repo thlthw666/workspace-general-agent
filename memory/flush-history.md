@@ -89,3 +89,8 @@ lifecycle: P0
 - 2026-03-01 21:42 +0800 | context=82% | trigger=heartbeat | action=active_flush | notes=已完成本轮关键状态落盘（trigger/memory/optimizer/health），并更新 working-buffer。
 - 2026-03-01 21:50 +0800 | context=81% | trigger=heartbeat | action=active_flush | notes=按 HEARTBEAT 清单完成巡检并落盘；发现两条 cron（SEM-每日高价值经验写回、SEM-每周深度对齐与缝合）状态为 error，需后续排障。
 - 2026-03-03 02:32:06 +0800 | context=70% | action=active_flush | reason=heartbeat上下文达到70%，执行关键信息落盘与会话摘要写入
+## 2026-03-03 23:23:10 CST
+- 触发来源：heartbeat 上下文巡检
+- 上下文使用率：70%
+- 行动：执行主动 Flush（落盘关键状态 + 工作缓冲追加）
+- 结果：完成，无需用户介入
