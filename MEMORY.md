@@ -153,9 +153,46 @@ _这是一份活的文档。随着每次互动而更新。_
 ### PREF
 - 用户要求：发送重要外部文章时，需要“认真学习并纳入记忆”，不只做一次性摘要。
 
+### DEC
+- 已停用并删除 `kimi-proxy-keepalive` 定时活动；后续不再维护 Kimi 保活链路。
+- Grok 相关检索链路已切换到新可用资源，并将 deep-research 默认首选模型统一为 `grok-4.1-fast`。
+- grok-search 已做稳定性加固：模型映射与降级、鉴权失败快速失败、`--dry-run` 与 `--list-models` 校验链路。
+
 ### FACT
+- 当前 qiniu `/models` 返回中暂无 grok 模型；当 qiniu 通道不可用时，需走已验证可用的备用模型/引擎。
+- deep-research `--engine grok` 已实测可返回结果（ok=true，results=3）。
 - 已学习并吸收《如何在OpenClaw 中配置多个不同的模型并自动切换》：
   - Providers 管模型与能力声明；Agents 管任务路由；
   - 视觉模型必须声明 `input: ["text", "image"]`；
   - 切换命令为 `openclaw models set-primary / set-image`；
   - 变更后需 `openclaw gateway restart` + `openclaw models status` 复核。
+
+
+## Durable Updates (2026-03-02)
+
+### DEC
+- cron 任务 `1b98dd25-9643-4c30-bc3f-3d58419ee0a1` 从 `tech-explorer-agent` 切换到 `general-agent`。
+- 模型固定为 `sub2api/gpt-5.3-codex`（避免原 provider 抖动 + 工具调用不稳定）。
+
+### FACT
+- 已完成 warning 清零（validator 26 -> 0）：
+- validator 从“错误 5”降至“错误 0”。
+- validator 26 -> 0
+
+### POLICY
+- 结论：`Bash/Read/Glob` 缺失导致的“无法执行”已解除，当前阻塞点是 validator 规则错误（非执行环境问题）。
+- 任务消息改为强制 `exec` 真执行 auditor/validator，并要求失败时返回错误摘要。
+
+## Durable Updates (2026-03-03)
+
+### FACT
+- 已完成 `proactive-agent`、`self-improving-agent`、`trading-agents-cn` 三项技能债碎片化改造；auditor 结果 `critical=0`（36 技能：healthy=29 / warning=7 / critical=0）。
+
+
+## Durable Updates (2026-03-04)
+
+### PREF
+- 用户继续强调：重要外部文章需要“认真学习 + 深度分析 + 可落地借鉴”，不是一次性摘要。
+
+### FACT
+- 已完成对 AReaL v1.0 相关文章的深度研读，并交付飞书分析文档（聚焦协议层接入、异步 RL 闭环、奖励工程与发布治理）。
