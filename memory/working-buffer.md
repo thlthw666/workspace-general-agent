@@ -1,3 +1,6 @@
+tags: [memory, lifecycle:P0]
+lifecycle: P0
+
 # Working Buffer
 
 ## Round - 2026-03-04 02:01 CST
@@ -7,3 +10,4 @@
 ## Round - 2026-03-04 02:31 CST
 - 用户：Heartbeat 轮询，按 HEARTBEAT.md 严格执行；无异常则 HEARTBEAT_OK。
 - 助手：完成定时器/日志/上下文/MEMORY/memory-optimizer/质量与系统健康巡检；结果均正常，无需告警。
+- [2026-03-05 22:26 CST] 用户发起 Heartbeat 轮询；已检查 trigger.timer=active、trigger.log 延迟约27分钟、今日 memory 存在、memory-optimizer 可执行；无异常，回复 HEARTBEAT_OK。
