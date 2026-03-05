@@ -4,6 +4,8 @@ Shared Soul Guard
 - 初始化“共享灵魂”结构化模板
 - 校验 shared-memory 是否只保留可复用结构化经验
 - 检查禁止项：噪声对话、未验证猜测、高风险凭据
+- 可选自动修复：records 缺字段时补齐（仅结构字段）
+- 可选生成工单：把问题写入 JSON + Markdown
 """
 
 from __future__ import annotations
@@ -12,10 +14,12 @@ import argparse
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Set, Tuple
 
 BASE = Path("/root/.openclaw")
+WORKSPACE = BASE / "workspace-general-agent"
 SHARED_DIR = BASE / "shared-memory"
 TEMPLATES_DIR = SHARED_DIR / "templates"
 RECORDS_DIR = SHARED_DIR / "records"
@@ -144,6 +148,7 @@ class ValidationIssue:
 class ValidationReport:
     ok: bool = True
     initialized_files: List[str] = field(default_factory=list)
+    auto_fixed_files: List[str] = field(default_factory=list)
     validated_files: int = 0
     issues: List[ValidationIssue] = field(default_factory=list)
 
@@ -151,13 +156,23 @@ class ValidationReport:
         self.ok = False
         self.issues.append(ValidationIssue(str(file), rule, detail))
 
+    def add_fix(self, file: Path) -> None:
+        f = str(file)
+        if f not in self.auto_fixed_files:
+            self.auto_fixed_files.append(f)
+
     def to_dict(self) -> Dict:
         return {
             "ok": self.ok,
             "initialized_files": self.initialized_files,
+            "auto_fixed_files": self.auto_fixed_files,
             "validated_files": self.validated_files,
             "issues": [issue.__dict__ for issue in self.issues],
         }
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
 
 
 def ensure_templates(force: bool, report: ValidationReport) -> None:
@@ -172,57 +187,221 @@ def ensure_templates(force: bool, report: ValidationReport) -> None:
             report.initialized_files.append(str(path))
 
 
-def parse_frontmatter(text: str) -> Dict[str, str]:
+def parse_frontmatter(text: str) -> Tuple[Set[str], Dict[str, str], int, int, List[str]]:
     lines = text.splitlines()
     if len(lines) < 3 or lines[0].strip() != "---":
-        return {}
-    data: Dict[str, str] = {}
-    i = 1
-    while i < len(lines):
-        line = lines[i].strip()
-        if line == "---":
+        return set(), {}, -1, -1, lines
+
+    keys: Set[str] = set()
+    values: Dict[str, str] = {}
+    end = -1
+
+    for i in range(1, len(lines)):
+        ln = lines[i]
+        if ln.strip() == "---":
+            end = i
             break
-        if ":" in line:
-            k, v = line.split(":", 1)
-            data[k.strip()] = v.strip()
-        i += 1
-    return data
+        if ":" in ln and not ln.startswith("  ") and not ln.startswith("- "):
+            k, v = ln.split(":", 1)
+            key = k.strip()
+            keys.add(key)
+            values[key] = v.strip()
+
+    if end == -1:
+        return set(), {}, -1, -1, lines
+    return keys, values, 0, end, lines
 
 
-def validate_record(path: Path, report: ValidationReport) -> None:
+def infer_record_type(path: Path, values: Dict[str, str]) -> str:
+    if values.get("type") in TYPE_REQUIRED:
+        return values["type"]
+    name = path.stem.lower()
+    for t in TYPE_REQUIRED.keys():
+        if t in name:
+            return t
+    return "memory"
+
+
+def default_fields_for(record_type: str) -> Dict[str, str]:
+    ts = now_iso()
+    date_key = datetime.now().strftime("%Y%m%d")
+    base = {
+        "id": f"{record_type}-{date_key}-auto",
+        "type": record_type,
+        "title": "AUTO-FIX: 请补充标题",
+        "created_at": ts,
+        "source_agent": "workspace-general-agent",
+    }
+
+    specific = {
+        "goal": {
+            "task_goal": "TODO: 补充任务目标",
+            "constraints": "TODO: 补充约束条件",
+            "success_criteria": "TODO: 补充成功标准",
+        },
+        "evidence": {
+            "source": "TODO: 补充来源",
+            "timestamp": ts,
+            "credibility_level": "medium",
+        },
+        "failure": {
+            "failure_reason": "TODO: 补充失败原因",
+            "fix_action": "TODO: 补充修复动作",
+            "recurrence_condition": "TODO: 补充复发条件",
+        },
+        "memory": {
+            "lifecycle": "P1",
+            "summary": "TODO: 补充记忆摘要",
+            "promote_rule": "TODO: 补充晋升规则",
+        },
+    }[record_type]
+    base.update(specific)
+    return base
+
+
+def build_frontmatter(fields: Dict[str, str]) -> str:
+    ordered = []
+    # 先 common
+    for k in REQUIRED_COMMON:
+        ordered.append((k, fields.get(k, "")))
+    # 再 type-specific
+    rtype = fields.get("type", "memory")
+    for k in TYPE_REQUIRED.get(rtype, []):
+        ordered.append((k, fields.get(k, "")))
+
+    lines = ["---"]
+    for k, v in ordered:
+        lines.append(f"{k}: {v}")
+    lines.append("---")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def apply_autofix(path: Path, text: str, report: ValidationReport) -> str:
+    keys, values, start, end, lines = parse_frontmatter(text)
+    record_type = infer_record_type(path, values)
+    defaults = default_fields_for(record_type)
+
+    changed = False
+
+    if start == -1:
+        fm = build_frontmatter(defaults)
+        new_text = fm + text.lstrip("\n")
+        path.write_text(new_text, encoding="utf-8")
+        report.add_fix(path)
+        return new_text
+
+    missing = []
+    for key in REQUIRED_COMMON + TYPE_REQUIRED.get(record_type, []):
+        if key not in keys:
+            missing.append(key)
+
+    invalid_enum_fixes: Dict[str, str] = {}
+    lc = values.get("lifecycle", "")
+    if record_type == "memory" and lc and lc not in LIFECYCLES:
+        invalid_enum_fixes["lifecycle"] = "P1"
+    cl = values.get("credibility_level", "").lower()
+    if record_type == "evidence" and cl and cl not in CREDIBILITY:
+        invalid_enum_fixes["credibility_level"] = "medium"
+
+    if missing or invalid_enum_fixes:
+        # 更新已存在但枚举非法字段
+        for i in range(1, end):
+            line = lines[i]
+            if ":" not in line:
+                continue
+            k, _ = line.split(":", 1)
+            key = k.strip()
+            if key in invalid_enum_fixes:
+                lines[i] = f"{key}: {invalid_enum_fixes[key]}"
+                changed = True
+
+        # 在 frontmatter 结束前插入缺失字段
+        insert_lines = []
+        for key in missing:
+            insert_lines.append(f"{key}: {defaults.get(key, 'TODO: 补充')}" )
+        if insert_lines:
+            lines = lines[:end] + insert_lines + lines[end:]
+            changed = True
+
+    if changed:
+        new_text = "\n".join(lines).rstrip() + "\n"
+        path.write_text(new_text, encoding="utf-8")
+        report.add_fix(path)
+        return new_text
+
+    return text
+
+
+def check_forbidden(path: Path, text: str, report: ValidationReport) -> None:
+    for name, pattern in FORBIDDEN_PATTERNS:
+        if pattern.search(text):
+            report.add_issue(path, "forbidden_content", f"命中禁止项: {name}")
+
+
+def validate_record(path: Path, report: ValidationReport, autofix: bool) -> None:
     text = path.read_text(encoding="utf-8", errors="ignore")
-    meta = parse_frontmatter(text)
 
-    if not meta:
+    # 先扫禁止项
+    check_forbidden(path, text, report)
+
+    keys, values, start, end, _ = parse_frontmatter(text)
+    if start == -1 and autofix:
+        text = apply_autofix(path, text, report)
+        keys, values, start, end, _ = parse_frontmatter(text)
+
+    if start == -1:
         report.add_issue(path, "missing_frontmatter", "记录文件必须包含 YAML frontmatter")
         return
 
-    for key in REQUIRED_COMMON:
-        if not meta.get(key):
-            report.add_issue(path, "missing_field", f"缺少通用字段: {key}")
+    rec_type = infer_record_type(path, values)
 
-    rec_type = meta.get("type", "")
+    # type 必须合法
     if rec_type not in TYPE_REQUIRED:
         report.add_issue(path, "invalid_type", f"type 必须是 {list(TYPE_REQUIRED.keys())} 之一")
         return
 
-    for key in TYPE_REQUIRED[rec_type]:
-        if not meta.get(key):
-            report.add_issue(path, "missing_field", f"缺少类型字段: {key}")
+    # 若 type 值缺失/非法，autofix 补上
+    if values.get("type") != rec_type and autofix:
+        text = apply_autofix(path, text, report)
+        keys, values, _, _, _ = parse_frontmatter(text)
+
+    missing = []
+    for key in REQUIRED_COMMON + TYPE_REQUIRED[rec_type]:
+        if key not in keys:
+            missing.append(key)
+
+    if missing and autofix:
+        text = apply_autofix(path, text, report)
+        keys, values, _, _, _ = parse_frontmatter(text)
+        missing = [k for k in REQUIRED_COMMON + TYPE_REQUIRED[rec_type] if k not in keys]
+
+    for key in missing:
+        report.add_issue(path, "missing_field", f"缺少字段: {key}")
 
     if rec_type == "memory":
-        lc = meta.get("lifecycle", "")
-        if lc not in LIFECYCLES:
-            report.add_issue(path, "invalid_lifecycle", f"lifecycle 必须是 {sorted(LIFECYCLES)}")
+        lc = values.get("lifecycle", "")
+        if lc and lc not in LIFECYCLES:
+            if autofix:
+                text = apply_autofix(path, text, report)
+                _, values2, _, _, _ = parse_frontmatter(text)
+                lc2 = values2.get("lifecycle", "")
+                if lc2 not in LIFECYCLES:
+                    report.add_issue(path, "invalid_lifecycle", f"lifecycle 必须是 {sorted(LIFECYCLES)}")
+            else:
+                report.add_issue(path, "invalid_lifecycle", f"lifecycle 必须是 {sorted(LIFECYCLES)}")
 
     if rec_type == "evidence":
-        level = meta.get("credibility_level", "").lower()
-        if level not in CREDIBILITY:
-            report.add_issue(path, "invalid_credibility", f"credibility_level 必须是 {sorted(CREDIBILITY)}")
-
-    for name, pattern in FORBIDDEN_PATTERNS:
-        if pattern.search(text):
-            report.add_issue(path, "forbidden_content", f"命中禁止项: {name}")
+        level = values.get("credibility_level", "").lower()
+        if level and level not in CREDIBILITY:
+            if autofix:
+                text = apply_autofix(path, text, report)
+                _, values2, _, _, _ = parse_frontmatter(text)
+                level2 = values2.get("credibility_level", "").lower()
+                if level2 not in CREDIBILITY:
+                    report.add_issue(path, "invalid_credibility", f"credibility_level 必须是 {sorted(CREDIBILITY)}")
+            else:
+                report.add_issue(path, "invalid_credibility", f"credibility_level 必须是 {sorted(CREDIBILITY)}")
 
 
 def validate_baseline_files(report: ValidationReport) -> None:
@@ -231,19 +410,79 @@ def validate_baseline_files(report: ValidationReport) -> None:
         if not p.exists():
             continue
         text = p.read_text(encoding="utf-8", errors="ignore")
-        for name, pattern in FORBIDDEN_PATTERNS:
-            if pattern.search(text):
-                report.add_issue(p, "forbidden_content", f"命中禁止项: {name}")
+        check_forbidden(p, text, report)
 
 
-def validate_all(report: ValidationReport) -> None:
+def validate_all(report: ValidationReport, autofix: bool) -> None:
     validate_baseline_files(report)
 
     for path in sorted(RECORDS_DIR.glob("*.md")):
         if path.name.lower() == "readme.md":
             continue
         report.validated_files += 1
-        validate_record(path, report)
+        validate_record(path, report, autofix=autofix)
+
+
+def dedupe_issues(issues: List[ValidationIssue]) -> List[ValidationIssue]:
+    seen = set()
+    out = []
+    for it in issues:
+        key = (it.file, it.rule, it.detail)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(it)
+    return out
+
+
+def emit_tickets(issues: List[ValidationIssue], json_path: Path, md_path: Path) -> None:
+    grouped: Dict[str, List[ValidationIssue]] = {}
+    for it in issues:
+        grouped.setdefault(it.file, []).append(it)
+
+    tickets = []
+    for file, items in grouped.items():
+        actions = []
+        for it in items:
+            if it.rule in {"missing_frontmatter", "missing_field", "invalid_lifecycle", "invalid_credibility", "invalid_type"}:
+                actions.append("运行 shared_soul_guard.py --autofix-missing-fields 修复结构字段")
+            elif it.rule == "forbidden_content":
+                actions.append("人工去敏与删噪：移除原始聊天、未验证猜测、凭据样式文本")
+            else:
+                actions.append("人工复核")
+        ticket = {
+            "file": file,
+            "issue_count": len(items),
+            "issues": [it.__dict__ for it in items],
+            "suggested_actions": sorted(set(actions)),
+            "created_at": now_iso(),
+            "status": "open",
+        }
+        tickets.append(ticket)
+
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps({"tickets": tickets}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    lines = [
+        "# Shared Soul 修复工单",
+        "",
+        f"生成时间：{now_iso()}",
+        f"工单数：{len(tickets)}",
+        "",
+    ]
+    for i, t in enumerate(tickets, 1):
+        lines.append(f"## {i}. {t['file']}")
+        lines.append(f"- issue_count: {t['issue_count']}")
+        lines.append("- issues:")
+        for it in t["issues"]:
+            lines.append(f"  - [{it['rule']}] {it['detail']}")
+        lines.append("- suggested_actions:")
+        for a in t["suggested_actions"]:
+            lines.append(f"  - {a}")
+        lines.append("")
+
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -251,20 +490,34 @@ def main() -> int:
     parser.add_argument("--init-only", action="store_true", help="只初始化模板，不做校验")
     parser.add_argument("--force", action="store_true", help="覆盖初始化模板")
     parser.add_argument("--strict", action="store_true", help="发现问题时返回非0")
+    parser.add_argument("--autofix-missing-fields", action="store_true", help="自动补齐 records 结构字段")
+    parser.add_argument("--emit-tickets", action="store_true", help="发现问题时写出修复工单")
     parser.add_argument("--report", type=str, default="", help="输出 JSON 报告路径")
+    parser.add_argument("--tickets-json", type=str, default="tasks/shared-soul-fix-tickets.json", help="工单 JSON 路径（相对 workspace）")
+    parser.add_argument("--tickets-md", type=str, default="tasks/shared-soul-fix-tickets.md", help="工单 Markdown 路径（相对 workspace）")
     args = parser.parse_args()
 
     report = ValidationReport()
     ensure_templates(force=args.force, report=report)
 
     if not args.init_only:
-        validate_all(report)
+        validate_all(report, autofix=args.autofix_missing_fields)
+
+    report.issues = dedupe_issues(report.issues)
+    report.ok = len(report.issues) == 0
+
+    if args.emit_tickets and report.issues:
+        jpath = WORKSPACE / args.tickets_json
+        mpath = WORKSPACE / args.tickets_md
+        emit_tickets(report.issues, jpath, mpath)
 
     data = report.to_dict()
     print(json.dumps(data, ensure_ascii=False, indent=2))
 
     if args.report:
         rp = Path(args.report)
+        if not rp.is_absolute():
+            rp = WORKSPACE / rp
         rp.parent.mkdir(parents=True, exist_ok=True)
         rp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

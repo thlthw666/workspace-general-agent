@@ -111,13 +111,20 @@ find memory/ -name "*.md" -mtime +30 -not -name "MEMORY.md" -delete
 **执行条件**: 每次 Heartbeat（轻量校验）
 
 - [ ] 运行 `shared_soul_guard.py`，确保共享层模板齐全
+- [ ] 自动补齐 records 缺失结构字段（frontmatter/必填键）
 - [ ] 校验共享内容是否命中禁止项（噪声对话、未验证猜测、凭据泄漏）
-- [ ] 发现问题时记录到 `logs/shared-soul-guard.json` 并触发告警
+- [ ] 发现问题时输出守卫报告 + 修复工单并触发告警
 
 **命令示例**:
 ```bash
 cd /root/.openclaw/workspace-general-agent
-python3 scripts/shared_soul_guard.py --strict --report logs/shared-soul-guard.json
+python3 scripts/shared_soul_guard.py \
+  --strict \
+  --autofix-missing-fields \
+  --emit-tickets \
+  --report logs/shared-soul-guard.json \
+  --tickets-json tasks/shared-soul-fix-tickets.json \
+  --tickets-md tasks/shared-soul-fix-tickets.md
 ```
 
 ---
