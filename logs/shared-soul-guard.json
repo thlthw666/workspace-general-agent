@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "initialized_files": [
+    "/root/.openclaw/shared-memory/README-SHARED-SOUL.md",
+    "/root/.openclaw/shared-memory/SHARED_SOUL_SCHEMA.md",
+    "/root/.openclaw/shared-memory/templates/goal-template.md",
+    "/root/.openclaw/shared-memory/templates/evidence-template.md",
+    "/root/.openclaw/shared-memory/templates/failure-template.md",
+    "/root/.openclaw/shared-memory/templates/memory-template.md",
+    "/root/.openclaw/shared-memory/records/README.md"
+  ],
+  "validated_files": 0,
+  "issues": []
+}

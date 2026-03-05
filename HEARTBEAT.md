@@ -106,6 +106,20 @@ cd skills/memory-optimizer && python3 optimize.py
 find memory/ -name "*.md" -mtime +30 -not -name "MEMORY.md" -delete
 ```
 
+### 4.1 共享灵魂一致性巡检（新增）
+
+**执行条件**: 每次 Heartbeat（轻量校验）
+
+- [ ] 运行 `shared_soul_guard.py`，确保共享层模板齐全
+- [ ] 校验共享内容是否命中禁止项（噪声对话、未验证猜测、凭据泄漏）
+- [ ] 发现问题时记录到 `logs/shared-soul-guard.json` 并触发告警
+
+**命令示例**:
+```bash
+cd /root/.openclaw/workspace-general-agent
+python3 scripts/shared_soul_guard.py --strict --report logs/shared-soul-guard.json
+```
+
 ---
 
 ## 🟡 中优先级
