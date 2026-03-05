@@ -196,3 +196,11 @@ _这是一份活的文档。随着每次互动而更新。_
 
 ### FACT
 - 已完成对 AReaL v1.0 相关文章的深度研读，并交付飞书分析文档（聚焦协议层接入、异步 RL 闭环、奖励工程与发布治理）。
+
+## Durable Updates (2026-03-05)
+
+### FACT
+- 已完成对《一个巨有用的OpenClaw Skill，一键装上互联网能力》的仔细研读，并形成“Agent Reach 可整合进 deep-research”的落地评估。
+
+### DEC
+- 整合策略确定为“Source Router + Adapter 模块化接入”，保持 deep-research 主流程（search/extract/reflection/report）稳定，不做硬耦合改造。
