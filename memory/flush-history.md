@@ -99,3 +99,13 @@ lifecycle: P1
 - 触发原因: Heartbeat 巡检时 session_status = 73%（超过 70% 阈值）
 - 动作: 将本轮巡检结论写入 daily memory，并确认 shared-soul guard / memory analyze / trigger timer 状态正常
 - 结果: 已完成主动 Flush；当前无需对用户告警
+
+## Flush - 2026-03-06 23:09 CST
+- 触发原因: Heartbeat 巡检时 session_status 上下文使用率 76%（>70%，执行主动 Flush）
+- 当前状态:
+  - openclaw-trigger.timer active/waiting；下次触发 23:30
+  - logs/trigger.log 最新 23:00，延迟约 8.67 分钟（正常）
+  - MEMORY.md 结构完整（核心偏好/决策记录存在）
+  - 今日记忆文件存在；memory-analyze 判定质量良好，无需优化
+  - shared_soul_guard 校验 ok=true，无 issue
+- 处置: 已将关键状态写入 daily memory / flush-history / working-buffer
