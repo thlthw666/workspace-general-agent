@@ -144,3 +144,8 @@ lifecycle: P0
 - 原因: Heartbeat 检测上下文 79%（>70%），执行主动 Flush。
 - 动作: 记录 trigger / memory / shared_soul_guard / memory-analyze 结论到 daily memory 与 flush-history。
 - 结果: openclaw-trigger.timer 正常；trigger.log 延迟约 3.90 分钟；shared_soul_guard ok=true；memory-analyze 判定无需优化。
+
+## Flush - 2026-03-07 03:06 CST
+- 原因: Heartbeat 检测上下文 79%（>70%），执行主动 Flush。
+- 动作: 记录 trigger / memory / shared_soul_guard / skill-graph timer / memory-analyze 结论到 daily memory 与 flush-history。
+- 结果: trigger.timer 正常；trigger.log 延迟约 5.02 分钟；shared_soul_guard ok=true；memory-analyze 判定无需优化；skill-graph timer 正常等待 03:12 触发。
