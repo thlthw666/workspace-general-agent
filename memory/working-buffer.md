@@ -1,5 +1,8 @@
+tags: [memory, working-buffer, lifecycle:P0]
+lifecycle: P0
+
 # Working Buffer
 
-## 2026-03-06 23:39 CST
-- 用户触发 Heartbeat 巡检。
-- 巡检结果: context=76%，已主动 Flush；trigger.timer 正常；shared-soul-guard 正常；无用户侧异常需提醒。
+## 2026-03-07 00:09 CST
+- 用户: 发送 heartbeat 巡检请求（跨日 00:08）。
+- 助手: 检查 trigger.timer / trigger.log / MEMORY.md / 今日记忆文件；发现上下文 76%，已执行主动 Flush 并补建 2026-03-07 daily memory。
