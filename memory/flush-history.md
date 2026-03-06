@@ -1,5 +1,5 @@
-tags: [memory, flush, operations, lifecycle:P1]
-lifecycle: P1
+tags: [memory, flush, operations, lifecycle:P0]
+lifecycle: P0
 # Flush History
 
 | 时间 | 上下文占用 | 触发级别 | 原因 | 动作 |
@@ -129,3 +129,8 @@ lifecycle: P1
 - 原因: Heartbeat 检测上下文 78%（>70%），执行主动 Flush。
 - 动作: 记录 trigger / memory / shared_soul_guard / memory-analyze 结论到 daily memory 与 flush-history。
 - 结果: openclaw-trigger.timer 正常；trigger.log 延迟约 3.93 分钟；shared_soul_guard ok=true；memory-analyze 判定无需优化。
+
+## Flush - 2026-03-07 01:36 CST
+- 原因: Heartbeat 检测上下文 79%（>70%），执行主动 Flush。
+- 动作: 记录 trigger / memory / shared_soul_guard / memory-analyze 结论到 daily memory 与 flush-history。
+- 结果: openclaw-trigger.timer 正常；trigger.log 延迟约 4.84 分钟；shared_soul_guard ok=true；memory-analyze 判定无需优化。
