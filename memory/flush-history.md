@@ -1,5 +1,5 @@
-tags: [memory, flush, operations, lifecycle:P0]
-lifecycle: P0
+tags: [memory, flush, operations, lifecycle:P1]
+lifecycle: P1
 # Flush History
 
 | 时间 | 上下文占用 | 触发级别 | 原因 | 动作 |
@@ -94,3 +94,8 @@ lifecycle: P0
 - 上下文使用率：70%
 - 行动：执行主动 Flush（落盘关键状态 + 工作缓冲追加）
 - 结果：完成，无需用户介入
+
+## 2026-03-06 22:39 CST
+- 触发原因: Heartbeat 巡检时 session_status = 73%（超过 70% 阈值）
+- 动作: 将本轮巡检结论写入 daily memory，并确认 shared-soul guard / memory analyze / trigger timer 状态正常
+- 结果: 已完成主动 Flush；当前无需对用户告警
