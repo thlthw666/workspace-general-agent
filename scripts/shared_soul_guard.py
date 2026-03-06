@@ -506,7 +506,7 @@ def main() -> int:
     report.issues = dedupe_issues(report.issues)
     report.ok = len(report.issues) == 0
 
-    if args.emit_tickets and report.issues:
+    if args.emit_tickets:
         jpath = WORKSPACE / args.tickets_json
         mpath = WORKSPACE / args.tickets_md
         emit_tickets(report.issues, jpath, mpath)
