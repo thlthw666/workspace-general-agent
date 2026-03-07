@@ -11,3 +11,17 @@
   1. 移除或修复 `kimi-coding` fallback。
   2. 为 general-agent 增加稳定备用模型。
   3. 建立 provider 健康探测，定期打最小请求而不是只看 `/models`。
+
+## 2026-03-07 - stock-analyst-agent zhongzhuan tool-loop malformed request
+- 场景：投资代理报 `400 Improperly formed request. (request id: 20260307124206171671988GPTv4fRp)`。
+- 直接证据：失败会话 `659c96d9-01bc-4b70-a344-3e3ea1bb2729.jsonl` 显示：
+  1. `zhongzhuan/aws.amazon/claude-opus-4-5:once` 成功输出 `toolUse(web_fetch)`；
+  2. `web_fetch` 返回 403/SECURITY NOTICE 型 toolResult；
+  3. 下一轮 assistant 续写立即 400；
+  4. 之后同 session 的“继续”和新链接再次立即 400。
+- 结论：更像是 `zhongzhuan + openai-completions + 工具调用续写` 的会话格式兼容性问题，且错误型 toolResult 可能是高风险触发器；不是普通内容问题。
+- 关联背景：stock agent 历史 fallback `zhongzhuan-stock/claude-sonnet-4-6` 还存在 `custom.input_schema invalid`，说明该代理目前 provider 兼容性不足。
+- 建议：
+  1. 投资代理主链避免继续依赖 zhongzhuan 的复杂 tool loop；
+  2. 将需要工具调用的任务切到已验证稳定的模型/provider；
+  3. 失败后直接 reset 新 session，不要在同一坏 transcript 上继续。
