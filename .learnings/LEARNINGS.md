@@ -27,3 +27,8 @@ Captured learnings, corrections, and discoveries. Review before major tasks.
 - 学到：部分 provider 对错误型 toolResult 的续写容错很差，可能直接把当前 transcript 判成 malformed。
 - 原因：工具层异常没有被安全封装，错误上下文直接进入 provider 续写链。
 - 以后默认：一旦出现 `400 Improperly formed request` 且前一步是错误型 toolResult，直接切新 session 重跑；同时将工具错误先转换成稳定文本摘要，再交给模型继续。
+
+## 2026-03-08 - smallai Grok 上游模型名不能只看请求名
+- 现象：`smallai` 同一 provider key 下，请求 `grok-4.1-fast / mini / expert` 虽然返回 200，但响应里的 `model` 字段分别落到 `grok-3 / grok-4-1-thinking-1129 / grok-4`。
+- 结论：对聚合/代理型 provider，不能因为 200 就认定命中了目标模型；必须同时核验响应体 `model` 字段。
+- 处置：配置层只保留经回包验证最接近目标的 `grok-4.1-thinking`，其余错配项从 OpenClaw provider 列表移除。
