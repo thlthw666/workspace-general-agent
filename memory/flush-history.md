@@ -155,3 +155,9 @@ lifecycle: P0
 - 原因: Heartbeat 检测上下文 80%（>70%），执行主动 Flush。
 - 动作: 记录 trigger / memory / shared_soul_guard / memory-analyze / remediation timer 结论到 daily memory 与 flush-history。
 - 结果: openclaw-trigger.timer 正常；trigger.log 延迟约 4.07 分钟；shared_soul_guard ok=true；memory-analyze 判定无需优化；skill-graph remediation timer 正常。
+## 2026-03-08 21:14 CST
+- Trigger: heartbeat context check
+- Context: 77% (154k/200k)
+- Action: active flush; heartbeat summary and current model-routing work already persisted in memory/2026-03-08.md
+- Note: continue using working-buffer for subsequent rounds while context > 60%
+
