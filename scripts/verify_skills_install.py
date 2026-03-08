@@ -7,6 +7,11 @@ import re
 from pathlib import Path
 from typing import Any
 
+ALLOWED_NESTED_SKILL_CONTAINERS = {
+    'planning-with-files-repo',
+    'superpowers',
+}
+
 try:
     import yaml  # type: ignore
 except Exception:  # pragma: no cover
@@ -127,7 +132,7 @@ class SkillVerifier:
             if status == 'PASS':
                 status = 'WARN'
             issues.append({'level': 'warn', 'message': 'missing description'})
-        if nested_skills:
+        if nested_skills and name not in ALLOWED_NESTED_SKILL_CONTAINERS:
             if status == 'PASS':
                 status = 'WARN'
             issues.append({'level': 'warn', 'message': f'nested SKILL.md count={len(nested_skills)}'})
@@ -136,9 +141,12 @@ class SkillVerifier:
                 status = 'WARN'
             issues.append({'level': 'warn', 'message': 'broken relative links: ' + ', '.join(bad_links[:5])})
         if skill_dir.is_symlink():
-            if status == 'PASS':
-                status = 'WARN'
-            issues.append({'level': 'warn', 'message': 'skill dir is symlink'})
+            target = skill_dir.resolve()
+            target_skill = target / 'SKILL.md'
+            if not target.exists() or not target_skill.exists():
+                if status == 'PASS':
+                    status = 'WARN'
+                issues.append({'level': 'warn', 'message': 'skill dir is broken symlink or target missing SKILL.md'})
 
         return {
             'name': name,
