@@ -25,3 +25,9 @@
   1. 投资代理主链避免继续依赖 zhongzhuan 的复杂 tool loop；
   2. 将需要工具调用的任务切到已验证稳定的模型/provider；
   3. 失败后直接 reset 新 session，不要在同一坏 transcript 上继续。
+
+## 2026-03-08 - openclaw gateway restart 在当前主机失败
+- 场景：为新增 provider 变更尝试执行 `openclaw gateway restart`。
+- 现象：CLI 返回 `systemctl --user unavailable: Failed to connect to bus: No medium found`。
+- 结论：该环境不能依赖 `systemd --user` 管理网关；需按既有策略改走前台 `openclaw gateway run --force` 或其他受控 supervisor 方案。
+- 备注：当前已有 `openclaw-gateway` 进程在 18789 端口运行，直接 kill/restart 会影响在线会话，变更前应确认维护窗口。
