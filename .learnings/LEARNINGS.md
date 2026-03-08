@@ -32,3 +32,8 @@ Captured learnings, corrections, and discoveries. Review before major tasks.
 - 现象：`smallai` 同一 provider key 下，请求 `grok-4.1-fast / mini / expert` 虽然返回 200，但响应里的 `model` 字段分别落到 `grok-3 / grok-4-1-thinking-1129 / grok-4`。
 - 结论：对聚合/代理型 provider，不能因为 200 就认定命中了目标模型；必须同时核验响应体 `model` 字段。
 - 处置：配置层只保留经回包验证最接近目标的 `grok-4.1-thinking`，其余错配项从 OpenClaw provider 列表移除。
+
+## 2026-03-08 - 修技能冲突时优先保留全局技能修复
+- 场景：用户要求修复已安装技能，同时提醒“全局技能和专有技能冲突，保留全局的修复”。
+- 结论：当全局 skills 目录与专有/历史副本冲突时，应以 `/root/.openclaw/skills` 的全局目录为准；修复优先落在全局目录，避免把旧副本或专有包装层误当主版本。
+- 应用：本次 `tavily-search` 修复采用全局目录补全，不回写旧工作区副本。
