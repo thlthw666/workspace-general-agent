@@ -78,6 +78,7 @@ lifecycle: P0
 - 2026-03-01 13:41 +0800 | context=86% | trigger=主动Flush阈值(>=70%) | action=写入心跳巡检结论到daily+working-buffer，压缩输出并提示高上下文风险
 - 2026-03-01 14:11 +0800 | context=86% | trigger=主动Flush阈值(>=70%) | action=写入本轮心跳结论到daily+working-buffer，保持高频flush
 - 2026-03-01 14:41 +0800 | context=78% | trigger=主动Flush阈值(>=70%) | action=记录心跳结论到daily+working-buffer，保持高密度输出
+- 2026-03-08 21:08 +0800 | context=75% | trigger=heartbeat | action=主动 Flush：已将 trigger.timer / trigger.log / MEMORY 结构 / memory-analyze / shared_soul_guard 结果写入 daily memory，并补记 working-buffer，防止上下文压缩丢失状态。
 - 2026-03-01 15:11 +0800 | context=78% | trigger=主动Flush阈值(>=70%) | action=记录本轮心跳结论到daily+working-buffer
 - 2026-03-01 15:41 +0800 | context=82% | trigger=主动Flush阈值(>=70%) | action=写入本轮巡检结论到daily+working-buffer
 - 2026-03-01 16:11 +0800 | context=84% | trigger=主动Flush阈值(>=70%) | action=写入本轮心跳巡检结论到daily+working-buffer

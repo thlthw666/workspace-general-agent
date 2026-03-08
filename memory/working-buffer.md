@@ -69,3 +69,5 @@ lifecycle: P0
 
 - 2026-03-08 20:26 用户: Heartbeat 轮询
 - 助手: 已检查 trigger timer / session_status / MEMORY / memory-analyze / shared_soul_guard，均正常，无需告警。
+- 2026-03-08 21:08 用户: Heartbeat 轮询
+- 助手: 已检查 trigger.timer、trigger.log、session_status、MEMORY 结构、今日记忆、memory-analyze、shared_soul_guard；上下文 75%，已执行主动 Flush 记录；结果正常，无需告警。
