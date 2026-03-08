@@ -199,8 +199,38 @@ _这是一份活的文档。随着每次互动而更新。_
 
 ## Durable Updates (2026-03-05)
 
-### FACT
-- 已完成对《一个巨有用的OpenClaw Skill，一键装上互联网能力》的仔细研读，并形成“Agent Reach 可整合进 deep-research”的落地评估。
-
 ### DEC
 - 整合策略确定为“Source Router + Adapter 模块化接入”，保持 deep-research 主流程（search/extract/reflection/report）稳定，不做硬耦合改造。
+- stock-analyst-agent 主模型切换为 `zhongzhuan/aws.amazon/claude-opus-4-5:once`，并将 once 链路 fallback 前置。
+
+### FACT
+- 已完成对《一个巨有用的OpenClaw Skill，一键装上互联网能力》的仔细研读，并形成“Agent Reach 可整合进 deep-research”的落地评估。
+- 排查投资代理无响应时确认：`zhongzhuan-stock/claude-sonnet-4-6` 通道存在 `custom.input_schema invalid (400)` 与并发限流 `429` 问题。
+
+### POLICY
+- 当 `systemd --user` 不可用时，网关恢复可采用 `openclaw gateway run --force` 前台拉起，并用 `openclaw gateway health` 复核。
+
+## Durable Updates (2026-03-07)
+
+### DEC
+- 已确定技能体检整改采用“红黄项全面修复”路线，顺序为先清 `validator error / critical`，再收敛 `warning`。
+- 已将“50 万字超长文档 + 零碎记录持续归并”方案定为“分片/锚点/Git 历史/增量归并”体系，不走单文件无限膨胀路线。
+
+### FACT
+- 已核验 Dinox CLI npm 最新版为 `1.0.18`，具备 `daemon / graph / mcp / meta / note / todo` 等命令，适合优先评估“只读接入”价值。
+- 已确认 provider 健康检查不能只看 `/models`，还必须发起最小 completion 请求；否则容易漏判坏 fallback。
+
+### POLICY
+- 面向 Agent 的知识系统接入，默认先做“只读桥 + 分页/字段裁剪”，避免一开始重耦合写回。
+- 模型链巡检默认包含最小 completion 探针，并在确认 fallback 鉴权/兼容性失效时执行摘除或降级。
+
+## Durable Updates (2026-03-08)
+
+### PREF
+- 用户对长耗时研究/分析任务有明确预期：不要长时间无回应；应先给阶段性进度，再交付完整结果。
+
+### DEC
+- 已将“长耗时任务先回进度，再继续深挖”定为主会话默认交互准则。
+
+### POLICY
+- 当分析、抓取、实测、写报告等任务预计超过 1 至 2 分钟时，必须先发送一句进度占位（如“我在跑实测，稍后给你链接”），避免用户体感失联。
