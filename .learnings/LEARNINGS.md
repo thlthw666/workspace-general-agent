@@ -21,3 +21,9 @@ Captured learnings, corrections, and discoveries. Review before major tasks.
 - 学到：研究型任务只要预计超过 1 到 2 分钟，就应该先发占位进度，再继续深挖。
 - 原因：用户在聊天界面感知的是回复时延，不是我后台已经做了多少事。
 - 以后默认：先回“我在跑实测/在写报告，稍后给你链接”，再做完整交付。
+
+## 2026-03-08 - 错误型 toolResult 可能毒化 transcript，400 后不要在原会话硬续
+- 场景：投资代理使用 `zhongzhuan/aws.amazon/claude-opus-4-5:once` 时，`web_fetch` 返回 `isError=true` / `This operation was aborted`，随后模型立即 `400 Improperly formed request`；同一 session 后续追问继续 400。
+- 学到：部分 provider 对错误型 toolResult 的续写容错很差，可能直接把当前 transcript 判成 malformed。
+- 原因：工具层异常没有被安全封装，错误上下文直接进入 provider 续写链。
+- 以后默认：一旦出现 `400 Improperly formed request` 且前一步是错误型 toolResult，直接切新 session 重跑；同时将工具错误先转换成稳定文本摘要，再交给模型继续。
