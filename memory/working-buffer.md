@@ -24,7 +24,10 @@
 - 2026-03-09 13:25 CST
   - 用户：Heartbeat 巡检。
   - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 83%，已执行主动 Flush。
-- 2026-03-09 13:55 CST
+- 2026-03-09 14:27 CST
+  - 用户：Heartbeat 巡检。
+  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 87%，已执行紧急 Flush。
+  - 当前关键上下文：今天已确认用户为大同证券、已开通 QMT、且有长期开机 Windows；已产出 Datong QMT 集成实施计划 `docs/plans/2026-03-09-datong-qmt-integration.md`，并已提交相关文档与 heartbeat flush 日志提交。- 2026-03-09 13:55 CST
   - 用户：Heartbeat 巡检。
   - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 85%，已执行主动 Flush。
 - 2026-03-09 11:35 CST
