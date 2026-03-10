@@ -1,38 +1,5 @@
 # Working Buffer
 
-- 2026-03-09 10:05 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 72%，已执行主动 Flush。
-- 2026-03-09 10:35 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 73%，已执行主动 Flush。
-- 2026-03-09 11:05 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 74%，已执行主动 Flush。
-- 2026-03-09 12:05 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 77%，已执行主动 Flush。
-- 2026-03-09 12:35 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 77%，已执行主动 Flush。
-- 2026-03-09 12:53 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 79%，已执行主动 Flush。
-- 2026-03-09 13:23 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 81%，已执行主动 Flush。
-- 2026-03-09 13:25 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 83%，已执行主动 Flush。
-- 2026-03-09 14:55 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 85%，已执行主动 Flush。
-- 2026-03-09 14:27 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 87%，已执行紧急 Flush。
-  - 当前关键上下文：今天已确认用户为大同证券、已开通 QMT、且有长期开机 Windows；已产出 Datong QMT 集成实施计划 `docs/plans/2026-03-09-datong-qmt-integration.md`，并已提交相关文档与 heartbeat flush 日志提交。- 2026-03-09 13:55 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 85%，已执行主动 Flush。
-- 2026-03-09 11:35 CST
-  - 用户：Heartbeat 巡检。
-  - 我：检查 trigger timer / trigger log / MEMORY.md / shared_soul_guard / skill-graph timer；主会话上下文 76%，已执行主动 Flush。
+## 2026-03-10 10:18 CST
+- 用户：Heartbeat 轮询
+- 助手：已完成 trigger / context / memory / shared_soul_guard 巡检；上下文 71%，已执行主动 Flush；当前无异常需要人工介入。
