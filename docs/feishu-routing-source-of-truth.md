@@ -106,10 +106,20 @@
 - 保留根级 `bindings[]` 作为路由真相源
 
 ### 下一步最值得做
-1. 给 Feishu 绑定补一条静态校验：所有启用 account 必须命中一条 binding
-2. 评估是否要把 `dmScope` 收敛为按账号隔离
-3. 群聊场景按需启用 `requireMention=true`
-4. 如要推广到其他 channel，再单独评估是否也改成 fail-closed，而不是默认全局放大变更
+1. 评估是否要把 `dmScope` 收敛为按账号隔离
+2. 群聊场景按需启用 `requireMention=true`
+3. 如要推广到其他 channel，再单独评估是否也改成 fail-closed，而不是默认全局放大变更
+
+### 已补的静态校验
+- 新增脚本：`scripts/check_feishu_binding_guard.py`
+- 用途：检查所有启用的 `channels.feishu.accounts.*` 是否都存在对应根级 `bindings[]`
+- 严格模式：
+
+```bash
+python3 scripts/check_feishu_binding_guard.py --strict
+```
+
+- 当前实测：`total=6 bound=6 fail=0`
 
 ---
 

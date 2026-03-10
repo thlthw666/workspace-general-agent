@@ -118,3 +118,4 @@ export TAVILY_BASE_URL="https://api.tavily.com"
 - `channels.feishu.agent` 已确认不是正式 schema 字段，不再作为长期配置项
 - 当前状态：Feishu 已补 fail-closed；若该 channel 存在 Feishu 绑定但本次请求未命中任何 binding，会直接报错 `No route binding matched...`，不再回退到默认 agent
 - 新增 Feishu account 时，必须同时补对应根级 binding，并做 DM + Doc + Bitable 回归
+- 可用静态校验命令：`python3 scripts/check_feishu_binding_guard.py --strict`
