@@ -43,7 +43,7 @@ _这是一份活的文档。随着每次互动而更新。_
 
 ## 系统配置
 
-- **默认模型**: sub2api/gpt-5.3-codex
+- **默认模型**: sub2api/gpt-5.4
 - **工作目录**: /root/.openclaw/workspace-general-agent
 - **主要技能**: memory-optimizer（已安装并可运行）
 
@@ -231,6 +231,42 @@ _这是一份活的文档。随着每次互动而更新。_
 
 ### DEC
 - 已将“长耗时任务先回进度，再继续深挖”定为主会话默认交互准则。
+- 已将 `kimi-coding/kimi-for-coding` 从 `defaults` 与各代理 fallback 中统一摘除，并补 `'/new'` 为通用 session reset trigger，用于坏 transcript 快速恢复。
+- 已将 `smallai` 搜索侧收口为仅保留 `grok-4.1-fast`，且仅用于搜索场景，不挂主对话模型链。
+
+### FACT
+- 已确认 `sub2api` 存在“未公开模型名也可能返回 200 成功”的假阳性行为；判断 fast/模型命中时必须结合 `/models` 枚举与响应 `model` / `service_tier` 字段交叉核验。
+- 已完成当前 42 个全局技能目录的修复与回归，现已全部通过 B 标准验收（pass=42, warn=0, fail=0）。
 
 ### POLICY
 - 当分析、抓取、实测、写报告等任务预计超过 1 至 2 分钟时，必须先发送一句进度占位（如“我在跑实测，稍后给你链接”），避免用户体感失联。
+- 验证 provider / model 新能力时，不能因 200 返回或 prompt 后缀命中就认定可用；必须同时做 `/models` 枚举、最小 `completion` 测试与响应模型字段校验。
+- 当出现错误型 `toolResult` 后紧接 `400 Improperly formed request` 时，不在原 transcript 里继续，直接 `reset/new` 切新 session 重跑。
+- 评估新模型/新服务接入时，若存在正式 API / provider 路径，优先走 provider / API 级接入；网页登录 + cookies 仅作为 PoC 或临时方案。
+- 技能冲突或缺失修复时，优先保留并修复全局技能版本；聚合型目录与合法软链接别名应被检查脚本识别为有效结构。
+
+## Durable Updates (2026-03-09)
+
+### DEC
+- 交易数据接入路线定为“Windows 本地 QMT / miniQMT worker + 服务器统一数据层”，不以网页抓取为主线。
+- 系统默认模型链恢复为 `sub2api/gpt-5.4` 主默认，fallback 统一为 `zhongzhuan` once 链路：`aws.amazon/claude-opus-4-6:once -> aws.amazon/claude-sonnet-4-6:once -> aws.amazon/claude-opus-4-5:once`。
+
+### FACT
+- 用户交易环境已确认：券商为大同证券、已开通 QMT，且有一台长期开机的 Windows 机器可作为交易侧 worker 节点。
+- 已将 `zhongzhuan` provider 拆分为按量 `zhongzhuan-liang` 与按次 `zhongzhuan` 两条链路，协议统一到 `anthropic-messages`，并完成回归验证。
+
+### POLICY
+- provider 稳定性验真除 `/models` 枚举与最小 completion 外，还必须核验响应字段与协议一致性；单次 429 或 200 不能直接下持续性结论，至少要二次复测。
+
+## Durable Updates (2026-03-10)
+
+### DEC
+- Feishu 路由治理已完成最后收口：对存在 Feishu `bindings[]` 的场景，未命中 binding 时改为显式失败，不再回退到默认 agent。
+
+### FACT
+- 当前 Feishu 路由唯一真相源仍为根级 `bindings[]`；`channels.feishu.agent` 与 `accounts.*.agent` 已退出长期路由职责。
+- 已完成运行态验证：`accountId=main` 正常命中 binding；伪造未绑定 account 会报 `No route binding matched for channel=feishu accountId=...`。
+
+### POLICY
+- 后续新增或修改 Feishu account 时，必须同步补根级 `bindings[]`；若未补齐，应让请求显式失败，禁止静默回退到默认 agent。
+

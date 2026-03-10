@@ -39,18 +39,21 @@
 
 ## 一个容易误判的点
 
-删除 `channels.feishu.agent` **不等于** 关闭隐式回退。
+历史上，删除 `channels.feishu.agent` **并不等于** 关闭隐式回退。
 
-真正的未命中 binding 回退逻辑在全局路由器里：
+根因在全局路由器里：
 - 优先 `agent.default=true`
 - 否则取 `agents.list` 第一项
 
-当前系统里第一项是：
-- `general-agent`
+但当前已经补上 **Feishu fail-closed** 逻辑：
+- 只要该 channel 存在 Feishu 绑定
+- 如果本次请求未命中任何 binding
+- 就会直接报错：`No route binding matched for channel=feishu accountId=...`
+- **不再回退到默认 agent / `agents.list` 第一项**
 
-所以：
-- **删掉 `channels.feishu.agent` 后，系统仍然可能把未命中 binding 的流量回退到 `general-agent`**
-- 如果要实现“未命中 binding 就显式失败”，需要单独改路由器/产品逻辑，不能靠删 Feishu 字段实现
+因此现在的真实语义是：
+- **Feishu：已改为严格按 `bindings[]` 路由，未命中即失败**
+- **其他 channel：仍保持原有 default fallback 语义**
 
 ---
 
@@ -106,6 +109,7 @@
 1. 给 Feishu 绑定补一条静态校验：所有启用 account 必须命中一条 binding
 2. 评估是否要把 `dmScope` 收敛为按账号隔离
 3. 群聊场景按需启用 `requireMention=true`
+4. 如要推广到其他 channel，再单独评估是否也改成 fail-closed，而不是默认全局放大变更
 
 ---
 
