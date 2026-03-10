@@ -110,3 +110,11 @@ export TAVILY_BASE_URL="https://api.tavily.com"
 - 链接: `https://tanghailin.feishu.cn/drive/folder/DJ9WfQRWulkwIxdeUqqcKDvunDb`
 - 约定: 后续新生成的飞书云文档优先写入此目录
 - 注意: 需确保该目录已对机器人可见（当前检查返回 403）
+
+### Feishu 路由约定
+
+- 路由唯一真相源：**根级 `bindings[]`**
+- `channels.feishu.accounts.*` 只放凭证和账号级配置，不再放长期 `agent` 路由
+- `channels.feishu.agent` 已确认不是正式 schema 字段，不再作为长期配置项
+- 注意：删除 `channels.feishu.agent` **不会**关闭隐式回退；未命中 binding 时，当前全局路由器仍会回退到 `agents.list` 第一项（当前为 `general-agent`）
+- 新增 Feishu account 时，必须同时补对应根级 binding，并做 DM + Doc + Bitable 回归
