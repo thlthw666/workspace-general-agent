@@ -1,16 +1,18 @@
 # Findings
 
-## 现状
-- `scripts/memory_lifecycle_maintenance.py` 已有分层记忆与 shared-memory 初始化能力。
-- `/root/.openclaw/shared-memory/` 已存在，但缺少“共享灵魂”结构化模板与自动校验。
-- HEARTBEAT.md 原先未包含“共享灵魂一致性巡检”项。
+## 已确认能力边界
+- Kanban 卡片“隐藏状态字段”暂无稳定开放 API。尝试 `hidden_fields` / `card_hidden_fields` / `display_fields` 等写法，接口要么报校验错，要么直接忽略。
+- Bitable 支持的视图类型里有 `gantt`，没有 `calendar` / `timeline`。
+- 日期字段过滤支持 `isNotEmpty`，因此可以做“跨日任务”视图（基于结束日期非空）。
+- 飞书 Calendar API 可访问，但当前 app scopes 列表里没有明确的 calendar user/tenant 写权限；现阶段无法确认能安全写入用户个人日历。
 
-## 新增落地
-- 新脚本：`scripts/shared_soul_guard.py`
-  - 初始化共享灵魂模板：目标/证据/失败/记忆四类模板。
-  - 校验禁止项：噪声对话、未验证猜测、凭据泄漏。
-  - 支持报告输出：`logs/shared-soul-guard.json`。
-  - 支持自动修复：`--autofix-missing-fields`（仅补结构字段，不改语义内容）。
-  - 支持工单输出：`--emit-tickets`（输出 JSON + Markdown 修复工单）。
-- 新增心跳巡检项：`HEARTBEAT.md` 增加“4.1 共享灵魂一致性巡检”，并接入自动修复 + 工单落盘命令。
-- 已执行验证：`python3 scripts/shared_soul_guard.py --strict --autofix-missing-fields --emit-tickets --report logs/shared-soul-guard.json` 返回 ok=true。
+## 已落地或可落地的最小方案
+- 将 `日期` 改为 `开始日期`
+- 新增 `结束日期`（只在跨日任务时填写）
+- 新增 `🌈跨日安排`（gantt）与 `🌉跨日任务`（结束日期非空筛选）
+- 保持日程录入极简：单日任务仍只填 事项 + 状态 + 开始日期
+
+## 当前结论
+- 需求 1（卡片隐藏状态）：自动化接口层暂不可稳做，只能保留为前端手调候选。
+- 需求 2（跨日任务显示）：可做，且已按最小字段增量方案落地。
+- 需求 3（显示到飞书日历）：需要额外确认 calendar 权限与目标日历归属；当前更稳的先用 gantt 视图替代。 
