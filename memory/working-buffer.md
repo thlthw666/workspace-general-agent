@@ -34,3 +34,7 @@ lifecycle: P0
 - 用户: 触发 heartbeat 巡检。
 - 我: 巡检结果为 openclaw-trigger 正常；上下文 62%；shared_soul/memory 正常；两项 cron 异常未恢复：trend-heartbeat-watchdog=job execution timed out，skill-graph-daily-audit=job execution timed out（更早还有 model not allowed）。
 
+## 2026-03-11 19:03 CST
+- 用户: 触发 heartbeat 巡检。
+- 我: 巡检结果为 openclaw-trigger 正常；上下文 66%；shared_soul/memory 正常；两项 cron 异常仍未恢复：trend-heartbeat-watchdog=job execution timed out，skill-graph-daily-audit=job execution timed out（更早还有 model not allowed）。
+
