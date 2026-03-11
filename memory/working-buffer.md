@@ -58,3 +58,7 @@ lifecycle: P0
 - 用户: 触发 heartbeat 巡检。
 - 我: 巡检结果为 openclaw-trigger 正常；上下文 80%，继续 active flushing；shared_soul/memory 正常；trend-heartbeat-watchdog 仍为 job execution timed out；skill-graph-daily-audit 仍为 job execution timed out。
 
+## 2026-03-11 22:07 CST
+- 用户: auth-complete 后要求继续执行洗牙提醒。
+- 我: 已成功创建飞书任务“洗牙”（guid=199f7794-0bd5-451c-bd19-8765352faf77）；飞书日历创建再次触发授权卡片，待用户再授权。
+
