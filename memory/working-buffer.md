@@ -73,4 +73,11 @@ lifecycle: P0
 ## 2026-03-11 22:16 CST
 - 用户: 质疑‘个人日程看板多维表格’未写入。
 - 我: 已纠偏并成功补写 Bitable 记录（record_id=recvdzl7chGE5j）；任务、日历、个人日程看板三处现已齐。
+## 2026-03-12 02:18 CST
+- 用户: 发起 heartbeat 巡检。
+- 我: 检查 trigger、memory、shared_soul_guard、cron；发现上下文到 70% 进入 active flushing；当前未恢复异常仍是 `skill-graph-daily-audit` 与 `memory-evolution-auto-summary`。
+
+## 2026-03-12 02:35 CST
+- 用户: 在永久方案中选择“方案1”。
+- 我: 记录为长期工作规则——Feishu Bitable 遇到 self_manage 误报时，已知对象 ID 即直接走原生 API fallback。
 
