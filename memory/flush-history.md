@@ -103,3 +103,4 @@ lifecycle: P0
 - 2026-03-12 04:45 CST | context=87% | reason=EMERGENCY flush on heartbeat; preserved full recurring status summary and 3 cron anomalies to avoid compaction loss
 - 2026-03-12 05:21 CST | context=89% | reason=EMERGENCY flush on fresh heartbeat; preserved current trigger status and 3 persistent cron errors
 - 2026-03-12 05:22 CST | context=90% | reason=EMERGENCY flush on heartbeat; preserved recurring status with 3 persistent cron errors
+- 2026-03-12 05:26 CST | context=157% (post-compaction view) | reason=EMERGENCY flush after compaction; recovered state from working-buffer and preserved same 3 cron errors
