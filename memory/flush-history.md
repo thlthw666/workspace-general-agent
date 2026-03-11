@@ -1,3 +1,6 @@
+tags: [memory, lifecycle:P0]
+lifecycle: P0
+
 # Flush History
 
 ## 2026-03-10 10:18 CST
@@ -35,3 +38,14 @@
 - Session context: 76%
 - Action: Proactive flush to daily memory + working-buffer
 - Reason: exceeded 70% threshold
+
+## 2026-03-10 13:39 CST
+- Trigger: Heartbeat context check
+- Session context: 83%
+- Action: Proactive flush to daily memory + working-buffer
+- Reason: exceeded 70% threshold
+## 2026-03-11 19:33 CST
+- Context: 70%
+- Reason: 进入 active flushing 区间（heartbeat 巡检）
+- Action: 已将本轮关键状态写入 daily memory + working-buffer
+
