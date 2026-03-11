@@ -94,3 +94,4 @@ lifecycle: P0
 - 我: 完成 trigger/memory/cron 巡检；上下文 71%，执行 active flushing；当前未恢复异常仍是 `skill-graph-daily-audit` 与 `memory-evolution-auto-summary`。
 
 - [2026-03-12 04:33 CST] Heartbeat：复查 trigger / memory / shared_soul_guard / cron；结论仍有 2 个异常：memory-evolution-auto-summary=error，skill-graph-daily-audit=error；其余正常；上下文 62%。
+- [2026-03-12 04:34 CST] Heartbeat：复查 trigger / memory / shared_soul_guard / cron；结论不变，仍有 2 个异常：memory-evolution-auto-summary=error，skill-graph-daily-audit=error；其余正常；上下文 64%。
