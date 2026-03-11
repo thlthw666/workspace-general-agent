@@ -97,3 +97,4 @@ lifecycle: P0
 - [2026-03-12 04:34 CST] Heartbeat：复查 trigger / memory / shared_soul_guard / cron；结论不变，仍有 2 个异常：memory-evolution-auto-summary=error，skill-graph-daily-audit=error；其余正常；上下文 64%。
 - [2026-03-12 04:35 CST] Heartbeat：复查 trigger / memory / shared_soul_guard / cron；结论不变，仍有 2 个异常：memory-evolution-auto-summary=error，skill-graph-daily-audit=error；其余正常；上下文 65%。
 - [2026-03-12 04:36 CST] Heartbeat：复查 trigger / memory / shared_soul_guard / cron；结论不变，仍有 2 个异常：memory-evolution-auto-summary=error，skill-graph-daily-audit=error；其余正常；上下文 67%。
+- [2026-03-12 04:37 CST] Heartbeat：复查 trigger / memory / shared_soul_guard / cron；发现 trend-heartbeat-watchdog 从 running 转为 error；当前异常共 3 个（trend-heartbeat-watchdog, memory-evolution-auto-summary, skill-graph-daily-audit）；上下文 71%，已进入 active flushing。

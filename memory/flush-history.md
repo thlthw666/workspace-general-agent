@@ -78,4 +78,20 @@ lifecycle: P0
 - Context: 91%
 - Reason: 超过 85%，进入 emergency flush 区间（heartbeat 巡检）
 - Action: 已将本轮关键状态与当日待延续事项写入 daily memory + working-buffer
-
+## 2026-03-12 02:18 CST
+- 触发原因: session_status 达到 70%（active flushing 阈值）
+- 已写入: `memory/2026-03-12.md`、`memory/working-buffer.md`
+- 当前关键未恢复项: `skill-graph-daily-audit=error`、`memory-evolution-auto-summary=error`
+## 2026-03-12 02:48 CST
+- 触发原因: session_status 达到 82%（active flushing 阈值）
+- 已写入: `memory/2026-03-12.md`、`memory/working-buffer.md`
+- 当前关键未恢复项: `skill-graph-daily-audit=error`、`memory-evolution-auto-summary=error`
+## 2026-03-12 03:18 CST
+- 触发原因: session_status 达到 83%（active flushing 阈值）
+- 已写入: `memory/2026-03-12.md`、`memory/working-buffer.md`
+- 当前关键未恢复项: `skill-graph-daily-audit=error`、`memory-evolution-auto-summary=error`
+## 2026-03-12 03:48 CST
+- 触发原因: session_status 达到 71%（active flushing 阈值）
+- 已写入: `memory/2026-03-12.md`、`memory/working-buffer.md`
+- 当前关键未恢复项: `skill-graph-daily-audit=error`、`memory-evolution-auto-summary=error`
+- 2026-03-12 04:37 CST | context=71% | reason=heartbeat threshold crossed into active flushing; recorded current cron anomalies and status summary to daily memory + working-buffer
