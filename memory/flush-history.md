@@ -158,3 +158,4 @@ lifecycle: P0
 - 2026-03-12 07:45 CST | context=82% | reason=active flushing on heartbeat; preserved current 3 cron anomalies with compactions=4
 - 2026-03-12 07:46 CST | context=83% | reason=active flushing on heartbeat; preserved current 3 cron anomalies with compactions=4
 - 2026-03-12 07:47 CST | context=85% | reason=active flushing on heartbeat; preserved current 3 cron anomalies with compactions=4
+- 2026-03-12 07:48 CST | context=87% | reason=EMERGENCY flush on heartbeat; preserved current 3 cron anomalies with compactions=4
