@@ -74,3 +74,8 @@ lifecycle: P0
 - Reason: 洗牙提醒完成，需把最终落地结果写入 durable files
 - Action: 已写入 daily memory + working-buffer
 
+## 2026-03-11 22:13 CST
+- Context: 91%
+- Reason: 超过 85%，进入 emergency flush 区间（heartbeat 巡检）
+- Action: 已将本轮关键状态与当日待延续事项写入 daily memory + working-buffer
+
