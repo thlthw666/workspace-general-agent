@@ -270,3 +270,21 @@ _这是一份活的文档。随着每次互动而更新。_
 ### POLICY
 - 后续新增或修改 Feishu account 时，必须同步补根级 `bindings[]`；若未补齐，应让请求显式失败，禁止静默回退到默认 agent。
 
+## Durable Updates (2026-03-11)
+
+### PREF
+- 当用户要求把事项写入“个人任务/日程看板”时，默认目标是其《个人日程看板》Bitable 记录；飞书任务与日历属于并行同步层，不能替代看板落表。
+
+### FACT
+- 用户的“个人日程看板”当前对应飞书多维表格《个人日程看板》（app_token=`QamdbgHdzahV3qs0DHocYIWEnzc`）。
+- 已确认 Feishu Bitable 用户授权会按 scope / 操作类型分裂回流：字段读取与部分 update 可先恢复，但记录 create/delete、视图 create 等写操作仍可能单独 `awaiting_authorization=true`。
+
+### POLICY
+- 遇到 Bitable `auth-complete` 或部分写操作恢复时，必须直接复测“本次真正要执行的目标写操作”验证具体 scope；不能把读通或字段 update 成功当作整体授权完成。
+
+
+## Durable Updates (2026-03-12)
+
+
+### POLICY
+- 用户要求：经确认有效的永久工作规则，如“Feishu Bitable 遇到 `application:application:self_manage` 误报且已知对象 ID 时直接走原生 API fallback”，不能只停留在当前代理本地记忆，必须同步为跨代理共享规则。
