@@ -70,4 +70,7 @@ lifecycle: P0
 - 用户: 触发 heartbeat 巡检。
 - 我: 巡检结果为 openclaw-trigger 正常；上下文 91%，进入 emergency flushing；shared_soul/memory 正常；trend-heartbeat-watchdog 仍 error=job execution timed out；skill-graph-daily-audit 仍 error=job execution timed out。
 - 当日新增落地事项：已成功创建洗牙任务与日历提醒。
+## 2026-03-11 22:16 CST
+- 用户: 质疑‘个人日程看板多维表格’未写入。
+- 我: 已纠偏并成功补写 Bitable 记录（record_id=recvdzl7chGE5j）；任务、日历、个人日程看板三处现已齐。
 
