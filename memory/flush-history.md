@@ -119,3 +119,4 @@ lifecycle: P0
 - 2026-03-12 06:02 CST | context=87% | reason=EMERGENCY flush on heartbeat; preserved current 3 cron anomalies after 06:00 trigger success
 - 2026-03-12 06:03 CST | context=88% | reason=EMERGENCY flush on heartbeat; preserved current 3 cron anomalies after 06:00 trigger success
 - 2026-03-12 06:04 CST | context=89% | reason=EMERGENCY flush on heartbeat; preserved current 3 cron anomalies after 06:00 trigger success
+- 2026-03-12 06:08 CST | context=65% | reason=compaction recovery after compactions=2; restored state from working-buffer and preserved current 3 cron anomalies
