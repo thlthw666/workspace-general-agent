@@ -192,3 +192,4 @@ lifecycle: P0
 - 2026-03-12 09:26 CST | context=84% | reason=active flushing on heartbeat after compactions=7; 2 cron anomalies remain
 - 2026-03-12 09:27 CST | context=86% | reason=EMERGENCY flush on heartbeat after compactions=7; 2 cron anomalies remain
 - 2026-03-12 09:28 CST | context=88% | reason=EMERGENCY flush on heartbeat after compactions=7; 2 cron anomalies remain
+- 2026-03-12 09:29 CST | context=88% | reason=post-compaction recovery + EMERGENCY flush on heartbeat; 2 cron anomalies remain
