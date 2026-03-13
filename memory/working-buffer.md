@@ -240,3 +240,6 @@ lifecycle: P0
 [2026-03-13 16:48 CST] Auth complete
 - System: auth-complete for current Feishu user
 - Assistant plan: retry batch_update and verify 三级标签 writeback.
+[2026-03-13 17:07 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger timer/log normal; context 66% still in working-buffer mode; MEMORY/shared-soul/memory-analyze all ok; 4 cron errors remain; doctor --fix prompt still present.
