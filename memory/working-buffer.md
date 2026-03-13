@@ -311,3 +311,13 @@ lifecycle: P0
 [2026-03-13 20:45 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger/log normal; context 81% and emergency flush continued; doctor fix remains effective; cron repair narrowed to 1 running + 3 error.
+[2026-03-13 20:53 CST] User decision
+- User: 好的
+- Assistant: continue fixing remaining 3 cron errors by inspecting live cron sessions and underlying script/exec failures.
+[2026-03-13 21:13 CST] User decision
+- User: 继续
+- Assistant: inspect current cron runtime + latest persisted run entries, then decide whether to patch job payloads or underlying scripts.
+[2026-03-13 21:15 CST] Cron cleanup completed
+- Replaced 4 broken cron jobs with clean v2 jobs using ai98/gemini-3.1-flash-lite-preview + lightContext + timeoutSeconds=900.
+- Removed old error jobs entirely.
+- Current cron list has no error entries, only idle/ok.
