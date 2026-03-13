@@ -1,6 +1,6 @@
 ---
 name: article-card-to-bitable
-description: Extract article links into one high-density knowledge card and write it to the fixed Feishu Bitable table. Use when the user sends a WeChat public-account link (`mp.weixin.qq.com`) or another article URL and wants正文提取、按“知识晶体炼金术士 v4.0”萃取、字段清洗、写入飞书多维表格 `MUo2b8dUraIN41szXhQcMPtznFd / tblnciGf7pyQNLLU / vew4IBKRrW`.
+description: Extract an article link into one high-density knowledge card and write it to the fixed Feishu Bitable table. Strong trigger: when the user sends any article link and says “萃取”, “提炼”, “抽卡”, “入多维表格”, or类似表达，优先使用本技能；对微信公众号链接（`mp.weixin.qq.com`）必须调用 `wechat-reader` 抓正文，再按“知识晶体炼金术士 v4.0”生成唯一知识卡片，并写入飞书多维表格 `MUo2b8dUraIN41szXhQcMPtznFd / tblnciGf7pyQNLLU / vew4IBKRrW`.
 ---
 
 # Article Card To Bitable
@@ -8,6 +8,15 @@ description: Extract article links into one high-density knowledge card and writ
 ## Overview
 
 把文章链接变成 1 条可入库的知识卡片记录。微信公众号正文必须调用已安装的 `wechat-reader`；卡片归一化和字段映射交给本技能自带 Python 脚本处理。
+
+## Routing priority
+
+如果用户消息同时满足下面两项，直接命中本技能：
+
+- 出现文章链接（尤其 `http(s)://`、`mp.weixin.qq.com`）
+- 同时出现“萃取 / 提炼 / 抽卡 / 入表 / 入多维表格”之一
+
+不要先走泛化网页总结流程；这类请求默认就是“抓正文 → 生成 1 张卡片 → 写 Bitable”。
 
 ## Fixed target
 
