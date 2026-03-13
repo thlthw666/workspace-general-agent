@@ -327,3 +327,6 @@ lifecycle: P0
 [2026-03-13 22:02 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger/log normal; context 77% so active flush performed; memory/shared-soul/analyze ok; remaining visible issue is cron `SEM-每日高价值经验写回-v2` still error while others are ok/idle.
+[2026-03-13 22:17 CST] User product principle
+- User: 要突出“一花一世界”，利用信息分型理论，任何一张卡片出发，都能包括关键信息。
+- Assistant: record as new product-definition principle for article-card skill: every card should be a fractal entry point with shared invariant skeleton, not just compressed summary.
