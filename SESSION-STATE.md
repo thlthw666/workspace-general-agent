@@ -1,16 +1,27 @@
 # SESSION-STATE
 
 ## 当前任务
-修系统债第二阶段：逐个排查并修复 4 个 error cron。
+1. 把《卡片宪法》落实到 `article-card-to-bitable` / 知识卡片萃取技能中。
+2. 继续跟踪并修复 2 个仍为 error 的 v2 cron。
 
-## 目标 cron
-- dbd02b57-9811-423a-baaa-f01727ed04c2 每日记忆复盘与进化报告（20:50）
-- d9751c3b-0b8f-469e-9b1b-181fbe88fe80 SEM-每日高价值经验写回
-- c7f2f443-1e4b-47d4-bcb3-2cf0034d2715 memory-evolution-auto-summary
-- 1b98dd25-9643-4c30-bc3f-3d58419ee0a1 skill-graph-daily-audit
+## 当前目标
+### A. 萃取技能改造
+- 输出《萃取技能改造方案》
+- 把“信息分型 → 6 个不变量 → 卡型皮肤 → Bitable 分层”落到：
+  1. skill workflow
+  2. prompt 结构
+  3. `extract_cards.py` 解析与映射
+  4. Bitable 表结构
 
-## 当前计划
-1. 逐个 `openclaw cron run --expect-final`
-2. 记录哪个成功、哪个失败、失败原因
-3. 若为配置/命令问题则现场修复
-4. 再次 `openclaw cron list` 验证状态
+### B. 剩余 cron 异常
+- `fc7235c9-bb8e-4341-a7d4-399013127859` — `SEM-每日高价值经验写回-v2`
+- `448a13a3-03ee-4d5f-8eeb-652790a4892d` — `memory-evolution-autopilot-v2`
+
+## 下一步
+1. 先给用户交付《萃取技能改造方案》而不是继续空讨论。
+2. 然后再继续深挖 2 个 v2 cron 的 error 原因并收口。
+
+## 关键约束
+- 文档类结果优先直接交付飞书云文档。
+- 《卡片宪法》不能停留在理念层，必须落实到 skill 的 prompt / 脚本 / 表结构。
+- 用户偏好：中文、直接、重结论、重落地。
