@@ -255,3 +255,10 @@ lifecycle: P0
 [2026-03-13 17:16 CST] Model probe
 - User: test ai98/gemini-3-flash-preview via curl.
 - Assistant: probe1 got HTTP 200 but empty content with finish_reason=length; probe2 got HTTP 200 and content='ping'. Conclusion: model is connected/usable on ai98 but tiny-token probe can false-negative.
+[2026-03-13 17:19 CST] User request
+- User: 对比 ai98/gemini-3-flash-preview 和 ai98/gemini 3.1 Flash-Lite 哪个快和准。
+- Assistant plan: run same curl benchmark on both models for latency + simple correctness/instruction-following.
+[2026-03-13 17:20 CST] Model comparison result
+- Compared ai98/gemini-3-flash-preview vs ai98/gemini-3.1-flash-lite-preview by curl.
+- Flash Lite won on speed/stability: avg 1.335s, 3/3 correct.
+- Flash Preview avg 1.735s, 2/3 correct under max_tokens=128; with max_tokens=512 math becomes correct, indicating higher reasoning-token appetite.
