@@ -336,3 +336,6 @@ lifecycle: P0
 [2026-03-13 22:32 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger/log normal; context 79% active flush continued; memory/shared-soul/analyze ok; remaining visible issues are 2 cron errors: SEM-v2 and memory-evolution-autopilot-v2.
+[2026-03-13 22:37 CST] User ack
+- User: 好的
+- Assistant: acknowledged and will continue tracking the remaining two v2 cron errors.
