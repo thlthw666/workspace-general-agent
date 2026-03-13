@@ -234,3 +234,6 @@ lifecycle: P0
 [2026-03-13 16:37 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger timer/log normal; context 61% entered working-buffer mode; MEMORY/shared-soul/memory-analyze all ok; 4 cron errors remain; openclaw doctor --fix prompt still present.
+[2026-03-13 16:46 CST] User update
+- User: 权限已全部开通
+- Assistant plan: retry Bitable batch_update for 5 rows on 字段“三级标签”.
