@@ -377,3 +377,4 @@ lifecycle: P0
 [2026-03-14 06:59 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger/log normal; context 81% so active flush executed; shared-soul/analyzer ok; remaining visible issues are 2 cron errors: SEM-v2 and memory-evolution-autopilot-v2.
+[2026-03-14 07:24 CST] Heartbeat：timer 正常，trigger.log 到 07:00；MEMORY 结构正常；memory-analyze 正常；shared_soul_guard 正常。风险点有两个：1) 上下文 129%，已 Emergency Flush；2) cron list 显示 `SEM-v2=error`、`memory-evolution-v2=running`，与稍早脚本级回归成功不一致，需继续复核运行态。

@@ -364,3 +364,7 @@ lifecycle: P0
   - trigger timer/log 正常
   - MEMORY / shared soul / analyzer 正常
   - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
+
+## 2026-03-14 07:24 CST
+- 触发原因: Heartbeat 巡检发现 session_status 上下文占用 129%（>85%，Emergency Flush）
+- 保存内容: 07:24 heartbeat 巡检结果；trigger/timer 正常；MEMORY 结构正常；memory-analyze 正常；cron 运行态与 list 展示仍不一致，待继续复核。
