@@ -340,3 +340,11 @@ lifecycle: P0
   - trigger timer/log 正常
   - MEMORY / shared soul / analyzer 正常
   - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
+## 2026-03-14 04:29 CST
+- Context: 90% (180k/200k)
+- Level: Emergency Flush
+- Reason: post-compaction 后 fresh heartbeat 显示上下文再次超过 85%，且仍有 2 个 v2 cron 处于 error，需要立即外写状态。
+- Flushed:
+  - trigger timer/log 正常
+  - MEMORY / shared soul / analyzer 正常
+  - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
