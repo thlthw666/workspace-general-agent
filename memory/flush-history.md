@@ -255,3 +255,11 @@ lifecycle: P0
 - Flushed:
   - 触发链路正常；记忆质量正常；shared soul guard 通过
   - cron 系统债已收口，当前无 error job
+## 2026-03-13 22:02 CST
+- Context: 77% (154k/200k)
+- Level: Active Flush
+- Reason: Heartbeat 巡检发现上下文仍高于 70%，需继续外写关键状态，避免后续压缩丢失。
+- Flushed:
+  - trigger timer/log 正常
+  - MEMORY / shared soul / memory analyze 正常
+  - 剩余唯一显著问题：`SEM-每日高价值经验写回-v2` 最新状态仍为 error

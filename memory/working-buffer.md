@@ -324,3 +324,6 @@ lifecycle: P0
 [2026-03-13 21:32 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger/log normal; context 77% so active flush continued; memory/shared-soul/analyze ok; cron state fully green (ok/idle only); no user intervention needed.
+[2026-03-13 22:02 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger/log normal; context 77% so active flush performed; memory/shared-soul/analyze ok; remaining visible issue is cron `SEM-每日高价值经验写回-v2` still error while others are ok/idle.
