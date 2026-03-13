@@ -294,3 +294,8 @@ lifecycle: P0
 [2026-03-13 20:31 CST] User prompt
 - User: 你思考下还能干什么
 - Assistant plan: propose highest-value next actions based on today’s completed work and current blockers: repair cron/doctor config, productize article-card skill into full automation, and formalize taxonomy/model routing.
+[2026-03-13 20:33 CST] User decision
+- User: 开干
+- Assistant: start system-debt cleanup: backup config -> doctor --fix -> inspect/fix 4 error crons -> verify.
+[2026-03-13 20:33 CST] Heartbeat follow-up
+- Assistant: reran cron list after doctor --fix; migration prompt is gone now. Remaining issue set shrank to 4 error crons only.

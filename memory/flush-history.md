@@ -232,3 +232,11 @@ lifecycle: P0
 - Flushed:
   - 当前稳定状态：trigger timer/log 正常；记忆质量正常；shared soul guard 通过。
   - 未解决事项：4 个 cron error；`openclaw doctor --fix` 提示仍在。
+## 2026-03-13 20:33 CST
+- Context: 85%+
+- Level: Emergency Flush update
+- Reason: doctor 修复已执行，需要补记“迁移提示已清除”的状态，避免压缩后误判未处理。
+- Flushed:
+  - `openclaw doctor --fix` 已完成
+  - `openclaw cron list` 中 doctor 提示已消失
+  - 剩余未解决仅为 4 个 error cron
