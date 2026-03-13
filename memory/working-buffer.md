@@ -371,3 +371,6 @@ lifecycle: P0
 [2026-03-14 04:29 CST] Heartbeat
 - User: heartbeat poll after post-compaction refresh
 - Assistant: startup sequence completed; trigger/log normal; context 90% so emergency flush executed; shared-soul/analyzer ok; remaining visible issues are 2 cron errors: SEM-v2 and memory-evolution-autopilot-v2.
+[2026-03-14 06:59 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger/log normal; context 81% so active flush executed; shared-soul/analyzer ok; remaining visible issues are 2 cron errors: SEM-v2 and memory-evolution-autopilot-v2.
