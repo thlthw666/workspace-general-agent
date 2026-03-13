@@ -341,3 +341,6 @@ lifecycle: P0
 - Assistant: acknowledged and will continue tracking the remaining two v2 cron errors.
 [2026-03-13 22:38 CST] User confirmation
 - User reaffirmed the card constitution scope: unified skeleton, 10 card skins, information typing rules, and Bitable layering; deliver the draft directly before code changes.
+[2026-03-13 22:44 CST] User ack
+- User: 好的
+- Assistant: will proceed to deliver the first draft of《卡片宪法》next, without more preamble.
