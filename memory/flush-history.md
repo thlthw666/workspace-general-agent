@@ -193,3 +193,10 @@ lifecycle: P0
 - 2026-03-12 09:27 CST | context=86% | reason=EMERGENCY flush on heartbeat after compactions=7; 2 cron anomalies remain
 - 2026-03-12 09:28 CST | context=88% | reason=EMERGENCY flush on heartbeat after compactions=7; 2 cron anomalies remain
 - 2026-03-12 09:29 CST | context=88% | reason=post-compaction recovery + EMERGENCY flush on heartbeat; 2 cron anomalies remain
+## 2026-03-13 17:14 CST
+- Context: 73% (146k/200k)
+- Level: Active Flush
+- Reason: Heartbeat 巡检发现会话进入 70-85% 区间，需持续外写关键上下文避免后续压缩丢失。
+- Flushed:
+  - 今日主要动作：Bitable `三级标签` 字段回填已完成并校验；ai98 新增 `gemini-3-flash-preview` 已注册生效。
+  - 未解决事项：4 个 cron 仍 error；`openclaw doctor --fix` 提示仍在。

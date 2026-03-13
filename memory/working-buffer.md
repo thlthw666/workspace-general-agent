@@ -246,3 +246,6 @@ lifecycle: P0
 [2026-03-13 17:11 CST] User config request
 - User: add gemini-3-flash-preview under ai98 provider, shared same key.
 - Assistant: added model to openclaw.json; verified openclaw.json + agents/main/agent/models.json both include ai98/gemini-3-flash-preview; gateway health ok.
+[2026-03-13 17:14 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger timer/log normal; context 73% entered active flush; memory/shared-soul/analyze all ok; 4 cron errors remain; doctor --fix prompt still present; key work today flushed to files.
