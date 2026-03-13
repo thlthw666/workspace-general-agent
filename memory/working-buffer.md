@@ -330,3 +330,6 @@ lifecycle: P0
 [2026-03-13 22:17 CST] User product principle
 - User: 要突出“一花一世界”，利用信息分型理论，任何一张卡片出发，都能包括关键信息。
 - Assistant: record as new product-definition principle for article-card skill: every card should be a fractal entry point with shared invariant skeleton, not just compressed summary.
+[2026-03-13 22:19 CST] User decision
+- User: 可以
+- Assistant: proceed to draft the card constitution based on fractal/information-typing design.
