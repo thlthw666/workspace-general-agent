@@ -248,3 +248,10 @@ lifecycle: P0
   - trigger timer/log 正常
   - doctor 迁移提示已清除
   - cron 剩余状态：1 running + 3 error
+## 2026-03-13 21:32 CST
+- Context: 77% (154k/200k)
+- Level: Active Flush
+- Reason: 心跳巡检发现会话仍处于 >70% 区间，需要持续外写关键状态防止后续压缩丢失。
+- Flushed:
+  - 触发链路正常；记忆质量正常；shared soul guard 通过
+  - cron 系统债已收口，当前无 error job
