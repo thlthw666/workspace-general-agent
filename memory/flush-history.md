@@ -271,3 +271,11 @@ lifecycle: P0
   - trigger timer/log 正常
   - MEMORY / shared soul / memory analyze 正常
   - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
+## 2026-03-13 23:29 CST
+- Context: 91% (181k/200k)
+- Level: Emergency Flush
+- Reason: Heartbeat 巡检时上下文进入 >85% 危险区，且当前 session 已出现 1 次 compaction，必须立即外写关键状态。
+- Flushed:
+  - trigger timer/log 正常
+  - MEMORY / shared soul / memory analyze 正常
+  - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
