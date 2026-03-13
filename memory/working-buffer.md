@@ -262,3 +262,14 @@ lifecycle: P0
 - Compared ai98/gemini-3-flash-preview vs ai98/gemini-3.1-flash-lite-preview by curl.
 - Flash Lite won on speed/stability: avg 1.335s, 3/3 correct.
 - Flash Preview avg 1.735s, 2/3 correct under max_tokens=128; with max_tokens=512 math becomes correct, indicating higher reasoning-token appetite.
+[2026-03-13 17:24 CST] User question
+- User: 为什么 Providers 里 ai98 (1) 没出现 ai98/gemini-3.1-flash-lite-preview、gemini-3-flash-preview 2 个模型。
+- Assistant: inspected openclaw models status and runtime models.json; found both models exist in runtime provider catalog, but models status summary only shows configured/actively referenced models, not every provider-declared model.
+[2026-03-13 17:26 CST] User request
+- User: 给 ai98/gemini-3.1-flash-lite-preview 和 ai98/gemini-3-flash-preview 都加 alias，方便直接切换和显示。
+- Assistant plan: use openclaw models aliases add for both, then verify via alias list and models status.
+[2026-03-13 17:27 CST] Alias add
+- Added aliases:
+  - Gemini-3-Flash-Preview -> ai98/gemini-3-flash-preview
+  - Gemini-3.1-Flash-Lite -> ai98/gemini-3.1-flash-lite-preview
+- Verified both appear in models aliases list and models status.
