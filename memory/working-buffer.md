@@ -299,3 +299,12 @@ lifecycle: P0
 - Assistant: start system-debt cleanup: backup config -> doctor --fix -> inspect/fix 4 error crons -> verify.
 [2026-03-13 20:33 CST] Heartbeat follow-up
 - Assistant: reran cron list after doctor --fix; migration prompt is gone now. Remaining issue set shrank to 4 error crons only.
+[2026-03-13 20:38 CST] User decision
+- User: 好
+- Assistant: proceed to run the 4 error crons one by one with expect-final and inspect failures.
+[2026-03-13 20:40 CST] Cron repair progress
+- Root cause split:
+  1) first 3 failing crons = broken model chain
+  2) skill-graph = previous timeout + old validator error, but validator now shows 0 errors / 2 warnings
+- Applied fix: switched all 4 failing crons to ai98/gemini-3.1-flash-lite-preview and timeoutSeconds=900
+- Current visible state: daily report cron is running; other reruns are enqueued and awaiting finished records.
