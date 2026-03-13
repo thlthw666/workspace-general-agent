@@ -314,3 +314,12 @@ lifecycle: P0
   - MEMORY / shared soul / analyzer 正常
   - 跨代理/质量/系统健康检查正常
   - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
+## 2026-03-14 02:59 CST
+- Context: 83% (165k/200k)
+- Level: Active Flush
+- Reason: Heartbeat 巡检时上下文高于 80%，且仍有 2 个 v2 cron 处于 error，需要继续外写状态。
+- Flushed:
+  - trigger timer/log 正常
+  - MEMORY / shared soul / analyzer 正常
+  - skill-graph-daily-audit-v2 已按计划启动为 running
+  - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
