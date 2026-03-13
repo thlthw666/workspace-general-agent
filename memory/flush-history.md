@@ -296,3 +296,12 @@ lifecycle: P0
   - MEMORY / shared soul 正常
   - 今日 memory 已按 analyzer 建议执行 optimize
   - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
+## 2026-03-14 01:59 CST
+- Context: 76% (152k/200k)
+- Level: Active Flush
+- Reason: Heartbeat 巡检时上下文超过 70%，且仍有 2 个 v2 cron 处于 error，需要立即外写状态。
+- Flushed:
+  - trigger timer/log 正常
+  - MEMORY / shared soul 正常
+  - 今日 memory 已按 analyzer 建议再次执行 optimize
+  - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error
