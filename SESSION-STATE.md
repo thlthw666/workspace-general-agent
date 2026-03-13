@@ -6,12 +6,14 @@
 
 ## 当前目标
 ### A. 萃取技能改造
-- 输出《萃取技能改造方案》
-- 把“信息分型 → 6 个不变量 → 卡型皮肤 → Bitable 分层”落到：
-  1. skill workflow
-  2. prompt 结构
-  3. `extract_cards.py` 解析与映射
-  4. Bitable 表结构
+- 状态：已完成 v2 落地
+- 已完成：
+  1. skill workflow 重写
+  2. prompt 结构重写
+  3. `extract_cards.py` 解析与映射重写
+  4. Bitable 主表 + 5 张扩展表结构落地
+- 剩余运行态验收：
+  1. 拿 3 篇真实文章做 A/B 验收
 
 ### B. 剩余 cron 异常
 - `fc7235c9-bb8e-4341-a7d4-399013127859` — `SEM-每日高价值经验写回-v2`
