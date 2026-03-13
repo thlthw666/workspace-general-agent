@@ -211,3 +211,10 @@ lifecycle: P0
     3. ai98 新增 `gemini-3-flash-preview`，并完成 curl 探针与和 `gemini-3.1-flash-lite-preview` 的速度/稳定性对比。
     4. 已为两个 ai98 Gemini 模型新增 alias：`Gemini-3-Flash-Preview`、`Gemini-3.1-Flash-Lite`。
   - 当前未解决：4 个 cron error 仍在；`openclaw doctor --fix` 提示仍在。
+## 2026-03-13 18:14 CST
+- Context: 85% (170k/200k)
+- Level: Active Flush (critical threshold edge)
+- Reason: Heartbeat 巡检发现会话到达 85% 临界位，需要持续把关键上下文外写，避免下一轮跨入 emergency 后丢失细节。
+- Flushed:
+  - 今日关键成果已外写：全局 article-card skill、Bitable 三级标签回填、ai98 Gemini 新模型/探针/alias。
+  - 未解决事项仍为：4 个 cron error；`openclaw doctor --fix` 提示。
