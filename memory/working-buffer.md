@@ -249,3 +249,9 @@ lifecycle: P0
 [2026-03-13 17:14 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger timer/log normal; context 73% entered active flush; memory/shared-soul/analyze all ok; 4 cron errors remain; doctor --fix prompt still present; key work today flushed to files.
+[2026-03-13 17:15 CST] User request
+- User: 测试 ai98/gemini-3-flash-preview 是否正常，curl 下
+- Assistant plan: use curl against ai98 /chat/completions with the shared provider key and inspect response/model field.
+[2026-03-13 17:16 CST] Model probe
+- User: test ai98/gemini-3-flash-preview via curl.
+- Assistant: probe1 got HTTP 200 but empty content with finish_reason=length; probe2 got HTTP 200 and content='ping'. Conclusion: model is connected/usable on ai98 but tiny-token probe can false-negative.
