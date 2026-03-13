@@ -200,3 +200,14 @@ lifecycle: P0
 - Flushed:
   - 今日主要动作：Bitable `三级标签` 字段回填已完成并校验；ai98 新增 `gemini-3-flash-preview` 已注册生效。
   - 未解决事项：4 个 cron 仍 error；`openclaw doctor --fix` 提示仍在。
+## 2026-03-13 17:44 CST
+- Context: 81% (163k/200k)
+- Level: Emergency Flush
+- Reason: Heartbeat 巡检发现会话超过 80%，需要在下一轮前完成关键上下文外写，防止压缩丢失。
+- Flushed:
+  - 今日关键成果：
+    1. 全局共享技能 `article-card-to-bitable` 已创建并挂到全局 skills，触发词为“链接 + 萃取/提炼/抽卡/入表”。
+    2. 指定 Bitable 已新增并收口为 `三级标签` 字段，5 条历史记录已成功按 MECE 回填。
+    3. ai98 新增 `gemini-3-flash-preview`，并完成 curl 探针与和 `gemini-3.1-flash-lite-preview` 的速度/稳定性对比。
+    4. 已为两个 ai98 Gemini 模型新增 alias：`Gemini-3-Flash-Preview`、`Gemini-3.1-Flash-Lite`。
+  - 当前未解决：4 个 cron error 仍在；`openclaw doctor --fix` 提示仍在。

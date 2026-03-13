@@ -273,3 +273,6 @@ lifecycle: P0
   - Gemini-3-Flash-Preview -> ai98/gemini-3-flash-preview
   - Gemini-3.1-Flash-Lite -> ai98/gemini-3.1-flash-lite-preview
 - Verified both appear in models aliases list and models status.
+[2026-03-13 17:44 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger timer/log normal; context 81% emergency flush executed; key outcomes flushed (global article-card skill, bitable 三级标签 backfill, ai98 gemini model add/probe/aliases); 4 cron errors remain; doctor --fix prompt still present.
