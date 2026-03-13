@@ -263,3 +263,11 @@ lifecycle: P0
   - trigger timer/log 正常
   - MEMORY / shared soul / memory analyze 正常
   - 剩余唯一显著问题：`SEM-每日高价值经验写回-v2` 最新状态仍为 error
+## 2026-03-13 22:32 CST
+- Context: 79% (157k/200k)
+- Level: Active Flush
+- Reason: Heartbeat 巡检时上下文仍高于 70%，且新版 cron 出现 2 个 error，需要外写剩余问题集合。
+- Flushed:
+  - trigger timer/log 正常
+  - MEMORY / shared soul / memory analyze 正常
+  - 剩余问题：`SEM-每日高价值经验写回-v2` 与 `memory-evolution-autopilot-v2` 当前为 error

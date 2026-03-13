@@ -333,3 +333,6 @@ lifecycle: P0
 [2026-03-13 22:19 CST] User decision
 - User: 可以
 - Assistant: proceed to draft the card constitution based on fractal/information-typing design.
+[2026-03-13 22:32 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger/log normal; context 79% active flush continued; memory/shared-soul/analyze ok; remaining visible issues are 2 cron errors: SEM-v2 and memory-evolution-autopilot-v2.
