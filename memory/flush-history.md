@@ -218,3 +218,10 @@ lifecycle: P0
 - Flushed:
   - 今日关键成果已外写：全局 article-card skill、Bitable 三级标签回填、ai98 Gemini 新模型/探针/alias。
   - 未解决事项仍为：4 个 cron error；`openclaw doctor --fix` 提示。
+## 2026-03-13 19:14 CST
+- Context: 87% (174k/200k)
+- Level: Emergency Flush
+- Reason: Heartbeat 巡检发现会话进入 >85% 区间，需要持续完整外写避免下一轮压缩导致上下文丢失。
+- Flushed:
+  - 关键成果仍已固化：全局 article-card skill、生效的 Bitable `三级标签` 回填、ai98 新模型注册/探针/对比/alias。
+  - 当前未解决：4 个 cron error；`openclaw doctor --fix` 提示仍在。
