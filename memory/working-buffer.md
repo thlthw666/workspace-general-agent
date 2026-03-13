@@ -308,3 +308,6 @@ lifecycle: P0
   2) skill-graph = previous timeout + old validator error, but validator now shows 0 errors / 2 warnings
 - Applied fix: switched all 4 failing crons to ai98/gemini-3.1-flash-lite-preview and timeoutSeconds=900
 - Current visible state: daily report cron is running; other reruns are enqueued and awaiting finished records.
+[2026-03-13 20:45 CST] Heartbeat
+- User: heartbeat poll
+- Assistant: trigger/log normal; context 81% and emergency flush continued; doctor fix remains effective; cron repair narrowed to 1 running + 3 error.

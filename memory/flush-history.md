@@ -240,3 +240,11 @@ lifecycle: P0
   - `openclaw doctor --fix` 已完成
   - `openclaw cron list` 中 doctor 提示已消失
   - 剩余未解决仅为 4 个 error cron
+## 2026-03-13 20:45 CST
+- Context: 81% (161k/200k)
+- Level: Emergency Flush (continued)
+- Reason: 心跳巡检时上下文仍高位，且 cron 修复仍在进行中，需要外写最新剩余问题集合。
+- Flushed:
+  - trigger timer/log 正常
+  - doctor 迁移提示已清除
+  - cron 剩余状态：1 running + 3 error
