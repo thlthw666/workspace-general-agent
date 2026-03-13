@@ -225,3 +225,10 @@ lifecycle: P0
 - Flushed:
   - 关键成果仍已固化：全局 article-card skill、生效的 Bitable `三级标签` 回填、ai98 新模型注册/探针/对比/alias。
   - 当前未解决：4 个 cron error；`openclaw doctor --fix` 提示仍在。
+## 2026-03-13 19:44 CST
+- Context: 86% (171k/200k)
+- Level: Emergency Flush
+- Reason: Heartbeat 巡检显示上下文仍高于 85%，需要继续外写关键状态避免后续压缩丢失。
+- Flushed:
+  - 当前稳定状态：trigger timer/log 正常；记忆质量正常；shared soul guard 通过。
+  - 未解决事项：4 个 cron error；`openclaw doctor --fix` 提示仍在。
