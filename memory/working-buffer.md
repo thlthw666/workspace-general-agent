@@ -382,3 +382,7 @@ lifecycle: P0
 [2026-03-14 07:59 CST] Heartbeat
 - User: heartbeat poll
 - Assistant: trigger/log 正常；context 85% 已执行 active flush；MEMORY/shared_soul/memory-analyze 均正常；无新增告警。
+
+## 2026-03-14 10:24 CST
+- 用户：Heartbeat 巡检。
+- 助手：已检查 timer / trigger.log / MEMORY / memory-optimizer / shared_soul_guard / cron / remediation timer / 环境；上下文 71% 已执行主动 Flush。当前需关注 3 个 cron error：trend-heartbeat-4h、SEM-每日高价值经验写回-v2、memory-evolution-autopilot-v2。
