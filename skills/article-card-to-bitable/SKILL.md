@@ -84,6 +84,22 @@ python3 scripts/extract_cards.py extract \
   --output result.json
 ```
 
+现在默认后端是：
+- `auto`：优先使用完整的 `OPENAI_API_KEY + OPENAI_MODEL`
+- 若未提供完整 OpenAI 环境，则自动回退到 `openclaw agent`
+- 回退默认 agent：`writer-agent`
+
+也可显式指定：
+
+```bash
+python3 scripts/extract_cards.py extract \
+  --backend openclaw-agent \
+  --openclaw-agent writer-agent \
+  --input article.md \
+  --prompt-file references/knowledge-crystal-prompt.md \
+  --output result.json
+```
+
 ### 3) 归一化为 Bitable payload
 
 ```bash

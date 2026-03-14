@@ -4,9 +4,12 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -171,6 +174,134 @@ def extract_content_from_message(message_content: Any) -> str:
                 parts.append(item.get("text", ""))
         return "\n".join(parts)
     return str(message_content)
+
+
+def has_openclaw_cli() -> bool:
+    return shutil.which("openclaw") is not None
+
+
+def _coerce_positive_int(value: Any, default: int) -> int:
+    try:
+        parsed = int(str(value).strip())
+        return parsed if parsed > 0 else default
+    except (TypeError, ValueError):
+        return default
+
+
+def resolve_model_caller(args) -> Dict[str, Any]:
+    backend = getattr(args, "backend", None) or "auto"
+
+    api_key = getattr(args, "api_key", None) or os.getenv("OPENAI_API_KEY")
+    base_url = getattr(args, "base_url", None) or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+    model = getattr(args, "model", None) or os.getenv("OPENAI_MODEL")
+
+    openclaw_agent = getattr(args, "openclaw_agent", None) or os.getenv("OPENCLAW_AGENT_ID") or "writer-agent"
+    openclaw_timeout = _coerce_positive_int(
+        getattr(args, "openclaw_timeout", None) or os.getenv("OPENCLAW_AGENT_TIMEOUT"),
+        180,
+    )
+    openclaw_thinking = getattr(args, "openclaw_thinking", None) or os.getenv("OPENCLAW_AGENT_THINKING") or "medium"
+
+    if backend == "auto":
+        if api_key and model:
+            backend = "openai-compat"
+        elif has_openclaw_cli():
+            backend = "openclaw-agent"
+        elif not api_key:
+            raise SystemExit("缺少模型调用配置：既没有 OPENAI_API_KEY，也没有可用的 openclaw CLI")
+        else:
+            raise SystemExit("缺少模型调用配置：既没有 OPENAI_MODEL，也没有可用的 openclaw CLI")
+
+    if backend == "openai-compat":
+        if not api_key:
+            raise SystemExit("缺少 API key：请传 --api-key 或设置 OPENAI_API_KEY")
+        if not model:
+            raise SystemExit("缺少 model：请传 --model 或设置 OPENAI_MODEL")
+        return {
+            "mode": "openai-compat",
+            "api_key": api_key,
+            "base_url": base_url,
+            "model": model,
+        }
+
+    if backend == "openclaw-agent":
+        if not has_openclaw_cli():
+            raise SystemExit("未找到 openclaw CLI：无法使用 --backend openclaw-agent")
+        return {
+            "mode": "openclaw-agent",
+            "agent_id": openclaw_agent,
+            "timeout": openclaw_timeout,
+            "thinking": openclaw_thinking,
+        }
+
+    raise SystemExit(f"不支持的 backend：{backend}")
+
+
+def _extract_json_blob(text: str) -> dict:
+    decoder = json.JSONDecoder()
+    for idx, ch in enumerate(text):
+        if ch not in "[{":
+            continue
+        try:
+            payload, _ = decoder.raw_decode(text[idx:])
+            if isinstance(payload, dict):
+                return payload
+        except json.JSONDecodeError:
+            continue
+    raise RuntimeError(f"无法解析 openclaw agent 返回的 JSON：{text[:500]}")
+
+
+def call_openclaw_agent(prompt: str, agent_id: str, timeout: int = 180, thinking: str = "medium") -> Dict[str, Any]:
+    session_id = f"article-card-extract-{uuid.uuid4()}"
+    wrapped_prompt = (
+        "你正在为一个结构化抽卡脚本提供结果。"
+        "必须只输出一个 JSON 对象，不要代码块，不要解释，不要前后缀。\n\n"
+        f"{prompt}"
+    )
+    command = [
+        "openclaw",
+        "agent",
+        "--agent",
+        agent_id,
+        "--message",
+        wrapped_prompt,
+        "--json",
+        "--timeout",
+        str(timeout),
+        "--session-id",
+        session_id,
+    ]
+    if thinking:
+        command.extend(["--thinking", thinking])
+
+    completed = subprocess.run(command, capture_output=True, text=True, check=False)
+    if completed.returncode != 0:
+        raise RuntimeError(
+            "openclaw agent 调用失败"
+            f" (exit={completed.returncode})\nstdout:\n{completed.stdout[-2000:]}\nstderr:\n{completed.stderr[-2000:]}"
+        )
+
+    payload = _extract_json_blob(completed.stdout)
+    if payload.get("status") != "ok":
+        raise RuntimeError(f"openclaw agent 返回异常状态：{json.dumps(payload, ensure_ascii=False)}")
+
+    result = payload.get("result") or {}
+    texts = [item.get("text", "") for item in (result.get("payloads") or []) if item.get("text")]
+    content = "\n\n".join(texts).strip()
+    if not content:
+        raise RuntimeError("openclaw agent 未返回文本 payload")
+
+    agent_meta = (result.get("meta") or {}).get("agentMeta") or {}
+    return {
+        "text": content,
+        "raw_response": payload,
+        "meta": {
+            "agent_id": agent_id,
+            "session_id": agent_meta.get("sessionId") or session_id,
+            "provider": agent_meta.get("provider"),
+            "model": agent_meta.get("model"),
+        },
+    }
 
 
 def call_openai_compat(prompt: str, model: str, api_key: str, base_url: str, temperature: float = 0.2) -> dict:
@@ -948,20 +1079,38 @@ def command_extract(args) -> int:
             sys.stdout.write(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
 
-    api_key = args.api_key or os.getenv("OPENAI_API_KEY")
-    base_url = args.base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
-    model = args.model or os.getenv("OPENAI_MODEL")
-    if not api_key:
-        raise SystemExit("缺少 API key：请传 --api-key 或设置 OPENAI_API_KEY")
-    if not model:
-        raise SystemExit("缺少 model：请传 --model 或设置 OPENAI_MODEL")
+    backend = resolve_model_caller(args)
 
-    raw_response = call_openai_compat(prompt, model, api_key, base_url, temperature=args.temperature)
-    choices = raw_response.get("choices") or []
-    if not choices:
-        raise SystemExit("模型响应缺少 choices")
-    message = choices[0].get("message", {})
-    card_text = extract_content_from_message(message.get("content", ""))
+    if backend["mode"] == "openai-compat":
+        raw_response = call_openai_compat(
+            prompt,
+            backend["model"],
+            backend["api_key"],
+            backend["base_url"],
+            temperature=args.temperature,
+        )
+        choices = raw_response.get("choices") or []
+        if not choices:
+            raise SystemExit("模型响应缺少 choices")
+        message = choices[0].get("message", {})
+        card_text = extract_content_from_message(message.get("content", ""))
+        model_name = backend["model"]
+        base_url = backend["base_url"]
+    else:
+        openclaw_result = call_openclaw_agent(
+            prompt,
+            backend["agent_id"],
+            timeout=backend["timeout"],
+            thinking=backend["thinking"],
+        )
+        raw_response = openclaw_result.get("raw_response") or {"backend": "openclaw-agent"}
+        card_text = openclaw_result["text"]
+        meta = openclaw_result.get("meta") or {}
+        model_name = meta.get("model") or backend["agent_id"]
+        base_url = "openclaw://agent"
+        backend["session_id"] = meta.get("session_id")
+        backend["provider"] = meta.get("provider")
+
     parsed = parse_card_text(
         card_text,
         article_title=args.article_title,
@@ -970,8 +1119,9 @@ def command_extract(args) -> int:
     )
     result = {
         "prompt": prompt,
-        "model": model,
+        "model": model_name,
         "base_url": base_url,
+        "backend": backend,
         "article_title": args.article_title,
         "article_url": args.article_url,
         "published_time": args.published_time,
@@ -1011,15 +1161,19 @@ def build_parser() -> argparse.ArgumentParser:
     render_prompt_cmd.add_argument("--output", help="Optional output file.")
     render_prompt_cmd.set_defaults(func=command_render_prompt)
 
-    extract_cmd = sub.add_parser("extract", help="Call an OpenAI-compatible model and parse the returned structured card.")
+    extract_cmd = sub.add_parser("extract", help="Call a model backend and parse the returned structured card.")
     extract_cmd.add_argument("--input", required=True, help="Path to article markdown/text.")
     extract_cmd.add_argument("--prompt-file", required=True, help="Prompt template path.")
     extract_cmd.add_argument("--article-title", default="", help="Article title.")
     extract_cmd.add_argument("--article-url", default="", help="Article URL.")
     extract_cmd.add_argument("--published-time", default="", help="Article publish time.")
+    extract_cmd.add_argument("--backend", choices=["auto", "openai-compat", "openclaw-agent"], default="auto", help="Model backend. auto 优先完整 OpenAI 环境，否则回退到 openclaw agent。")
     extract_cmd.add_argument("--api-key", help="OpenAI-compatible API key.")
     extract_cmd.add_argument("--base-url", help="OpenAI-compatible base url, default env OPENAI_BASE_URL or https://api.openai.com/v1")
     extract_cmd.add_argument("--model", help="OpenAI-compatible model name.")
+    extract_cmd.add_argument("--openclaw-agent", default="writer-agent", help="When backend=openclaw-agent/auto fallback, which OpenClaw agent to call. Default: writer-agent")
+    extract_cmd.add_argument("--openclaw-timeout", type=int, default=180, help="Timeout seconds for openclaw agent backend.")
+    extract_cmd.add_argument("--openclaw-thinking", default="medium", help="Thinking level for openclaw agent backend.")
     extract_cmd.add_argument("--temperature", type=float, default=0.2)
     extract_cmd.add_argument("--dry_run", "--dry-run", dest="dry_run", action="store_true", help="Only render prompt; do not call the model.")
     extract_cmd.add_argument("--output", help="Output JSON path.")
