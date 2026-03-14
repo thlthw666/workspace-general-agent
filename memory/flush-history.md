@@ -420,3 +420,12 @@ lifecycle: P0
   - 复核 trigger timer / trigger.log 正常
   - 复核 shared_soul_guard ok=true
   - 当前仍有 3 个 cron 任务处于 error，且 `trend-heartbeat-4h` 将在 13:00 再次触发
+
+## 2026-03-14 13:25 CST
+- Context: 85% (170k/200k)
+- Reason: Heartbeat threshold >85%，执行 Emergency Flush。
+- Actions:
+  - 复核 trigger timer / trigger.log 正常
+  - 复核 shared_soul_guard ok=true
+  - 13:00 后 trend-heartbeat-4h 仍为 error（25 分钟前失败）
+  - 当前仍有 3 个 cron 任务处于 error

@@ -406,3 +406,7 @@ lifecycle: P0
 ## 2026-03-14 12:53 CST
 - 用户：Heartbeat 巡检。
 - 助手：上下文 81%，已执行主动 Flush；trigger timer 正常，trigger.log 最新 12:30，shared_soul_guard ok=true；当前仍有 3 个 cron error，其中 `trend-heartbeat-4h` 将在 13:00 再次触发。
+
+## 2026-03-14 13:25 CST
+- 用户：Heartbeat 巡检。
+- 助手：上下文 85%，已执行 Emergency Flush；trigger timer 正常，trigger.log 最新 13:00，shared_soul_guard ok=true；13:00 后 `trend-heartbeat-4h` 仍是 error（约 25 分钟前失败），另外 `SEM-每日高价值经验写回-v2`、`memory-evolution-autopilot-v2` 仍 error。
