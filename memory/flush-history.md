@@ -447,3 +447,4 @@ lifecycle: P0
   - 复核 MEMORY.md 结构正常、memory analyze 质量良好
   - 复核 shared_soul_guard ok=true
   - 当前仍有 3 个 cron 任务处于 error，其中 trend-heartbeat-4h 距离上次失败已 2 小时
+- 2026-03-15 07:56 CST | context=72% | action=Active Flush | reason=heartbeat threshold crossed; preserved current alert state for trend-heartbeat errors and disk 80%
