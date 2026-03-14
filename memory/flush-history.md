@@ -370,3 +370,4 @@ lifecycle: P0
 - 保存内容: 07:24 heartbeat 巡检结果；trigger/timer 正常；MEMORY 结构正常；memory-analyze 正常；cron 运行态与 list 展示仍不一致，待继续复核。
 
 - 2026-03-14 07:59 CST | Active Flush | context=85% | heartbeat巡检触发；已补写daily notes与working-buffer。
+- 2026-03-14 09:22 CST | context=71% | reason=heartbeat active flush threshold crossed (>70%) | action=写入今日 heartbeat 巡检摘要并完成主动 flush
