@@ -379,3 +379,11 @@ lifecycle: P0
   - 记录本轮 heartbeat 巡检结果
   - 发现定时触发链路正常
   - 发现 3 个 cron 任务当前为 error，需要后续处理
+
+## 2026-03-14 10:53 CST
+- Context: 73% (145k/200k)
+- Reason: Heartbeat threshold >70%，执行主动 Flush。
+- Actions:
+  - 复核 trigger timer / trigger.log 正常
+  - 复核 memory 质量良好，无需优化
+  - 复核 shared_soul_guard ok=true
