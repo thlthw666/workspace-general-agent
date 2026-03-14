@@ -368,3 +368,5 @@ lifecycle: P0
 ## 2026-03-14 07:24 CST
 - 触发原因: Heartbeat 巡检发现 session_status 上下文占用 129%（>85%，Emergency Flush）
 - 保存内容: 07:24 heartbeat 巡检结果；trigger/timer 正常；MEMORY 结构正常；memory-analyze 正常；cron 运行态与 list 展示仍不一致，待继续复核。
+
+- 2026-03-14 07:59 CST | Active Flush | context=85% | heartbeat巡检触发；已补写daily notes与working-buffer。
