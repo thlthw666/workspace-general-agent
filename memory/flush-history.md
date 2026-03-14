@@ -387,3 +387,12 @@ lifecycle: P0
   - 复核 trigger timer / trigger.log 正常
   - 复核 memory 质量良好，无需优化
   - 复核 shared_soul_guard ok=true
+
+## 2026-03-14 11:22 CST
+- Context: 73% (147k/200k)
+- Reason: Heartbeat threshold >70%，执行主动 Flush。
+- Actions:
+  - 复核 trigger timer / trigger.log 正常
+  - 复核 memory 质量良好，无需优化
+  - 复核 shared_soul_guard ok=true
+  - 当前仍有 3 个 cron 任务处于 error
