@@ -8,8 +8,10 @@
 - 当前 `agents.list[0]` 是 `general-agent`，所以一旦启用隐式默认兜底，请求最容易掉到 `general-agent`。
 - OpenClaw 文档同时支持更可控的显式 fallback：`accountId: "*"` 的 channel 级绑定；这比全局默认 agent 更可治理。
 - 当前根级 Feishu bindings 已覆盖：`main / stock-analyst / cognitive-agent / trend-agent / tech-explorer-agent / writer-agent`。
-- `check_feishu_binding_guard.py --strict` 当前结果：`total=7 bound=6 fail=1`，缺失项是 `default`。
-- `openclaw status` 显示 Feishu 为 `accounts 6/7`，与守卫结果一致：`default` 账号存在，但未绑定。
+- 旧版 `check_feishu_binding_guard.py --strict` 结果是：`total=7 bound=6 fail=1`，缺失项是 `default`。
+- 进一步读插件源码后确认：`default` 不是“真实账号”，而是 Feishu 默认配置槽；它没有 `appId/appSecret`，`configured=False`、`enabled=False`。
+- `openclaw status` 显示 Feishu 为 `accounts 6/7`，本质上也是“6 个真实可用账号 + 1 个默认配置槽”。
+- 因此当前更合理的守卫口径应是：**只校验 configured 且 enabled 的真实账号必须有 root binding**，不把 `default` 配置槽算进缺失绑定。
 
 ### 判断
 - 对当前多账号、多代理架构，默认兜底回退**不该作为常态设计**；保留 fail-closed 更稳。

@@ -7,9 +7,17 @@ from pathlib import Path
 from typing import Any
 
 
+def _is_real_feishu_account(value: Any) -> bool:
+    if not isinstance(value, dict):
+        return False
+    configured = bool(value.get("appId") and value.get("appSecret"))
+    enabled = bool(value.get("enabled", configured))
+    return configured and enabled
+
+
 def _feishu_accounts(cfg: dict[str, Any]) -> list[str]:
     accounts = cfg.get("channels", {}).get("feishu", {}).get("accounts", {}) or {}
-    return sorted(name for name, value in accounts.items() if isinstance(value, dict))
+    return sorted(name for name, value in accounts.items() if _is_real_feishu_account(value))
 
 
 def _feishu_bound_accounts(cfg: dict[str, Any]) -> set[str]:

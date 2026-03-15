@@ -11,7 +11,12 @@
 - 09:13 运行 `openclaw status`：Feishu 状态为 `accounts 6/7`，与 guard 结果一致。
 - 09:16 用户要求“启动长任务协议进行”。现已将活跃计划切换为本任务。
 
+## 进一步进展
+- 09:5x 读取 Feishu 插件源码：确认 `default` account 在当前配置里 `configured=False`、`enabled=False`，其作用是默认配置槽，不是实际接流账号。
+- 09:5x 定位守卫误报根因：`scripts/check_feishu_binding_guard.py` 之前把 `accounts` 下所有 dict 都当作真实账号，导致把 `default` 误计入“缺 root binding”。
+- 09:5x 决定最小修复路径：不改路由配置，只修守卫口径——仅检查 configured 且 enabled 的真实账号。
+
 ## 下一步
-1. 确认 `default` account 是否实际接流
-2. 设计 `default` 的最小修复方案（补绑定 / 下线 / 忽略策略）
-3. 完成 fail-closed 回归验证并向用户汇报
+1. 运行修正后的 `check_feishu_binding_guard.py --strict`
+2. 确认告警清零且不影响 fail-closed
+3. 向用户汇报最终结论与最小修复方案
