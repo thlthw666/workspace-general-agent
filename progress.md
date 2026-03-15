@@ -16,7 +16,9 @@
 - 09:5x 定位守卫误报根因：`scripts/check_feishu_binding_guard.py` 之前把 `accounts` 下所有 dict 都当作真实账号，导致把 `default` 误计入“缺 root binding”。
 - 09:5x 决定最小修复路径：不改路由配置，只修守卫口径——仅检查 configured 且 enabled 的真实账号。
 
-## 下一步
-1. 运行修正后的 `check_feishu_binding_guard.py --strict`
-2. 确认告警清零且不影响 fail-closed
-3. 向用户汇报最终结论与最小修复方案
+## 最终结果
+- 已运行修正后的 `check_feishu_binding_guard.py --strict`，结果为 `total=6 bound=6 fail=0`。
+- 已确认 `default` 不是实际飞书账号，而是默认配置槽；因此不应要求 root binding。
+- 已确认 `main -> general-agent` 仍是显式 binding，不是默认兜底。
+- 已确认当前策略应继续保持 fail-closed，不恢复全局默认兜底。
+- 本次最小修复已完成：只修守卫脚本口径，不改线上 routing。

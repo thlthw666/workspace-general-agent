@@ -23,7 +23,7 @@
 2. 当前配置静态审计（complete）
 3. 运行态 / 守卫校验（complete）
 4. 缺口分析与最小修复方案（complete）
-5. 用户结论与后续动作（in_progress）
+5. 用户结论与后续动作（complete）
 
 ## 当前重点
 - 已确认 `main -> general-agent` 是**根级 bindings 显式命中**，不是默认兜底
