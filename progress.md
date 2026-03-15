@@ -1,13 +1,17 @@
 # Progress
 
-- 12:08 接到个人日程看板三项优化需求：隐藏状态、跨日任务、飞书日历联动。
-- 12:09 建立文件化计划，先核查 Feishu 能力边界。
-- 12:10 试探 Feishu 能力：Bitable 支持 `gantt`，不支持 `calendar` 视图；Calendar API 可访问，但当前 scopes 不足以确认可写入用户个人日历。
-- 12:11 验证 Kanban 卡片隐藏状态：开放 API 暂未提供稳定可用写法。
-- 12:12 落地跨日任务：`日期` 改为 `开始日期`，新增 `结束日期`，新建 `🌈跨日安排` 与 `🌉跨日任务` 视图。
-- 12:13 修正个人日程看板状态体系，统一为更温和的文案：先放这 / 今天做 / 这周推进 / 等一等 / 完成啦。
-- 12:14 给 2 条示例任务补上结束日期，确保跨日视图打开即有样例可看。
-- 12:20 新增 `任务分类` 单选字段，按“一级/二级”压成一个字段，避免增加录入负担。
-- 12:31 新增一个按任务分类查看的视图，优先尝试做成 kanban 分类看板。
-- 12:40 用户要求直接打通个人主日历。
-- 12:42 核验结果：当前 Feishu app scopes 中没有任何 calendar scope；tenant token 只能看到 1 个 `openclaw` 日历，可写该日历，但不能证明是用户个人主日历。当前链路未具备直写个人主日历的权限条件。
+## 2026-03-15 Feishu Routing 审计
+- 09:07 用户追问：默认兜底回退是否有必要、是否会影响代理响应，并要求阅读 OpenClaw 文档后回答。
+- 09:08 使用 Context7 MCP 查询 OpenClaw 文档，确认默认路由顺序末尾确实会落到 default agent / 列表第一项 / main。
+- 09:09 已向用户给出结论：对当前多代理 Feishu 架构，不建议保留默认兜底；更稳的是继续 fail-closed，若未来要兜底，也应用显式 `accountId: "*"` binding。
+- 09:11 用户选择“1，方案A”：审当前 routing 配置，并继续保持 fail-closed。
+- 09:12 记录用户决策到 `memory/2026-03-15.md`。
+- 09:12 静态核查 `/root/.openclaw/openclaw.json`：`main -> general-agent` 为根级显式绑定；`defaults.agent = None`；`agents.list[0] = general-agent`。
+- 09:12 运行 `check_feishu_binding_guard.py --strict`：发现唯一缺口为 `default` account 缺少 root binding。
+- 09:13 运行 `openclaw status`：Feishu 状态为 `accounts 6/7`，与 guard 结果一致。
+- 09:16 用户要求“启动长任务协议进行”。现已将活跃计划切换为本任务。
+
+## 下一步
+1. 确认 `default` account 是否实际接流
+2. 设计 `default` 的最小修复方案（补绑定 / 下线 / 忽略策略）
+3. 完成 fail-closed 回归验证并向用户汇报

@@ -1,28 +1,27 @@
 # Findings
 
-## 已确认能力边界
-- Kanban 卡片“隐藏状态字段”暂无稳定开放 API。尝试 `hidden_fields` / `card_hidden_fields` / `display_fields` 等写法，接口要么报校验错，要么直接忽略。
-- Bitable 支持的视图类型里有 `gantt`，没有 `calendar` / `timeline`。
-- 日期字段过滤支持 `isNotEmpty`，因此可以做“跨日任务”视图（基于结束日期非空）。
-- 飞书 Calendar API 可访问，但当前 app scopes 列表里没有明确的 calendar user/tenant 写权限；现阶段无法确认能安全写入用户个人日历。
-- Kanban 视图可以新建，但通过开放 API 指定“按哪个字段分组”时，接口目前会 200 接受却返回 `property:null`，属于典型的“表面成功、配置未显式落地”。
+## 当前任务：Feishu Routing 审计（2026-03-15）
 
-## 已落地或可落地的最小方案
-- 将 `日期` 改为 `开始日期`
-- 新增 `结束日期`（只在跨日任务时填写）
-- 新增 `🌈跨日安排`（gantt）与 `🌉跨日任务`（结束日期非空筛选）
-- 保持日程录入极简：单日任务仍只填 事项 + 状态 + 开始日期
-- 新增 `任务分类` 单选字段，但用 `一级/二级` 压缩进一个栏目，减少录入成本
-- 新增 `🧭分类看板` 视图，作为按任务分类浏览的入口
+### 已确认结论
+- 当前 Feishu 主账号 `main` 是通过**根级 `bindings[]`** 显式绑定到 `general-agent`。
+- 当前配置里 `defaults.agent = None`，但 OpenClaw 文档明确：当无 binding 命中时，系统仍可能回退到 `agents.list[].default`、列表第一项，最后到 `main`。
+- 当前 `agents.list[0]` 是 `general-agent`，所以一旦启用隐式默认兜底，请求最容易掉到 `general-agent`。
+- OpenClaw 文档同时支持更可控的显式 fallback：`accountId: "*"` 的 channel 级绑定；这比全局默认 agent 更可治理。
+- 当前根级 Feishu bindings 已覆盖：`main / stock-analyst / cognitive-agent / trend-agent / tech-explorer-agent / writer-agent`。
+- `check_feishu_binding_guard.py --strict` 当前结果：`total=7 bound=6 fail=1`，缺失项是 `default`。
+- `openclaw status` 显示 Feishu 为 `accounts 6/7`，与守卫结果一致：`default` 账号存在，但未绑定。
 
-## 任务分类方案
-- 工作：会议 / 文件 / 事物 / 其他
-- 生活：娃娃 / 健康 / 家庭 / 其他
-- 投资：股票 / ETF / 期货 / 策略
-- AI：阅读 / 写作 / 工具 / 探索
+### 判断
+- 对当前多账号、多代理架构，默认兜底回退**不该作为常态设计**；保留 fail-closed 更稳。
+- 现在真正的配置缺口不是 `main`，而是 `default` account 的存在方式与绑定策略不一致。
 
-## 当前结论
-- 需求 1（卡片隐藏状态）：自动化接口层暂不可稳做，只能保留为前端手调候选。
-- 需求 2（跨日任务显示）：可做，且已按最小字段增量方案落地。
-- 需求 3（显示到飞书日历）：需要额外确认 calendar 权限与目标日历归属；当前更稳的先用 gantt 视图替代。
-- 分类视图：入口已建好，但若要 100% 确认按“任务分类”分栏，建议在前端看板里手动看一眼；如果 Feishu 前端默认未按分类分组，则需要用户在前端点一次分组字段。 
+### 当前待确认点
+- `default` account 在现网是否真的参与接流，还是只是残留配置项
+- 对 `default` 的最佳处理方式是：补 root binding、关闭/删除该 account，还是调整守卫逻辑忽略未启用默认账号
+
+---
+
+## 上一任务摘录：个人日程看板优化
+- Kanban 卡片隐藏状态字段暂无稳定开放 API
+- Bitable 支持 gantt，不支持 calendar 视图
+- 跨日任务最小方案已落地
