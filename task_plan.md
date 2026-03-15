@@ -21,10 +21,10 @@
 - [ ] 完成修复后做运行态验证，并给用户清晰结论
 
 ## 阶段
-1. 现状盘点（in_progress）
-2. 残留故障定位（pending）
-3. 最小修复设计（pending）
-4. 实施修复（pending）
+1. 现状盘点（complete）
+2. 残留故障定位（complete）
+3. 最小修复设计（complete）
+4. 实施修复（in_progress）
 5. 回归验证与结论（pending）
 
 ## 当前判断（启动时）
