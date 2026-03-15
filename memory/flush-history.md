@@ -449,3 +449,4 @@ lifecycle: P0
   - 当前仍有 3 个 cron 任务处于 error，其中 trend-heartbeat-4h 距离上次失败已 2 小时
 - 2026-03-15 07:56 CST | context=72% | action=Active Flush | reason=heartbeat threshold crossed; preserved current alert state for trend-heartbeat errors and disk 80%
 - 2026-03-15 08:11 CST | context=81% | action=Active Flush | reason=heartbeat threshold crossed; preserved 08:00 trigger ok, trend-heartbeat-4h error, watchdog error, disk 80%
+- 2026-03-15 08:42 CST | context=85% | action=Active Flush | reason=heartbeat high-water mark; preserved 08:30 trigger ok, trend-heartbeat-4h still error, watchdog recovered, disk 80%
