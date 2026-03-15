@@ -1,34 +1,62 @@
 # Findings
 
-## 当前任务：Heartbeat / Cron 整体收口（2026-03-15）
+## 当前任务：Heartbeat / Cron / 汇总节奏整体整合（2026-03-15）
 
-### 启动时已知事实
-- `openclaw-trigger.timer` 持续 active/waiting，`logs/trigger.log` 已稳定推进到 `2026-03-15T13:00:00+08:00 status=ok`。
-- `shared_soul_guard` 多轮为 `ok=true, issues=0`。
-- `memory-optimizer/analyze.py` 多轮结论一致：`记忆质量良好，无需优化`。
-- `openclaw-skill-graph-remediation.timer` 当前 active/waiting，日志最新 03:12，正常。
-- 当前 cron 面板显示：
-  - `trend-heartbeat-watchdog` = `ok`
-  - `trend-heartbeat-4h` = `error`
-  - `SEM-每日高价值经验写回-v2` = `ok`
-  - `memory-evolution-autopilot-v2` = `ok`
-- `trend-heartbeat-4h` 在 13:00 新一轮运行后仍 error，因此它不是“历史脏状态未清”，而是现行故障。
-- 工作区磁盘当前为 `/dev/vda2 59G 45G 12G 80% /`，仍在 HEARTBEAT 边缘阈值。
+### 用户最新拍板
+- 趋势心跳的投递仍由 **trend-agent** 负责
+- 其他定时与 heartbeat 调整，按已讨论方案推进
+- 新增一个每天 **07:00** 的“整体任务完成情况汇总”
+- 明确要求：**不要零碎重复投递**，改为更集中、更稳定的节奏
+- 已明确进入**长任务模式**
 
-### 初步判断
-- 心跳/触发/记忆维护主链路大体已恢复，当前不属于“全局性 cron 崩盘”。
-- 真正未收口的核心残留更像是：`trend-heartbeat-4h` 的专项失败（可能仍与 Feishu 投递、文档权限、模型链、或 trend-agent 独立链路有关）。
-- 当前需要避免的误判是：把“多数 cron 已 ok”误当成“整套任务都修完了”。
+### 已确认事实
+- `trend-heartbeat-4h` 最近两次失败，核心不是内容没生成，而是 `deliveryStatus=not-delivered`，错误为 `⚠️ Message failed`
+- 其 cron delivery 当前写的是：`to = user:ou_246749a8a8a07f567a0548598f8f24b1`
+- 当前与我对话的石头哥是：`ou_272fe1aafc03cddaefb8a3706c67bd71`
+- 这说明：trend 主任务当前很可能仍在往旧/错对象投递，属于**投递层配置错误**
+- `trend-heartbeat-watchdog` 最近一轮失败为 `cron: job execution timed out`，超时 420 秒；上一轮成功只用了约 95 秒，说明 watchdog scope 漂移，不是任务天然很重
+- `general-agent` 现有维护型 cron 基本正常，主要需要做的是**时间错峰**，而不是功能性大修
+- `tech-explorer-agent/HEARTBEAT.md` 中仍残留 `kimi-proxy keepalive`，与当前已停用 Kimi 保活链路不一致，应视为过期逻辑
 
-### 已定位根因（新增）
-- `trend-heartbeat-4h` 最近一次失败不是模型链、不是文档写入，而是**最后一步 Feishu 通知发送失败**。
-- 直接证据：`/root/.openclaw/agents/trend-agent/sessions/eacf633d-0bdb-48aa-b14f-2752eb67e20e.jsonl` 中，13:00 轮次先成功完成文档写入与回读，随后调用：
-  - `feishu_get_user` 得到 `open_id = ou_9d97f5a651af8f03110bd505368c1b91`
-  - 再调用 `message.send`，`target = ou_9d97f5a651af8f03110bd505368c1b91`
-  - 工具返回：`Request failed with status code 400`
-- 同类模式在 2026-03-14 08:00 轮次也出现过，说明这是**稳定复现的通知策略错误**，不是偶发抖动。
-- 这意味着：`trend-heartbeat-4h` 的主要残留不是“主任务没跑”，而是“结果已产出，但最后通知步骤把当前会话回复错误地实现成了显式 target 推送”。
-- 当前更合理的 Feishu bot 规则应是：**给当前触发会话发消息时，直接用 `message.send` 回复当前会话，省略 `target`**。
+### 当前整合方向（已定）
+#### 分层
+1. **systemd**：只管底盘活性与基础设施
+2. **cron**：只管定时产出 / 巡检 / 汇总
+3. **HEARTBEAT**：只管巡检说明书与轻量检查，不再承载 infra 保活
 
-### `disk 80%` 评估
-- 目前未发现磁盘占用 80% 已对 cron 运行构成直接故障；它仍是边缘风险，而不是本轮 `trend-heartbeat-4h` 的主因。
+#### 推送节奏
+- 把“零碎通知”收口为“关键结果 + 每天早晨 07:00 总汇总”
+- 趋势类仍保留独立主任务，但整体完成状态由 07:00 汇总做总入口
+- 白天尽量减少非必要重复投递
+
+### 候选时间表（待实施）
+- 07:00：新增“整体任务完成情况汇总”
+- 08:00：trend full
+- 08:45：trend watchdog
+- 08:50：shared-soul guard（后移）
+- 13:00：trend incremental
+- 13:45：trend watchdog
+- 20:00：trend incremental
+- 20:30：SEM 每日写回
+- 20:45：trend watchdog
+- 21:00：memory evolution
+- 21:20：夜间汇总
+- 22:00：每周深度对齐（仅周日）
+
+### 关键判断
+- 当前最值钱的一刀不是“大删任务”，而是：
+  1. 修正 trend 主任务 delivery 对象
+  2. 把 watchdog 严格瘦身
+  3. 加一个 07:00 面向用户的总汇总入口
+  4. 清除 tech-explorer 里的过期保活逻辑
+
+### 已实施结果
+- `trend-heartbeat-4h` 已改为投递到石头哥当前主 DM：`user:ou_272fe1aafc03cddaefb8a3706c67bd71`
+- `trend-heartbeat-4h` 已显式加 `timeoutSeconds=900`
+- `trend-heartbeat-watchdog` 已改为 `45 8,13,20 * * *`，`timeoutSeconds=540`，且继续保持静默 delivery
+- 新增 `每日早间任务完成情况汇总（07:00）-v1`，归属 `general-agent`，面向石头哥当前 DM 投递
+- `skill-graph-daily-audit` 与 `shared-soul-daily-guard-alert` 已转为静默 delivery
+- 夜间任务已错峰：`20:30 / 21:00 / 21:20 / 22:00(周日)`
+- `workspace-general-agent/HEARTBEAT.md` 已瘦身为轻量巡检
+- `workspace-tech-explorer-agent/HEARTBEAT.md` 已移除 kimi-proxy / SearXNG / Chrome CDP keepalive
+- 运行态验证已确认：新的 schedule / delivery / timeout 已写入 cron 配置

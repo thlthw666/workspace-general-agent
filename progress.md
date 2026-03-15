@@ -1,22 +1,29 @@
 # Progress
 
-## 2026-03-15 Heartbeat / Cron 整体收口
-- 13:19 用户明确要求：启动长任务协议，系统性思考 heartbeat、cron 等各类任务是否已修复；若未修复，则彻底整合修复。
-- 已按长任务协议切换计划文件：`task_plan.md` / `findings.md` / `progress.md` 改为本任务。
-- 启动时先做了一轮总盘点：
-  - `openclaw-trigger.timer` 正常
-  - `logs/trigger.log` 已推进到 13:00
-  - `shared_soul_guard` 正常
-  - `memory-analyze` 正常
-  - `trend-heartbeat-watchdog` 为 `ok`
-  - `trend-heartbeat-4h` 在 13:00 新一轮运行后仍为 `error`
-  - 磁盘占用 80%
-- 当前判断：不是“所有任务都没修”，也不是“全部修完”；当前需要重点突破的是 `trend-heartbeat-4h` 的现行故障。
-- 已继续下钻 `trend-heartbeat-4h` 最近一次失败 session，并定位到直接根因：Feishu 通知阶段错误地使用了显式 `target=open_id`，导致 `message.send` 返回 HTTP 400。
-- 已判断磁盘 80% 目前不是本轮主因，只是边缘风险。
-- 已完成的修复动作：
-  - 修改 `/root/.openclaw/workspace-trend-agent/HEARTBEAT.md`，把 Feishu 当前会话通知规则改为“`message.send` 回复当前会话时省略 `target`”。
-  - 修改 `/root/.openclaw/shared-memory/agent-runtime-rules-v2.md`，把这条规则上提为跨代理运行规则。
-  - 修改 `/root/.openclaw/workspace-trend-agent/.learnings/ERRORS.md`，移除“改用用户名 target”这一错误 workaround。
-- 当前状态：根因已锁定、规则已修，等待下一次真实运行完成回归验证。
-- 下一步：持续盯 `trend-heartbeat-4h` 下一轮运行结果；若仍 error，再读新 session 直接打第二层修复。
+## 2026-03-15 Heartbeat / Cron / 汇总节奏整体整合
+- 用户已确认：趋势心跳投递主体仍为 `trend-agent`。
+- 用户新增明确需求：每天 **07:00** 给石头哥一份“整体任务完成情况汇总”，不要继续白天零碎重复投递。
+- 用户已授权：按建议继续优化时间与节奏，并进入长任务模式。
+- 已将本轮长任务重新收口为：
+  1. trend 投递链路修正
+  2. watchdog 轻量化
+  3. general-agent 夜间任务错峰
+  4. 新增 07:00 汇总任务
+  5. tech-explorer 过期保活清理
+- 已重写计划文件，并完成实际配置修改。
+- 已完成的 cron 调整：
+  - `trend-heartbeat-4h`：修正投递对象到石头哥当前 DM，显式 timeout=900
+  - `trend-heartbeat-watchdog`：改到 `45 8,13,20 * * *`，timeout=540，delivery=none，prompt 收窄为最小补写
+  - `shared-soul-daily-guard-alert`：改到 `08:50`，timeout=300，delivery=none
+  - `skill-graph-daily-audit`：改为静默 delivery
+  - `SEM-每日高价值经验写回`：改到 `20:30`
+  - `memory-evolution-autopilot`：改到 `21:00`
+  - `每日夜间汇总报告`：改到 `21:20`，并更新 message 以避免和 07:00 汇总重复
+  - `SEM-每周深度对齐与缝合`：改到周日 `22:00`
+  - 新增 `每日早间任务完成情况汇总（07:00）-v1`
+- 已完成的 heartbeat 文件调整：
+  - `workspace-general-agent/HEARTBEAT.md` 改为轻量巡检版
+  - `workspace-trend-agent/HEARTBEAT.md` 增加“watchdog 静默补写”说明
+  - `workspace-tech-explorer-agent/HEARTBEAT.md` 清空过期保活职责
+- 已完成一轮只读回归验证：`openclaw cron list --json` 与相关 HEARTBEAT 文件内容已核对通过。
+- 当前残留：需要等待下一轮真实运行（07:00 / 08:00 / 13:45）验证运行态是否稳定恢复。
