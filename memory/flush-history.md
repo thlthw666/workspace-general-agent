@@ -568,3 +568,4 @@ lifecycle: P0
 - 2026-03-16 23:27 CST | context=75% | reason=heartbeat active flushing; trigger main chain healthy (latest 23:00, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and not worsening, no high-value anomaly
 - 2026-03-16 23:57 CST | context=75% | reason=heartbeat active flushing; trigger main chain healthy (latest 23:30, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and not worsening, no user-visible fault
 - 2026-03-17 00:27 CST | context=75% | reason=heartbeat active flushing; trigger main chain healthy (latest 00:00, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and not worsening, no user-visible fault
+- 2026-03-17 00:57 CST | context=75% | reason=heartbeat active flushing; trigger main chain healthy (latest 00:30, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and stable, no user-visible fault
