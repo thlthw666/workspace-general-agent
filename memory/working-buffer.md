@@ -1,3 +1,6 @@
+tags: [memory, lifecycle:P0]
+lifecycle: P0
+
 # Working Buffer
 
 ## 2026-03-15 07:22 CST
@@ -39,3 +42,7 @@
 ## 2026-03-15 11:13 CST
 - 用户：post-compaction 后再次触发 heartbeat 巡检。
 - 我：已完成 startup sequence 并复核 HEARTBEAT。`openclaw-trigger.timer` 正常，`logs/trigger.log` 最新到 11:00；`memory-analyze` 与 `shared_soul_guard` 正常；`trend-heartbeat-4h` 仍 error，`trend-heartbeat-watchdog` 维持 ok，磁盘 80%。因上下文 91%，已执行 Emergency Flush。
+
+## 2026-03-16 12:37 CST
+- 用户：触发 heartbeat 巡检。
+- 我：已确认 `openclaw-trigger.timer` 为 active/waiting，`logs/trigger.log` 最新到 12:30，最近 `watchdog=healthy`；`trend-heartbeat-4h` 与 `trend-heartbeat-watchdog` 当前均为 ok；磁盘占用 80% 但未见继续恶化。因上下文 71%，已执行 Active Flush。

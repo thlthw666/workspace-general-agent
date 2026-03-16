@@ -454,3 +454,108 @@ lifecycle: P0
 - 2026-03-15 10:26 CST | context=85% | action=Active Flush | reason=heartbeat high-water mark; preserved 10:00 trigger ok, trend-heartbeat-4h error, watchdog ok, disk 80%
 - 2026-03-15 10:57 CST | context=88% | action=Emergency Flush | reason=heartbeat exceeded 85%; preserved 10:30 trigger ok, trend-heartbeat-4h error, watchdog ok, disk 80%
 - 2026-03-15 11:13 CST | context=91% | action=Emergency Flush | reason=post-compaction heartbeat; preserved 11:00 trigger ok, trend-heartbeat-4h error, watchdog ok, disk 80%
+
+## Flush - 2026-03-15 16:10 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 71%（143k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 16:00
+  - trigger 主链路正常，最近 `watchdog=` 为 `ok/healthy`
+  - `trend-heartbeat-4h` 当前面板仍显示 `error`
+  - `trend-heartbeat-watchdog` 当前面板仍显示 `error`
+- 说明：两条 trend 任务刚完成配置调整，但尚未到下一轮真实运行时点，当前 error 仍是上次运行结果。
+
+## Flush - 2026-03-15 16:40 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 72%（144k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 16:30
+  - trigger 主链路正常，最近 `watchdog=` 仍为 `ok/healthy`
+  - `trend-heartbeat-4h` 面板仍为 `error`
+  - `trend-heartbeat-watchdog` 面板仍为 `error`
+- 说明：两条 trend 任务尚未发生下一轮真实运行，当前面板状态仍未刷新。
+
+## Flush - 2026-03-15 17:10 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 73%（145k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 17:00
+  - trigger 主链路正常，最近 `watchdog=` 仍为 `ok/healthy`
+  - `trend-heartbeat-4h` 面板仍为 `error`
+  - `trend-heartbeat-watchdog` 面板仍为 `error`
+  - 工作区磁盘占用仍为 80%，未继续恶化
+- 说明：trend 相关任务尚未到下一轮真实运行，当前面板状态仍是旧 run 结果。
+
+## Flush - 2026-03-15 17:40 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 74%（148k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 17:30
+  - trigger 主链路正常，最近 `watchdog=` 仍为 `ok/healthy`
+  - `trend-heartbeat-4h` 面板仍为 `error`
+  - `trend-heartbeat-watchdog` 面板仍为 `error`
+  - 工作区磁盘占用仍为 80%，未继续恶化
+- 说明：trend 相关任务仍未到下一轮真实运行，当前面板状态仍是旧 run 结果。
+
+## Flush - 2026-03-15 18:10 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 75%（150k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 18:00
+  - trigger 主链路正常，最近 `watchdog=` 持续为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 面板仍为 `error`
+  - `trend-heartbeat-watchdog` 面板仍为 `error`
+  - 工作区磁盘占用仍为 80%，未继续恶化
+- 说明：trend 相关任务尚未到下一轮真实运行，当前面板状态仍是旧 run 结果。
+
+## Flush - 2026-03-15 18:40 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 76%（152k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 18:30
+  - trigger 主链路正常，最近 `watchdog=` 持续为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 面板仍为 `error`
+  - `trend-heartbeat-watchdog` 面板仍为 `error`
+  - 工作区磁盘占用仍为 80%，未继续恶化
+- 说明：trend 相关任务仍未到下一轮真实运行，当前面板状态仍是旧 run 结果。
+
+## Flush - 2026-03-15 19:10 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 77%（155k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 19:00
+  - trigger 主链路正常，最近 `watchdog=` 持续为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 与 `trend-heartbeat-watchdog` 面板仍保留旧 `error` 状态，但尚未到下一轮真实运行刷新
+  - 工作区磁盘占用 80%，未继续恶化
+- 结论：已完成本轮主动 Flush；当前无新增异常动作，继续等待 20:00 / 20:45 真实运行结果。
+
+## Flush - 2026-03-15 19:40 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 78%（156k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 19:30
+  - trigger 主链路正常，最近 `watchdog=` 持续为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 面板仍为 `error`，距离下一轮实跑约 19 分钟
+  - `trend-heartbeat-watchdog` 面板仍为 `error`，距离下一轮实跑约 1 小时
+  - 工作区磁盘占用仍为 80%，未继续恶化
+- 说明：trend 相关任务尚未开始下一轮真实运行，当前面板状态仍是旧 run 结果。
+
+## Flush - 2026-03-15 20:10 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 78%（157k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 20:00
+  - trigger 主链路正常，最近 `watchdog=` 持续为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 已于 20:00 新一轮实跑恢复为 `ok`，delivery 成功
+  - `trend-heartbeat-watchdog` 面板仍为 `error`，下一轮约 34 分钟后
+  - 工作区磁盘占用仍为 80%，未继续恶化
+
+## Flush - 2026-03-15 20:40 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 80%（160k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，`logs/trigger.log` 已推进到 20:30
+  - trigger 主链路正常，最近 `watchdog=` 持续为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 已恢复为 `ok`
+  - `trend-heartbeat-watchdog` 面板仍为 `error`，最近记录仍是旧的 420s timeout；下一轮约 4 分钟后
+  - 工作区磁盘占用仍为 80%，未继续恶化
+
+## Flush - 2026-03-16 12:37 CST
+- 触发原因：heartbeat 检查时上下文使用率达到 71%（141k/200k），超过 70% 阈值。
+- 当前关键状态：
+  - `openclaw-trigger.timer` active/waiting，下一次触发为 13:00
+  - `logs/trigger.log` 已推进到 12:30，最近 `watchdog=` 为 `healthy recovered_after_pending_dispatch`
+  - `trend-heartbeat-4h` 当前为 `ok`
+  - `trend-heartbeat-watchdog` 当前为 `ok`
+  - 工作区磁盘占用 80%，暂未观察到继续恶化
+- 结论：已完成本轮 Active Flush；当前无需要外报的高价值异常。
