@@ -59,3 +59,4 @@ lifecycle: P0
 - [2026-03-16 23:57 CST] 用户发起 heartbeat 巡检；按 HEARTBEAT.md 仅检查 trigger 主链路、上下文与高价值异常。结果：openclaw-trigger 主链路正常，23:30 最新日志正常且 watchdog=healthy；trend-heartbeat-4h/watchdog 均为 ok；磁盘 80% 未进入危险且未见继续恶化；session_status 75%，已执行主动 Flush；无需对外告警。
 - [2026-03-17 00:27 CST] Heartbeat 巡检：HEARTBEAT.md 已执行；trigger 主链路正常、最新 00:00 日志正常且 watchdog=healthy，trend-heartbeat-4h/watchdog 均为 ok，磁盘 80% 未越危险线；session_status 75%，已主动 Flush；对外无需告警。
 - [2026-03-17 00:57 CST] heartbeat巡检：HEARTBEAT.md 已执行；session_status 75%，已主动Flush。trigger 主链路正常，最新 trigger.log 到 00:30 且 watchdog=healthy；trend-heartbeat-4h/watchdog 均为 ok；磁盘 80% 但未越危险线；当前无需要外报的高价值异常。
+- [2026-03-17 01:27 CST] 用户发起 heartbeat 巡检；我按 HEARTBEAT.md 核验：trigger 主链路正常、最新日志到 01:00 且 watchdog=healthy、trend-heartbeat-4h/watchdog 均为 ok、磁盘 80% 未继续恶化；session_status 75%，已执行主动 Flush；对外无需告警。
