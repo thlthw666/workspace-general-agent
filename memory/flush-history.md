@@ -562,3 +562,4 @@ lifecycle: P0
 - 2026-03-16 13:39 CST | session_status 72% (143k/200k) | heartbeat主动Flush：已确认 openclaw-trigger.timer active(waiting)，logs/trigger.log 最新 13:30 且 watchdog=healthy，trend-heartbeat-4h/watchdog 均为 ok，磁盘 80% 未越危险线，无需告警。
 
 - 2026-03-16 14:08 CST | context=72% | reason=heartbeat active flushing; trigger main chain healthy, trend heartbeat crons ok, disk at 80% but not above danger threshold
+- 2026-03-16 14:39 CST | context=71% | reason=heartbeat active flushing; trigger main chain healthy (latest 14:30, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and not worsening, no user-visible fault

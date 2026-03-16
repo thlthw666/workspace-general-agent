@@ -51,3 +51,4 @@ lifecycle: P0
 ## 2026-03-16 14:08 CST
 - 用户：触发 heartbeat，要求按 HEARTBEAT.md 做轻量巡检。
 - 我：检查 trigger timer / trigger.log / session_status / trend heartbeat crons / 磁盘；结果为 trigger healthy、trend crons ok、context 72% 已主动 flush、无需告警。
+- [2026-03-16 14:39 CST] 用户发起 heartbeat 巡检；我核验 HEARTBEAT.md 要求后确认：trigger 主链路正常、14:30 最新日志正常且 watchdog=healthy、trend-heartbeat-4h/watchdog 均为 ok、磁盘 80% 未越危险线；session_status 71%，已做主动 Flush；对外无需告警。
