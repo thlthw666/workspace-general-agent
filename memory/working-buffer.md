@@ -47,3 +47,7 @@ lifecycle: P0
 - 用户：触发 heartbeat 巡检。
 - 我：已确认 `openclaw-trigger.timer` 为 active/waiting，`logs/trigger.log` 最新到 12:30，最近 `watchdog=healthy`；`trend-heartbeat-4h` 与 `trend-heartbeat-watchdog` 当前均为 ok；磁盘占用 80% 但未见继续恶化。因上下文 71%，已执行 Active Flush。
 - 2026-03-16 13:39 CST | 用户：heartbeat 轻量巡检。| 我：检查 HEARTBEAT.md、session_status、trigger timer、trigger 日志、trend-heartbeat cron、磁盘占用；结果正常，仅因上下文 72% 记录一次主动Flush，最终回复 HEARTBEAT_OK。
+
+## 2026-03-16 14:08 CST
+- 用户：触发 heartbeat，要求按 HEARTBEAT.md 做轻量巡检。
+- 我：检查 trigger timer / trigger.log / session_status / trend heartbeat crons / 磁盘；结果为 trigger healthy、trend crons ok、context 72% 已主动 flush、无需告警。

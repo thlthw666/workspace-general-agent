@@ -560,3 +560,5 @@ lifecycle: P0
   - 工作区磁盘占用 80%，暂未观察到继续恶化
 - 结论：已完成本轮 Active Flush；当前无需要外报的高价值异常。
 - 2026-03-16 13:39 CST | session_status 72% (143k/200k) | heartbeat主动Flush：已确认 openclaw-trigger.timer active(waiting)，logs/trigger.log 最新 13:30 且 watchdog=healthy，trend-heartbeat-4h/watchdog 均为 ok，磁盘 80% 未越危险线，无需告警。
+
+- 2026-03-16 14:08 CST | context=72% | reason=heartbeat active flushing; trigger main chain healthy, trend heartbeat crons ok, disk at 80% but not above danger threshold
