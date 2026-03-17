@@ -49,3 +49,9 @@ Captured learnings, corrections, and discoveries. Review before major tasks.
 - 学到：一旦用户已经明确指定通知归属代理，主代理就不能因为看到上下文、回复链或内容相关而顺手转推。
 - 原因：这类错误本质不是信息错误，而是路由错误，会直接制造重复打扰。
 - 以后默认：凡属 trend-agent 的热点巡检/日报/摘要，主代理默认不发；除非用户再次明确点名让主代理转述或总结。
+
+## 2026-03-17 - model governor dry-run 不应输出完整配置
+- 场景：`openclaw-model-governor` 的 `--dry-run` 初版直接打印完整配置 JSON。
+- 风险：配置中含 provider apiKey，容易在日志/终端输出中泄漏敏感信息。
+- 修正：`apply_write()` 的 dry-run 改为只输出“已生成新配置但未写入”，不再打印整份配置。
+- 规则：今后涉及配置文件的 dry-run，一律输出摘要，不输出完整敏感配置。

@@ -24,6 +24,11 @@
    - 改 `models.providers.<provider>`
    - 适合“接一个新的 API 源”
 
+6. **自动 onboarding**
+   - 输入 key / base_url / model_name
+   - 自动做 `/models` + 最小请求探针 + provider/model 注册 + agent 绑定/fallback + session cleanup
+   - 适合“别再手配，直接接入”
+
 ## 2. 当前环境里常见 provider 形状
 
 ```json
@@ -66,7 +71,8 @@
    ```bash
    python3 skills/openclaw-model-governor/scripts/model_governor.py set-agent \
      --agent general-agent \
-     --model ai98/gemini-3-flash-preview
+     --model ai98/gemini-3-flash-preview \
+     --cleanup-sessions main
    ```
 3. 需要立即生效时再重启 gateway
 
@@ -100,12 +106,19 @@ python3 skills/openclaw-model-governor/scripts/model_governor.py add-model \
   --max-tokens 8192
 ```
 
-### 场景 D：给模型起别名
+### 场景 D：自动接入 + 绑定 agent + fallback
 
 ```bash
-python3 skills/openclaw-model-governor/scripts/model_governor.py add-alias \
-  --model demo/my-model \
-  --alias "我的模型"
+export DEMO_API_KEY='xxx'
+python3 skills/openclaw-model-governor/scripts/model_governor.py onboard \
+  --provider demo \
+  --base-url https://example.com/v1 \
+  --api-key-env DEMO_API_KEY \
+  --model-name my-model \
+  --bind-agent writer-agent \
+  --add-fallback agent \
+  --cleanup-sessions main \
+  --restart
 ```
 
 ## 4. 风险边界
@@ -117,12 +130,15 @@ python3 skills/openclaw-model-governor/scripts/model_governor.py add-alias \
   ```
 - 切模型不等于切能力；如果模型不支持 image / tools / reasoning，要同步检查能力声明。
 - 新增 provider 时，优先克隆一个现有同协议 provider 的形状，不要凭空猜字段。
+- `onboard` 的模型名匹配如果不唯一，会故意报错并列出候选；这是故意保守，不是 bug。
+- session cleanup 的目标是减少旧 transcript 残留，不是删除历史证据；脚本会把旧文件改名为 `.reset.<timestamp>` 保存下来。
 
 ## 5. 推荐验收顺序
 
 1. `summary`
-2. 目标变更（`set-agent` / `set-default` / `add-provider` / `add-model`）
+2. 目标变更（`set-agent` / `set-default` / `add-provider` / `add-model` / `onboard`）
 3. `validate`
 4. `openclaw models status --probe --plain`
 5. 必要时 `openclaw gateway restart`
-6. 最后实际跑一次对应代理任务
+6. 如果改了 agent 主模型，确认旧会话已 reset
+7. 最后实际跑一次对应代理任务
