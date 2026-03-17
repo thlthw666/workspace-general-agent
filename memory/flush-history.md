@@ -587,3 +587,9 @@ lifecycle: P0
 - session_status: 77%（155k/200k），按 HEARTBEAT 规则执行主动 Flush
 - 高价值异常检查：trend-heartbeat-4h=ok，trend-heartbeat-watchdog=ok，磁盘 80% 仍未进入“明显继续恶化”的危险上报区
 - 结论：已完成主动 Flush，无需对外告警
+## [2026-03-17 16:45 CST] Heartbeat 主动 Flush
+- session_status: 78%（155k/200k）
+- trigger 主链路正常：openclaw-trigger.timer active/waiting；logs/trigger.log 最新 16:30，watchdog=healthy
+- trend-heartbeat-4h=ok；trend-heartbeat-watchdog=ok
+- 磁盘使用率 80%，未进入“明显超过 80% 且继续恶化”的上报阈值
+- 本轮结论：已执行主动 Flush，无需对外告警
