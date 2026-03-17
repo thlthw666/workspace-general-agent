@@ -616,3 +616,16 @@ lifecycle: P0
 - trend cron 正常：trend-heartbeat-4h=ok，trend-heartbeat-watchdog=ok
 - 磁盘使用率 80%，未进入“明显超过 80% 且继续恶化”的告警条件
 - 结论：已完成主动 Flush，本轮无需对外告警
+
+## 2026-03-17 19:58 CST
+- session_status: 78%（157k/200k），执行主动 Flush。
+- 当前主线：已完成 `openclaw-model-governor` 技能增强，支持 onboard（key/base_url/model_name 自动探测并接入 provider/model，绑定 agent / 加 fallback）与 session cleanup（切换后 reset 旧 transcript，降低旧模型残留）。
+- 当前技能状态：本地技能目录、全局软链接、`.skill` 打包产物均已就绪；最近功能已完成 dry-run 与打包校验，并提交 git（最新相关提交：`49147ed`）。
+- 心跳巡检：trigger.timer active/waiting；19:30 trigger.log 正常，watchdog=healthy；trend-heartbeat-4h / watchdog 当前均为 ok；磁盘 80%，未进入 heartbeat 危险上报阈值。
+
+## 2026-03-17 20:32 CST
+- session_status: 78%（157k/200k），按 HEARTBEAT 规则执行主动 Flush。
+- trigger 主链路正常：`openclaw-trigger.timer` active/waiting；`logs/trigger.log` 最新 20:30:01，未超过 35 分钟；最近 `watchdog=healthy`。
+- cron 高价值异常检查：`trend-heartbeat-4h=ok`、`trend-heartbeat-watchdog=ok`，无持续 error。
+- 磁盘使用率 80%，未见继续恶化信号；当前不触发对外告警。
+- 本轮结论：已完成主动 Flush，无需对外汇报异常。
