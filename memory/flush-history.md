@@ -602,3 +602,17 @@ lifecycle: P0
 - cron 运行态正常：`trend-heartbeat-4h=ok`、`trend-heartbeat-watchdog=ok`，其余关键任务均为 ok。
 - 磁盘使用率 80%，未见继续恶化证据，暂未触发危险区告警。
 - 动作：已执行主动 Flush；本轮无需对外告警。
+
+## 2026-03-17 18:56 CST
+- session_status: 78%（156k/200k），进入 active flushing 区间
+- trigger 主链路正常：`openclaw-trigger.timer` active/waiting；`logs/trigger.log` 最新 18:30:01，延迟正常，`watchdog=healthy`
+- trend 相关 cron 当前运行态正常：`trend-heartbeat-4h=ok`、`trend-heartbeat-watchdog=ok`
+- 磁盘使用率 80%，仍处阈值边缘，但未见进一步恶化到需上报的危险区
+- 结论：已执行主动 Flush，无需对外告警
+
+## 2026-03-17 19:28 CST
+- session_status: 79%（157k/200k），进入主动 Flush 区间
+- trigger 主链路正常：openclaw-trigger.timer active/waiting；trigger.log 最新 19:00，未滞后；watchdog=healthy
+- trend cron 正常：trend-heartbeat-4h=ok，trend-heartbeat-watchdog=ok
+- 磁盘使用率 80%，未进入“明显超过 80% 且继续恶化”的告警条件
+- 结论：已完成主动 Flush，本轮无需对外告警
