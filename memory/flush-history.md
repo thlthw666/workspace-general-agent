@@ -582,3 +582,8 @@ lifecycle: P0
 - 已验证状态：脚本语法通过；`summary` 正常；`cleanup-sessions --dry-run` 正常；使用现有 sub2api 做 `onboard --dry-run` 探针成功（识别 `openai-responses`，匹配 `gpt-5.4`）；skill 打包校验通过。
 - 最近关键提交：`49147ed feat: add onboard and session cleanup to model governor`。
 - 当前系统态：`openclaw-trigger.timer` active/waiting；`logs/trigger.log` 最新 15:30，watchdog=healthy；`trend-heartbeat-4h` 与 `trend-heartbeat-watchdog` 均为 ok；磁盘 80%，未进入需要对外告警的危险区。
+## 2026-03-17 16:15 CST
+- trigger 主链路正常：timer active/waiting；trigger.log 最新 16:00，watchdog=healthy
+- session_status: 77%（155k/200k），按 HEARTBEAT 规则执行主动 Flush
+- 高价值异常检查：trend-heartbeat-4h=ok，trend-heartbeat-watchdog=ok，磁盘 80% 仍未进入“明显继续恶化”的危险上报区
+- 结论：已完成主动 Flush，无需对外告警
