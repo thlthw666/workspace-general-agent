@@ -1,0 +1,99 @@
+---
+name: openclaw-model-governor
+description: 管理 OpenClaw 的模型治理：查看默认模型与各代理模型分配、切换主模型、调整 fallback、维护模型 alias、给已有 provider 增加模型、接入新的 provider。适用于用户要求“切换模型”“给某个代理换模型”“统一管理代理使用模型”“新增模型”“新增 provider / API 源”“整理模型 alias / fallback”时。
+---
+
+# OpenClaw Model Governor
+
+用这个技能做 **模型治理**，不是只改一个字段。
+
+目标分 3 类：
+1. **看现状**：默认模型、各代理主模型、fallback、provider、alias
+2. **做切换**：给默认或单个代理换主模型 / fallback
+3. **做扩容**：新增 alias、往已有 provider 增加模型、接入新 provider
+
+## 快速入口
+
+先跑概览，别盲改：
+
+```bash
+python3 skills/openclaw-model-governor/scripts/model_governor.py summary
+```
+
+### 常见动作
+
+**给单个代理换主模型**
+```bash
+python3 skills/openclaw-model-governor/scripts/model_governor.py set-agent \
+  --agent general-agent \
+  --model ai98/gemini-3-flash-preview
+```
+
+**改默认主模型**
+```bash
+python3 skills/openclaw-model-governor/scripts/model_governor.py set-default \
+  --model sub2api/gpt-5.4
+```
+
+**重设 fallback**
+```bash
+python3 skills/openclaw-model-governor/scripts/model_governor.py set-fallbacks \
+  --scope agent \
+  --agent general-agent \
+  --models zhongzhuan-liang/claude-sonnet-4-6,zhongzhuan-liang/claude-opus-4-6
+```
+
+**新增 alias**
+```bash
+python3 skills/openclaw-model-governor/scripts/model_governor.py add-alias \
+  --model ai98/gemini-3-flash-preview \
+  --alias Gemini-3-Flash-Preview
+```
+
+## 工作流决策
+
+### A. 只是切换现有模型
+直接用脚本：
+- `set-default`
+- `set-agent`
+- `set-fallbacks`
+
+这是低风险路径。脚本会：
+- 自动备份配置
+- 写入后自动 `openclaw config validate`
+- 校验失败自动回滚
+
+### B. 想新增模型，但 provider 已存在
+先读 `references/config-patterns.md`，然后用：
+- `add-model`
+
+适用于：
+- 同一个 API 源新上了新模型
+- 只需要把模型注册进当前 provider 的 `models[]`
+
+### C. 想新增一个新的 API 源 / provider
+先读 `references/config-patterns.md`，再用：
+- `add-provider`
+- `add-model`
+
+注意：新增 provider 只是把配置接进来，**不等于调用一定可用**。加完之后还要继续验：
+
+```bash
+openclaw models status --probe --plain
+```
+
+## 必守规则
+
+- 写操作优先走 `scripts/model_governor.py`，不要手抖直接乱改 JSON
+- 改配置前先看 summary
+- 新 provider / 新模型接入后，`validate` 通过只是第一层；还要 probe，最后还要真实跑一次代理任务
+- 如果只是想给模型起易记名字，优先加 alias，不要乱改 model id
+- 如果只是担心稳定性，优先调 fallback，不要一上来换掉主模型
+
+## 资源
+
+### scripts/
+- `scripts/model_governor.py`：模型治理主脚本。支持概览、切换、fallback、alias、provider、model 写入与校验回滚。
+
+### references/
+- `references/config-patterns.md`：新增 provider / model 时再读。里面有配置形状、风险边界和推荐验收顺序。
