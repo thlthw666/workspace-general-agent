@@ -65,3 +65,8 @@ lifecycle: P0
 - [2026-03-17 02:57 CST] 用户发起 heartbeat 巡检；我确认 trigger 主链路正常、02:30 最新日志正常且 watchdog=healthy、trend-heartbeat-4h/watchdog 均为 ok、磁盘 80% 未越危险线；session_status 75%，已做主动 Flush；对外无需告警。
 - [2026-03-17 03:27 CST] heartbeat 巡检：HEARTBEAT.md 要求已执行；session_status 75% 触发主动 Flush。trigger 主链路正常，03:00 最新日志正常且 watchdog=healthy；trend-heartbeat-4h/watchdog 均为 ok；磁盘 80% 未见继续恶化；无高价值异常，对外应回复 HEARTBEAT_OK。
 - [2026-03-17 03:39 CST] 用户触发 heartbeat 巡检；我按 HEARTBEAT.md 核验：trigger.log 最新 03:30 且 watchdog=healthy，trend-heartbeat-4h/watchdog 均为 ok，磁盘 80% 稳定未继续恶化；session_status 89%，已执行主动 Flush；对外无需告警。
+
+## 2026-03-17 15:44 CST
+- 用户当前主线：要求把 openclaw-model-governor 做成“给 key + base_url + model_name 即可自动接入，并支持 agent 绑定 / fallback / 切换后清理旧会话残留”的技能。
+- 当前结果：功能已实现并验证 through dry-run；如用户下一步给出一组真实 provider 参数，可直接执行第一次真接入。
+- 本轮 heartbeat：上下文 77%，已主动 flush；trigger/watchdog 正常；trend 相关 cron 为 ok；无高价值异常需上报。

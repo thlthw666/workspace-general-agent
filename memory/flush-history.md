@@ -575,3 +575,10 @@ lifecycle: P0
 - 2026-03-17 02:57 CST | context=75% | reason=heartbeat active flushing; trigger main chain healthy (latest 02:30, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and stable, no user-visible fault
 - 2026-03-17 03:27 CST | context=75% | reason=heartbeat active flushing; trigger main chain healthy (latest 03:00, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and stable, no user-visible fault
 - 2026-03-17 03:39 CST | context=89% | reason=heartbeat active flushing; trigger main chain healthy (latest 03:30, watchdog=healthy), trend-heartbeat-4h/watchdog both ok, disk at 80% and stable, no user-visible fault
+
+## 2026-03-17 15:44 CST
+- 触发原因：heartbeat 巡检时 session_status 上下文使用率 77%（154k/200k），进入 active flushing 区间。
+- 当前主任务：已完成 `openclaw-model-governor` 技能增强，新增 `onboard`（自动探测协议 + curl 测试 + provider/model 注册 + agent 绑定 + fallback 接入）以及 `cleanup-sessions`（模型切换后重置旧 transcript，降低旧模型残留）。
+- 已验证状态：脚本语法通过；`summary` 正常；`cleanup-sessions --dry-run` 正常；使用现有 sub2api 做 `onboard --dry-run` 探针成功（识别 `openai-responses`，匹配 `gpt-5.4`）；skill 打包校验通过。
+- 最近关键提交：`49147ed feat: add onboard and session cleanup to model governor`。
+- 当前系统态：`openclaw-trigger.timer` active/waiting；`logs/trigger.log` 最新 15:30，watchdog=healthy；`trend-heartbeat-4h` 与 `trend-heartbeat-watchdog` 均为 ok；磁盘 80%，未进入需要对外告警的危险区。
