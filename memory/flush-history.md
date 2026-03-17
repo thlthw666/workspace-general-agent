@@ -593,3 +593,5 @@ lifecycle: P0
 - trend-heartbeat-4h=ok；trend-heartbeat-watchdog=ok
 - 磁盘使用率 80%，未进入“明显超过 80% 且继续恶化”的上报阈值
 - 本轮结论：已执行主动 Flush，无需对外告警
+- 2026-03-17 17:16 CST | context=78% | heartbeat active flush | trigger=ok(waiting) | watchdog=healthy | trend-heartbeat-4h=ok | trend-heartbeat-watchdog=ok | disk=80%
+- 2026-03-17 17:45 CST | context=78% (157k/200k) | heartbeat active flush | trigger=ok watchdog=healthy | trend-heartbeat-4h=ok trend-heartbeat-watchdog=ok | disk=80%

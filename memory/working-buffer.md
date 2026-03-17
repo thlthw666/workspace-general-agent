@@ -70,3 +70,6 @@ lifecycle: P0
 - 用户当前主线：要求把 openclaw-model-governor 做成“给 key + base_url + model_name 即可自动接入，并支持 agent 绑定 / fallback / 切换后清理旧会话残留”的技能。
 - 当前结果：功能已实现并验证 through dry-run；如用户下一步给出一组真实 provider 参数，可直接执行第一次真接入。
 - 本轮 heartbeat：上下文 77%，已主动 flush；trigger/watchdog 正常；trend 相关 cron 为 ok；无高价值异常需上报。
+## 2026-03-17 17:45 CST
+- 用户/系统：Heartbeat 巡检请求。
+- 我方摘要：已按 HEARTBEAT.md 巡检；trigger.timer active/waiting，trigger.log 最新 17:30 且 watchdog=healthy；trend-heartbeat-4h/watchdog 均为 ok；磁盘 80%；上下文 78% 已执行主动 Flush 并记录 flush-history。
