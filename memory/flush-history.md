@@ -595,3 +595,10 @@ lifecycle: P0
 - 本轮结论：已执行主动 Flush，无需对外告警
 - 2026-03-17 17:16 CST | context=78% | heartbeat active flush | trigger=ok(waiting) | watchdog=healthy | trend-heartbeat-4h=ok | trend-heartbeat-watchdog=ok | disk=80%
 - 2026-03-17 17:45 CST | context=78% (157k/200k) | heartbeat active flush | trigger=ok watchdog=healthy | trend-heartbeat-4h=ok trend-heartbeat-watchdog=ok | disk=80%
+
+## 2026-03-17 18:15 CST
+- 触发原因：heartbeat 巡检发现 session_status 上下文使用率 78%（156k/200k），进入 active flushing 区间。
+- 当前结论：trigger 主链路正常；`openclaw-trigger.timer` active/waiting，`logs/trigger.log` 最新 18:00，延迟正常，最近 `watchdog=healthy`。
+- cron 运行态正常：`trend-heartbeat-4h=ok`、`trend-heartbeat-watchdog=ok`，其余关键任务均为 ok。
+- 磁盘使用率 80%，未见继续恶化证据，暂未触发危险区告警。
+- 动作：已执行主动 Flush；本轮无需对外告警。
