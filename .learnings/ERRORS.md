@@ -37,3 +37,4 @@
 - 现象: 报错 `缺少 API key：请传 --api-key 或设置 OPENAI_API_KEY`
 - 影响: 自动“抓正文 → 调模型折叠”链路在当前环境不能直接自跑，需手动提供模型输出或补环境变量
 - 后续: 给该 skill 增加 provider/env 检查与更清晰的 fallback 提示
+- 2026-03-19 | model-governor --restart 在无 systemd 环境下不等于真正重启网关 | 现象：provider/agent 配置写入成功，但运行态新 session 仍沿用旧模型；日志出现 `Gateway service disabled`、`systemd user services are unavailable`。处理：在容器/无 systemd 环境下，不能把 `--restart` 当作生效保证，需额外执行前台网关重启或显式运行态验证。
