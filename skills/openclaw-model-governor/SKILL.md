@@ -117,3 +117,43 @@ openclaw models status --probe --plain
 
 ### references/
 - `references/config-patterns.md`：新增 provider / model 时再读。里面有配置形状、风险边界和推荐验收顺序。
+
+## 已知陷阱（必读）
+
+### ⚠️ `--restart` 在无 systemd 环境下不等于真正重启网关
+
+**现象**：`set-agent` / `onboard` 带 `--restart` 执行后，脚本报告"配置写入成功"，但新开的代理会话 transcript 里 `model-snapshot` 仍显示旧 provider / 旧模型。
+
+**根因**：本机运行在容器或无 systemd 环境时，`openclaw gateway restart` 实际无法通过 systemd 重启进程，日志会出现：
+```
+Gateway service disabled.
+systemd user services are unavailable
+```
+此时网关进程仍是旧的，配置虽已写入磁盘，但运行态没有重新加载。
+
+**正确处理流程**：
+1. 执行 `set-agent` / `onboard`（不带 `--restart` 也可以，配置已写入）
+2. 手动前台重启网关：
+   ```bash
+   openclaw gateway run --force
+   ```
+   （后台 exec 启动，让旧进程被 `--force` 杀掉，新进程接管）
+3. 等网关重新监听后，触发代理新会话（发一条消息或 `/new`）
+4. 读新 transcript 里的 `model-snapshot`，确认 `provider` 字段已切换
+
+**验收命令**：
+```bash
+python3 - <<'PY'
+import json, pathlib, glob
+sessions_dir = pathlib.Path('/root/.openclaw/agents/<agent-id>/sessions')
+files = sorted([f for f in sessions_dir.glob('*.jsonl')], key=lambda f: f.stat().st_mtime, reverse=True)
+for line in files[0].read_text(errors='ignore').splitlines():
+    try:
+        obj = json.loads(line)
+    except:
+        continue
+    if obj.get('customType') == 'model-snapshot':
+        print('model-snapshot:', obj.get('data', {}))
+PY
+```
+看到 `provider` 字段等于目标 provider 名才算真正切换成功。
