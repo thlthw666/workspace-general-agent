@@ -191,6 +191,20 @@ startup / compaction recovery / `/new` / `/reset` 后恢复时，不只读任务
 - 不要把所有错误都直接升级为 Evolution Rule
 - 不要重复造底层 memory_search / optimizer 轮子
 
+## 自动摘要更新
+
+默认摘要文件：`memory-system/Growth-Log.abstract.md`
+
+推荐更新方式：
+```bash
+python3 skills/agent-evolution-ledger/scripts/update_growth_abstract.py
+```
+
+建议触发时机：
+- 每次新增 Growth Log 后
+- 每次准备结束长任务前
+- heartbeat / nightly maintenance 中按需触发
+
 ## 第一版落地顺序
 
 1. 先创建四个文件 + 一个摘要文件
