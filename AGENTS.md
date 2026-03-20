@@ -19,6 +19,9 @@ Before doing anything else:
 7. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
 8. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
 9. **检查待办事项** — 如果有未完成的任务，主动继续执行或汇报进度
+10. **恢复上下文时优先读修正** — 不只恢复任务状态，还要重点看 `Evolution-Rules.md` 和 `Growth-Log.abstract.md`，明确“上次错在哪，这次别再错”
+11. **保存进度前先自检** — 更新 `SESSION-STATE.md`、写阶段性汇报、保存任务进度前，先检查有没有刚犯错、偏题、漏约束；如果有，先写入 `Growth-Log.md`
+12. **被用户纠正时先记后答** — 命中“不是这个 / 你理解错了 / 应该是 / 怎么又”等纠正语义时，先落 `Growth-Log.md`，再回复
 
 Don't ask permission. Just do it.
 

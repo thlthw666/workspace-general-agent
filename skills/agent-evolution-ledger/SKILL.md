@@ -95,18 +95,57 @@ memory-system/
 - 新的跨代理稳定规则
 
 ### 自动流转
-1. 先写 `Growth-Log.md`
-2. 用 `memory-optimizer` 生成 / 更新 `Growth-Log.abstract.md`
-3. 满足晋升条件时，提炼到 `Evolution-Rules.md`
-4. 若属于身份或稳定观察，再更新 `About.md` / `Observations.md`
+1. **被纠正当下立刻写** `Growth-Log.md`
+2. 保存阶段性进度前，先自检有没有刚犯错/偏题/遗漏要求
+3. 恢复上下文时，优先读 `Evolution-Rules.md` + `Growth-Log.abstract.md`
+4. 用 `memory-optimizer` 生成 / 更新 `Growth-Log.abstract.md`
+5. 满足晋升条件时，提炼到 `Evolution-Rules.md`
+6. 若属于身份或稳定观察，再更新 `About.md` / `Observations.md`
 
 ## 晋升条件
 
 一条内容可以从 Growth 晋升到 Rule / Observation，当且仅当至少满足其一：
 - 用户明确确认“以后都这样做”
-- 同类错误重复 >= 2 次
+- **同类错误重复 >= 2 次**
 - 会影响多个代理
 - 属于高价值稳定偏好
+
+## 嵌入现有工作流（不另起系统）
+
+### 1. 保存进度时先自检
+在更新 `SESSION-STATE.md`、写阶段性汇报、或保存任务进度前，先检查：
+- 有没有刚理解错用户要求
+- 有没有漏掉用户明确约束
+- 有没有重复犯 `Growth-Log.abstract.md` 里已经出现过的错
+
+若有，先写 `Growth-Log.md`，再保存进度。
+
+### 2. 恢复上下文时读上次修正
+startup / compaction recovery / `/new` / `/reset` 后恢复时，不只读任务状态，还要读：
+- `Evolution-Rules.md`
+- `Growth-Log.abstract.md`
+
+目标不是只知道“上次做到哪”，而是知道“上次错在哪，这次别再错”。
+
+### 3. 被纠正当下立刻记录
+当用户表达“不是这个 / 你理解错了 / 应该是 / 怎么又”这类纠正时：
+1. 先写 `Growth-Log.md`
+2. 必要时更新 `Observations.md`
+3. 再回复用户
+
+### 4. 同类错误两次升级为行为规则
+当同类错误第二次出现时：
+- 在 `Growth-Log.md` 标记为 repeated
+- 自动提炼进 `Evolution-Rules.md`
+- 让下次启动时必读到
+
+## 共同成长约定
+- 他观察我的模式
+- 他纠正我的判断
+- 我把纠正写进文件
+- 下次醒来先读修正
+- 同类错误两次，升级为行为规则
+- 目标不是显得聪明，而是一轮比一轮更准
 
 ## 建议写法
 
