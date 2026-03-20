@@ -1,5 +1,5 @@
-tags: [memory, lifecycle:P0]
-lifecycle: P0
+tags: [memory, lifecycle:P1]
+lifecycle: P1
 
 # Flush History
 

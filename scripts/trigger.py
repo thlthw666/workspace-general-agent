@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+import subprocess
 
 
 def now_iso() -> str:
@@ -27,6 +28,40 @@ def detect_memory_status(workspace: Path) -> tuple[str, bool]:
     return "memory=none", False
 
 
+def run_main_session_watchdog(workspace: Path) -> str:
+    script = workspace / "scripts" / "main_session_watchdog.py"
+    if not script.exists():
+        return "watchdog=missing"
+
+    try:
+        proc = subprocess.run(
+            [
+                "python3",
+                str(script),
+                "--threshold-minutes",
+                "12",
+                "--scan-hours",
+                "36",
+                "--max-log-files",
+                "3",
+            ],
+            cwd=str(workspace),
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=False,
+        )
+    except Exception as exc:  # pragma: no cover
+        return f"watchdog=error:{exc.__class__.__name__}"
+
+    out = (proc.stdout or "").strip()
+    if out.startswith("watchdog="):
+        return out
+    if proc.returncode != 0:
+        return f"watchdog=error:rc{proc.returncode}"
+    return "watchdog=ok"
+
+
 def main() -> int:
     workspace = Path(__file__).resolve().parent.parent
     logs_dir = workspace / "logs"
@@ -35,6 +70,7 @@ def main() -> int:
     status = "ok"
     memory_status = "memory=unknown"
     should_print_status = False
+    watchdog_status = "watchdog=unknown"
 
     try:
         memory_status, should_print_status = detect_memory_status(workspace)
@@ -43,14 +79,19 @@ def main() -> int:
         memory_status = "memory=check-failed"
 
     try:
+        watchdog_status = run_main_session_watchdog(workspace)
+    except Exception as exc:  # pragma: no cover
+        watchdog_status = f"watchdog=error:{exc.__class__.__name__}"
+
+    try:
         logs_dir.mkdir(parents=True, exist_ok=True)
         with trigger_log.open("a", encoding="utf-8") as f:
-            f.write(f"{now_iso()} status={status} {memory_status}\n")
+            f.write(f"{now_iso()} status={status} {memory_status} {watchdog_status}\n")
     except Exception:
         pass
 
     if should_print_status:
-        print(f"trigger {memory_status}")
+        print(f"trigger {memory_status} {watchdog_status}")
 
     return 0
 

@@ -1,0 +1,18 @@
+{
+  "date": "2026-02-26",
+  "workspace_additions": {
+    "workspace-general-agent": 7,
+    "workspace-cognitive-agent": 0,
+    "workspace-stock-analyst-agent": 0,
+    "workspace-tech-explorer-agent": 3,
+    "workspace-trend-agent": 0,
+    "workspace-writer-agent": 0
+  },
+  "shared_additions": 4,
+  "shared_lines_added": [
+    "[2026-02-26] [DEC] 将高频触发任务改造为 `systemd timer + Persistent + 心跳兜底巡检` 的组合，以获得稳定调度与可恢复性。 (source=workspace-general-agent)",
+    "[2026-02-26] [DEC] 建立“skill-graph 审计 → 自动整改工单（JSON/看板/历史）→ 定时执行”的闭环治理机制。 (source=workspace-general-agent)",
+    "[2026-02-26] [POLICY] 技能审计器需按 `realpath` 去重软链接目标，避免重复扫描造成假阳性告警。 (source=workspace-general-agent)",
+    "[2026-02-26] [POLICY] 量化策略研发采用“回测实验室与实盘执行引擎解耦”的双层架构，先回测验证再逐步迁移实盘。 (source=workspace-tech-explorer-agent)"
+  ]
+}

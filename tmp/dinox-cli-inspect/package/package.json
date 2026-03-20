@@ -1,0 +1,64 @@
+{
+  "name": "@dinoxx/dinox-cli",
+  "version": "1.0.18",
+  "description": "Dinox CLI",
+  "main": "dist/dinox.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/add-shebang.mjs",
+    "dev": "tsx src/dinox.ts",
+    "prepublishOnly": "npm run build",
+    "publish:npm": "sh ./publish-npm.sh",
+    "publish:npm:dry-run": "sh ./publish-npm.sh --dry-run",
+    "start": "node dist/dinox.js",
+    "test": "node --test --import tsx test/*.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bin": {
+    "dino": "dist/dinox.js",
+    "dinox": "dist/dinox.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@node-rs/jieba": "^2.0.1",
+    "@powersync/common": "^1.47.0",
+    "@powersync/node": "^0.17.1",
+    "@tiptap/core": "^3.20.0",
+    "@tiptap/extension-image": "^3.20.0",
+    "@tiptap/extension-list": "^3.20.0",
+    "@tiptap/extension-table": "^3.20.0",
+    "@tiptap/extension-unique-id": "^3.20.0",
+    "@tiptap/markdown": "^3.20.0",
+    "@tiptap/starter-kit": "^3.20.0",
+    "better-sqlite3": "^12.6.2",
+    "commander": "^14.0.3",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
+    "strip-markdown": "^6.0.0",
+    "unified": "^11.0.5",
+    "uuidv7": "^1.0.2",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}

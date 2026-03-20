@@ -1,0 +1,89 @@
+{
+  "date": "2026-03-01",
+  "workspaces": {
+    "workspace-general-agent": {
+      "DEC": 3,
+      "PREF": 0,
+      "FACT": 2,
+      "POLICY": 0
+    },
+    "workspace-cognitive-agent": {
+      "DEC": 0,
+      "PREF": 0,
+      "FACT": 0,
+      "POLICY": 0
+    },
+    "workspace-stock-analyst-agent": {
+      "DEC": 0,
+      "PREF": 0,
+      "FACT": 0,
+      "POLICY": 0
+    },
+    "workspace-tech-explorer-agent": {
+      "DEC": 0,
+      "PREF": 0,
+      "FACT": 0,
+      "POLICY": 0
+    },
+    "workspace-trend-agent": {
+      "DEC": 0,
+      "PREF": 0,
+      "FACT": 0,
+      "POLICY": 0
+    },
+    "workspace-writer-agent": {
+      "DEC": 0,
+      "PREF": 0,
+      "FACT": 0,
+      "POLICY": 0
+    }
+  },
+  "shared_added": [
+    {
+      "type": "DEC",
+      "source": "workspace-general-agent",
+      "text": "已停用并删除 kimi-proxy-keepalive 定时活动，后续不再维护 Kimi 保活链路。"
+    },
+    {
+      "type": "DEC",
+      "source": "workspace-general-agent",
+      "text": "Grok 相关检索链路已切换到新可用资源，并将 deep-research 默认首选模型统一为 grok-4.1-fast。"
+    },
+    {
+      "type": "DEC",
+      "source": "workspace-general-agent",
+      "text": "grok-search 已完成稳定性加固（模型映射与降级、鉴权失败快速失败、--dry-run/--list-models）。"
+    },
+    {
+      "type": "FACT",
+      "source": "workspace-general-agent",
+      "text": "当前 qiniu /models 返回中暂无 grok 模型，需保留备用模型/引擎降级通道。"
+    },
+    {
+      "type": "FACT",
+      "source": "workspace-general-agent",
+      "text": "deep-research --engine grok 已实测可返回结果。"
+    }
+  ],
+  "counts": {
+    "workspace_total": 5,
+    "shared_total": 5
+  },
+  "maintenance": {
+    "command": "python3 /root/.openclaw/workspace-general-agent/scripts/memory_lifecycle_maintenance.py --archive-days 30",
+    "result": "success",
+    "scanned_changed": {
+      "workspace-general-agent": "85/1",
+      "workspace-cognitive-agent": "64/2",
+      "workspace-stock-analyst-agent": "32/1",
+      "workspace-tech-explorer-agent": "55/1",
+      "workspace-trend-agent": "55/1",
+      "workspace-writer-agent": "39/1"
+    }
+  },
+  "optimizer": {
+    "analyze_relative_time_refs": 42,
+    "optimized": true,
+    "optimize_result": "2026-03-01.optimized.md generated, compression 0.0%, normalized 0"
+  }
+}

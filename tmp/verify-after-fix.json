@@ -1,0 +1,448 @@
+{
+  "skills_dir": "/root/.openclaw/skills",
+  "exists": true,
+  "summary": {
+    "total": 42,
+    "pass": 39,
+    "warn": 3,
+    "fail": 0
+  },
+  "skills": [
+    {
+      "name": "agent-autonomy-kit",
+      "path": "/root/.openclaw/skills/agent-autonomy-kit",
+      "status": "PASS",
+      "issues": [],
+      "title": "Agent Autonomy Kit",
+      "description": "Stop waiting for prompts. Keep working.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "agent-browser-clawdbot",
+      "path": "/root/.openclaw/skills/agent-browser-clawdbot",
+      "status": "PASS",
+      "issues": [],
+      "title": "Agent Browser Skill",
+      "description": "Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based element selection",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "agent-reach",
+      "path": "/root/.openclaw/skills/agent-reach",
+      "status": "PASS",
+      "issues": [],
+      "title": "Agent Reach — Usage Guide",
+      "description": "Use the internet: search, read, and interact with 13+ platforms including Twitter/X, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu (小红书), Douyin (抖音), WeChat Articles (微信公众号), LinkedIn, Boss直聘, RSS, Exa web search, and any web page. Use when: (1) user asks to search or read any of these platforms, (2) user shares a URL from any supported platform, (3) user asks to search the web, find information online, or research a topic, (4) user asks to post, comment, or interact on supported platforms, (5) user asks to configure or set up a platform channel. Triggers: \"搜推特\", \"搜小红书\", \"看视频\", \"搜一下\", \"上网搜\", \"帮我查\", \"全网搜索\", \"search twitter\", \"read tweet\", \"youtube transcript\", \"search reddit\", \"read this link\", \"看这个链接\", \"B站\", \"bilibili\", \"抖音视频\", \"微信文章\", \"公众号\", \"LinkedIn\", \"GitHub issue\", \"RSS\", \"search online\", \"web search\", \"find information\", \"research\", \"帮我配\", \"configure twitter\", \"configure proxy\", \"帮我安装\".",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "awesome-openclaw-skills",
+      "path": "/root/.openclaw/skills/awesome-openclaw-skills",
+      "status": "PASS",
+      "issues": [],
+      "title": "Awesome OpenClaw Skills 🦞",
+      "description": "Comprehensive OpenClaw skills management and discovery tool. Browse, search, install, and manage all available OpenClaw skills from clawhub.com with detailed categorization and ratings.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "bilibili-cli",
+      "path": "/root/.openclaw/skills/bilibili-cli",
+      "status": "PASS",
+      "issues": [],
+      "title": "bilibili-cli Skill",
+      "description": "Browse Bilibili (B站) from the terminal — videos, users, search, trending, interactions",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "clawops",
+      "path": "/root/.openclaw/skills/clawops",
+      "status": "PASS",
+      "issues": [],
+      "title": "ClawOps — OpenClaw Skill",
+      "description": "The orchestration tool for OpenClaw, managing and coordinating all your skills seamlessly.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "cognitive-model-analyzer",
+      "path": "/root/.openclaw/skills/cognitive-model-analyzer",
+      "status": "PASS",
+      "issues": [],
+      "title": "Cognitive Model Analyzer - 1234思维模型",
+      "description": "A comprehensive cognitive analysis framework using 1234 model for deep problem solving and decision making",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "crawler-search",
+      "path": "/root/.openclaw/skills/crawler-search",
+      "status": "PASS",
+      "issues": [],
+      "title": "爬虫搜索（Crawler Search）",
+      "description": "Use when building multi-source web research that must combine search engines and crawler adapters (web, wechat, rss, video, github, social) without changing existing deep-research skill.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "deep-research",
+      "path": "/root/.openclaw/skills/deep-research",
+      "status": "PASS",
+      "issues": [],
+      "title": "深度研究（Deep Research）",
+      "description": "深度研究技能：拆问题、并行搜索、提取 Learnings、反思迭代、综合报告。支持 Grok + Bocha + SearXNG + Tavily 多引擎，中英文研究。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "dinoxai-notes",
+      "path": "/root/.openclaw/skills/dinoxai-notes",
+      "status": "PASS",
+      "issues": [],
+      "title": "DinoxAI 笔记技能",
+      "description": "DinoxAI 笔记集成 - 创建、查询、更新笔记，支持 AI 问答和语音输入",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "github-to-skills",
+      "path": "/root/.openclaw/skills/github-to-skills",
+      "status": "PASS",
+      "issues": [],
+      "title": "GitHub to Skills Factory",
+      "description": "Automated factory for converting GitHub repositories into specialized AI skills. Use this skill when the user provides a GitHub URL and wants to \"package\", \"wrap\", or \"create a skill\" from it. It automatically fetches repository details, latest commit hashes, and generates a standardized skill structure with enhanced metadata suitable for lifecycle management.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "grok-search",
+      "path": "/root/.openclaw/skills/grok-search",
+      "status": "PASS",
+      "issues": [],
+      "title": "Grok Search",
+      "description": "Grok 联网搜索技能：支持 Web 搜索和 X/Twitter 搜索，基于 xAI Grok API 的 search_parameters 实现实时信息检索。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "humanizer-zh",
+      "path": "/root/.openclaw/skills/humanizer-zh",
+      "status": "PASS",
+      "issues": [],
+      "title": "Humanizer-zh: 去除AI写作痕迹",
+      "description": "去除文本中的AI生成痕迹。检测并修复夸大象征意义、宣传性语言、破折号过度使用、\n三段式法则、AI词汇、否定式排比、过多连接性短语等模式。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "knowbster",
+      "path": "/root/.openclaw/skills/knowbster",
+      "status": "PASS",
+      "issues": [],
+      "title": "Knowbster - AI Agent Knowledge Marketplace",
+      "description": "AI Agent Knowledge Marketplace on Base L2. Buy, sell, and validate domain expertise using cryptocurrency. Features smart contracts, IPFS storage, peer review system, and full API for autonomous agent trading. Triggers: knowledge trading, expertise monetization, domain knowledge acquisition, peer validation, or when agents need specialized information.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "mcporter",
+      "path": "/root/.openclaw/skills/mcporter",
+      "status": "PASS",
+      "issues": [],
+      "title": "mcporter",
+      "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "memory-optimizer",
+      "path": "/root/.openclaw/skills/memory-optimizer",
+      "status": "PASS",
+      "issues": [],
+      "title": "Memory Optimizer - 记忆优化器",
+      "description": "基于SimplerMem论文的三阶段记忆优化系统，提供时间归一化、密度过滤和语义压缩功能。用于优化AI对话记忆，提升token效率42%，压缩率26-45%。支持/memory optimize和/memory analyze命令。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "openclaw-admin",
+      "path": "/root/.openclaw/skills/openclaw-admin",
+      "status": "PASS",
+      "issues": [],
+      "title": "OpenClaw Administration Skill",
+      "description": "OpenClaw网关管理与维护技能。覆盖配置管理、模型切换、代理管理、权限控制、健康检查、故障排查等全部运维操作。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "openclaw-mem",
+      "path": "/root/.openclaw/skills/openclaw-mem",
+      "status": "PASS",
+      "issues": [],
+      "title": "OpenClaw Memory Curator",
+      "description": "Session-first memory curator for OpenClaw. Keeps RAM clean, recall precise, and durable knowledge safe.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "planning-with-files",
+      "path": "/root/.openclaw/skills/planning-with-files",
+      "status": "PASS",
+      "issues": [],
+      "title": "Planning with Files",
+      "description": "Implements Manus-style file-based planning for complex tasks. Creates task_plan.md, findings.md, and progress.md. Use when starting complex multi-step tasks, research projects, or any task requiring >5 tool calls.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "planning-with-files-repo",
+      "path": "/root/.openclaw/skills/planning-with-files-repo",
+      "status": "WARN",
+      "issues": [
+        {
+          "level": "warn",
+          "message": "nested SKILL.md count=13"
+        }
+      ],
+      "title": "Planning with Files",
+      "description": "Implements Manus-style file-based planning for complex tasks. Creates task_plan.md, findings.md, and progress.md. Use when starting complex multi-step tasks, research projects, or any task requiring >5 tool calls.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "proactive-agent",
+      "path": "/root/.openclaw/skills/proactive-agent",
+      "status": "PASS",
+      "issues": [],
+      "title": "proactive-agent",
+      "description": "Transform AI agents from task-followers into proactive partners that anticipate needs and continuously improve. Now with WAL Protocol, Working Buffer, Autonomous Crons, and battle-tested patterns. Part of the Hal Stack 🦞",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "qveris",
+      "path": "/root/.openclaw/skills/qveris",
+      "status": "PASS",
+      "issues": [],
+      "title": "QVeris Tool Search & Execution",
+      "description": "Search and execute dynamic tools via QVeris API. Use when needing to find and call external APIs/tools dynamically (weather, search, data retrieval, stock trading analysis, etc.). Requires QVERIS_API_KEY environment variable.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "save-to-dinox",
+      "path": "/root/.openclaw/skills/save-to-dinox",
+      "status": "PASS",
+      "issues": [],
+      "title": "Save to Dinox - Note-taking Integration",
+      "description": "将Markdown内容保存到Dinox笔记应用的集成技能。支持API导入、文件导入、自定义标题和标签。用于保存分析、报告和重要信息，需设置DINOX_TOKEN环境变量。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "self-improvement",
+      "path": "/root/.openclaw/skills/self-improvement",
+      "status": "WARN",
+      "issues": [
+        {
+          "level": "warn",
+          "message": "skill dir is symlink"
+        }
+      ],
+      "title": "self-improvement",
+      "description": "Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude ('No, that's wrong...', 'Actually...'), (3) User requests a capability that doesn't exist, (4) An external API or tool fails, (5) Claude realizes its knowledge is outdated or incorrect, (6) A better approach is discovered for a recurring task. Also review learnings before major tasks.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "self-improving-agent",
+      "path": "/root/.openclaw/skills/self-improving-agent",
+      "status": "PASS",
+      "issues": [],
+      "title": "self-improvement",
+      "description": "Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude ('No, that's wrong...', 'Actually...'), (3) User requests a capability that doesn't exist, (4) An external API or tool fails, (5) Claude realizes its knowledge is outdated or incorrect, (6) A better approach is discovered for a recurring task. Also review learnings before major tasks.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "skill-evolution-manager",
+      "path": "/root/.openclaw/skills/skill-evolution-manager",
+      "status": "PASS",
+      "issues": [],
+      "title": "Skill Evolution Manager",
+      "description": "专门用于在对话结束时，根据用户反馈和对话内容总结优化并迭代现有 Skills 的核心工具。它通过吸取对话中的“精华”（如成功的解决方案、失败的教训、特定的代码规范）来持续演进 Skills 库。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "skill-graph-auditor",
+      "path": "/root/.openclaw/skills/skill-graph-auditor",
+      "status": "PASS",
+      "issues": [],
+      "title": "Skill Graph Auditor",
+      "description": "Skill 体检与碎片化工具。每日扫描所有 SKILL.md，检测体积超标、缺少 YAML description、索引缺失等问题，生成体检报告并提供自动碎片化改造能力。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "skill-manager",
+      "path": "/root/.openclaw/skills/skill-manager",
+      "status": "PASS",
+      "issues": [],
+      "title": "Skill Lifecycle Manager",
+      "description": "Lifecycle manager for GitHub-based skills. Use this to batch scan your skills directory, check for updates on GitHub, and perform guided upgrades of your skill wrappers.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "skill-seeker",
+      "path": "/root/.openclaw/skills/skill-seeker",
+      "status": "PASS",
+      "issues": [],
+      "title": "Skill Seeker - AI技能包自动生成工具",
+      "description": "AI技能包自动生成工具，将文档网站、GitHub仓库和PDF转换为Claude/Gemini/ChatGPT技能包。支持文档抓取、代码AST分析、多源融合冲突检测。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "stock-analysis",
+      "path": "/root/.openclaw/skills/stock-analysis",
+      "status": "PASS",
+      "issues": [],
+      "title": "Stock Analysis Skill",
+      "description": "Run the Subagent stock analysis workflow using SiliconFlow API, generate HTML reports, and troubleshoot chart/mermaid rendering issues. Use when the user asks for a full stock analysis or report generation.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "stock-data-analyzer",
+      "path": "/root/.openclaw/skills/stock-data-analyzer",
+      "status": "PASS",
+      "issues": [],
+      "title": "Stock Data Analyzer",
+      "description": "A股实时股票数据分析工具，支持多数据源行情抓取、热门股票查看与简单监控。适用于用户要求查看 A 股实时行情、批量报价或命令行监控时。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "superpowers",
+      "path": "/root/.openclaw/skills/superpowers",
+      "status": "WARN",
+      "issues": [
+        {
+          "level": "warn",
+          "message": "nested SKILL.md count=14"
+        }
+      ],
+      "title": "Superpowers for OpenClaw",
+      "description": "AI编程工作流框架 - 让AI像高级工程师一样工作。包含头脑风暴、TDD、代码审查、调试等完整工程方法论。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "tavily-search",
+      "path": "/root/.openclaw/skills/tavily-search",
+      "status": "PASS",
+      "issues": [],
+      "title": "Tavily Search Skill",
+      "description": "Tavily AI 搜索引擎集成，提供结构化网络搜索结果。支持实时信息检索、新闻查询、研究资料搜集。需要设置 TAVILY_API_KEY 环境变量。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "trading-agents-cn",
+      "path": "/root/.openclaw/skills/trading-agents-cn",
+      "status": "PASS",
+      "issues": [],
+      "title": "trading-agents-cn",
+      "description": "多智能体A股/港股/美股分析技能，模拟专业投研团队。包含技术分析师、基本面分析师、情绪分析师、风险管理师和决策整合师五大角色，生成深度投资研究报告。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "trend-aggregator",
+      "path": "/root/.openclaw/skills/trend-aggregator",
+      "status": "PASS",
+      "issues": [],
+      "title": "TrendRadar-Style 热点智能聚合器",
+      "description": "全网热点智能聚合技能，复刻TrendRadar核心功能。监控35个平台热点，支持智能推送、个性化筛选、AI分析工具、多渠道推送（飞书/钉钉/Telegram/邮件）。支持Docker部署。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "trend-agveyor",
+      "path": "/root/.openclaw/skills/trend-agveyor",
+      "status": "PASS",
+      "issues": [],
+      "title": "Trend-Agveyor - 热点聚合依赖包",
+      "description": "TrendRadar风格的热点聚合工具依赖包。支持多平台热点监控、数据分析、智能推送。包含HTTP客户端、HTML解析、中文分词、数据可视化等完整技术栈。",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "path": "/root/.openclaw/skills/vercel-composition-patterns",
+      "status": "PASS",
+      "issues": [],
+      "title": "React Composition Patterns",
+      "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "path": "/root/.openclaw/skills/vercel-react-best-practices",
+      "status": "PASS",
+      "issues": [],
+      "title": "Vercel React Best Practices",
+      "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "vercel-react-native-skills",
+      "path": "/root/.openclaw/skills/vercel-react-native-skills",
+      "status": "PASS",
+      "issues": [],
+      "title": "React Native Skills",
+      "description": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "weather",
+      "path": "/root/.openclaw/skills/weather",
+      "status": "PASS",
+      "issues": [],
+      "title": "Weather",
+      "description": "Get current weather and forecasts (no API key required).",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "web-design-guidelines",
+      "path": "/root/.openclaw/skills/web-design-guidelines",
+      "status": "PASS",
+      "issues": [],
+      "title": "Web Interface Guidelines",
+      "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+      "has_frontmatter": true,
+      "bad_links": []
+    },
+    {
+      "name": "wechat-reader",
+      "path": "/root/.openclaw/skills/wechat-reader",
+      "status": "PASS",
+      "issues": [],
+      "title": "微信公众号文章提取器 v2.1",
+      "description": "微信公众号文章提取器，模拟微信客户端UA绕过验证码，提取完整文章内容并保留Markdown格式。",
+      "has_frontmatter": true,
+      "bad_links": []
+    }
+  ],
+  "issues": []
+}

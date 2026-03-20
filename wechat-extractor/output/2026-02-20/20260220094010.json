@@ -1,0 +1,17 @@
+{
+  "title": "MT4/MT5双版本-分合线指标（源码）",
+  "author": "量化团队PONY",
+  "nickname": "X指标策略",
+  "publishTime": "2026-02-20T09:13:24.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/po_hB4YNlJKBqUdp0m1A1A",
+  "content": "我们的知识星球板块已改为298邀请制不接受自费加入，添加方式文章结尾\n即日起只需开转交易到EX赠送一年知识星球会员并享有高额返点\n知识星球板块内容预览：点击查看\n\nMT4/MT5双版本-分合线指标（源码）\n分合线无未来是一款基于多重指数移动平均线（EMA）计算的自定义指标。它通过对市场价格进行多层次的平滑处理，捕捉价格趋势的变化，为交易者提供了可靠的买卖信号。本文将详细介绍该指标的核心算法，帮助大家深入了解它的工作原理以及如何将其应用于实际交易中。\n\n核心算法详解分合线无未来的核心算法建立在指数移动平均线（EMA）的基础上。EMA是一种加权移动平均线，它对最近的数据给予更高的权重，因此在捕捉价格趋势时比简单移动平均线（SMA）更为敏感。分合线无未来通过多次 EMA 的计算，生成了两条指标线，分别代表了市场的不同状态。1. 多重 EMA 计算该指标的第一步是计算多重 EMA。通过对市场价格数据进行三次 EMA 处理，实现对价格变化的逐级平滑。这三次 EMA 计算如下：- 第一次 EMA：使用参数 `Pe` 作为周期，对价格的收盘价进行平滑处理，得到第一层 EMA 数据。此步骤主要是为了消除市场的短期波动，得到价格的基本趋势。- 第二次 EMA：在第一次 EMA 的基础上，再次进行 EMA 计算。这一步进一步平滑了价格曲线，使其更加平稳，从而更好地反映市场的中期趋势。- 第三次 EMA：在第二次 EMA 的基础上进行第三次平滑，得到最终的 EMA 数据。这一步将市场的噪音进一步过滤，使得指标线能够更准确地反映市场的长期趋势。2. 指标线的计算分合线无未来的两条指标线是通过对多重 EMA 的计算结果进行数学操作得到的：- 第一条指标线（g_ibuf_76）：它的计算公式为：`g_ibuf_76 = 6.0  MathMax(g_ibuf_92[li_4 + 1], g_ibuf_92[li_4]) - 5.0  g_ibuf_92[li_4]`。这个公式的核心在于，它通过比较当前和前一周期的 EMA 值，找到其中的最大值，然后进行加权处理。这条指标线在图表上呈现出平滑且灵敏的趋势，可以用于捕捉市场价格的潜在反转点。- 第二条指标线（g_ibuf_80）：它的计算公式为：`g_ibuf_80 = 2.0  g_ibuf_92[li_4] - g_ibuf_76[li_4]`。通过与第一条指标线的关系计算得到，反映了市场趋势的变化速度。这条指标线可以帮助交易者确认市场趋势的强度和方向。\n\n3. 应用于交易策略分合线无未来指标可以用于多种交易策略中，最常见的包括趋势追踪和逆势交易。以下是两种典型的应用场景：- 趋势追踪：当第一条指标线（绿色线）向上突破第二条指标线（红色线）时，表明市场处于上升趋势中，这是一个买入信号。反之，当绿色线向下穿过红色线时，表明市场可能进入下降趋势，这是一个卖出信号。- 逆势交易：在市场处于超买或超卖状态时，指标线的交叉可以作为反转信号，帮助交易者把握市场的回调机会。\n加入知识星球自行下载\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点",
+  "images": [
+    "https://mmbiz.qpic.cn/mmbiz_png/mm0SFeTD9mHyleooLmzxPTYow5LPh8NuHLkKZ9ecxy18syCpp7Sl2Yvj3ZP81AVqLDTclG07uAdQdib3gJ6RuqtNJVlQOyw3895LNlXbqKCw/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/mm0SFeTD9mHpiay9zibslt8u0wkdzh1NvZdBoibzTQh6VC1HouRxcRpSFsmCrzbibJBYE98xIHeiarXWQEVichibvgLnNKfpicibH06Xtw6mlF0z9MAE/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jnTG9ibLuDCHYrF6P3D1X1EC590Vj4Z0MvlnYQiaia9scH35NTR3icJCqg3ZoKk9trg4To8lRts1C7AxlgnQqb7NXQ/640?wx_fmt=jpeg&from=appmsg&wxfrom=5&wx_lazy=1&tp=webp#imgIndex=3"
+  ],
+  "contentLength": 1562,
+  "imageCount": 3,
+  "extractedAt": "2026-02-20T09:40:10.352Z"
+}

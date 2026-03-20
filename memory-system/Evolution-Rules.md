@@ -21,3 +21,12 @@
 - 规则：每次启动默认读 `About.md`、`Evolution-Rules.md`、`Observations.md`、`Growth-Log.abstract.md`。
 - 默认不全量读 `Growth-Log.md`。
 - 原因：既保留成长史，又避免启动变重和首响变慢。
+
+## R-AUTO-2026-03-20 09:03 锁竞争导致长时间无回复
+- 规则：建立“先占位，再深查”硬规则；把锁竞争识别与排查顺序写入 6 代理共享规则与管理技能。
+- 来源：Growth-Log (2026-03-20 09:03 锁竞争导致长时间无回复)
+
+
+## R-AUTO-2026-03-20 12:20 记忆体系结构问题暴露
+- 规则：设计四维档案系统（About / Evolution Rules / Growth Log / Observations），并新增摘要层。
+- 来源：Growth-Log (2026-03-20 12:20 记忆体系结构问题暴露)

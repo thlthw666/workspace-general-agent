@@ -1,0 +1,13 @@
+{
+  "title": "90%的人用错 openclaw，因为没配 tmux 和 Claude Code",
+  "author": "大瑜",
+  "nickname": "大瑜聊AI",
+  "publishTime": "2026-02-18T11:46:31.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/xdPqo6fiZxfb-b_WaztHiA",
+  "content": "如果你现在正在用openclaw+Claude code开发，那么tmux 这个skill真的可以实现效率翻倍。\n废话不多说，直接上教程。\n\n# 2、为啥openclaw需要用到tmux\n正常情况：\n你直接运行ClaudeCode，是在你本地终端里运行的。你无法在openclaw获取上下文和cc进行多次对话。\n而tmux skill的逻辑：\n1、在和openclaw对话的时候运行tmux\n2、openclaw可以持续获取到对话\n3、获取上下文，你可以在手机端继续对话编程。\n解决的问题：openclaw无法获取你的claudeCode的上下文。\n\n# 2、使用方法\n首先：你的电脑要下载tmux，下载地址\nhttps://github.com/tmux/tmux/wiki/Installing\n\n2、直接在telegram中对话,譬如这样\n打开电脑～/project目录，用tmux 运行claudeCode 完成一个数字华容道的游戏。\n\n这个时候你会发现日志也出现了，继续对话就行。\n3、游戏的代码已经生成完成。\n\n但是目前windows是没法使用的？当然也具体的使用办法：安装WSL可以解决。\n\n# 写在后面的话\n如果你也想学习openclaw以及好玩的用法，可以考虑参加大瑜实战营。目前价格49.9元。\n过年10天，带你认识不一样的openclaw。\n感兴趣的话，微信helloaigc2023，了解。\n\n历史openclaw合集：\nOpenClaw 装不起来？别折腾了：这个方案 3 分钟搞定\n太爽了吧！openclaw一键生成工具网页，拿到闲鱼卖9.9！\n用腾讯云 20 块服务器，把 OpenClaw 跑起来！！（含飞书配对 + 远程浏览器访问）\n我装了 30 次 OpenClaw：最常见 5 个报错，照抄就能修！\n只改两个文件，我的 OpenClaw 就开始懂人情世故了!\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点\n\n        修改于",
+  "images": [],
+  "contentLength": 1098,
+  "imageCount": 0,
+  "extractedAt": "2026-02-21T00:56:24.107Z"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "如何在OpenClaw 中配置多个不同的模型模型并且自动切换？",
+  "author": "寂寞的熊猫",
+  "nickname": "寂寞的熊猫",
+  "publishTime": "2026-02-25T16:01:07.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/odIg37OD64jDopOThCFBww",
+  "content": "大家好，我是寂寞的熊猫。\n在使用OpenClaw过程中，我们可能会配置多个不同的模型，执行不同的任务。写代码可能需要极强的逻辑推理模型，而日常聊天或图像识别，则需要另外的视觉多模态大模型。\n如何在同一个工作流里，让不同的任务自动“路由”给最擅长的模型？\n我就结合OpenClaw官方文档中 concepts/models 的部分，来聊聊如何在 OpenClaw 中配置多个模型，并实现无缝切换。\n\n### 核心概念：OpenClaw 的“模型解耦”\n在 OpenClaw 的底层设计中，模型管理被分为了明确的两层：\n\n- **Providers（供应商与能力声明）：** 告诉系统你有哪几家大厂的 API，以及它们各自包含哪些具体模型（比如只支持 text 还是支持 text 和 image）。\n- **Agents（任务路由与分发）：** 告诉系统，当遇到“普通对话”时派谁上场，遇到“需要看图”的任务时又该切给谁。\n理解了这个逻辑，配置起来就非常清晰了。\n\n### 配置双AI模型引擎（以 Minimax M2.5 + Qwen 为例）\n假设我们现在的策略是：**日常文本对话交给主模型（如 Minimax M2.5），而遇到需要视觉识别（看图）的任务时，自动切换给另一个视觉大模型（如 Qwen-VL）。**\n\n#### 第一步：在配置文件中注册模型并声明能力\n打开你的核心配置文件 ~/.openclaw/openclaw.json，找到 models.providers 节点，把两家供应商的 API 钥匙和模型能力写进去。\n{\n\"models\":{\n\"providers\":{\n\"provider_A\":{\n\"baseUrl\":\"https://api.example.com/v1\",\n\"apiKey\":\"sk-********\",\n\"api\":\"anthropic-messages\",\n\"models\":[\n{\n\"id\":\"text-model-v1\",\n\"name\":\"Text Model\",\n\"input\":[\"text\"]\n}\n]\n},\n\"provider_B\":{\n\"baseUrl\":\"https://api.vision-example.com/v1\",\n\"apiKey\":\"sk-********\",\n\"api\":\"openai-completions\",\n\"models\":[\n{\n\"id\":\"vision-model-v1\",\n\"name\":\"Vision Model\",\n\"input\":[\"text\",\"image\"]\n}\n]\n}\n}\n}\n}\n\n**高能排坑预警：** 注意看上方第二个模型配置里的 \"input\": [\"text\", \"image\"]！ 很多开发者在接入非官方默认的视觉模型时，因为漏写了 \"image\" 属性，导致 OpenClaw 的安全网关误以为该模型不支持图片，从而在收到图像任务时直接拦截报错。**声明模型能力，这一步千万不能漏！**\n\n#### 第二步：设置任务路由（如何切换模型）\n模型注册好后，我们需要告诉 Agents 该怎么分配任务。OpenClaw 提供了两种极其方便的切换方式：\n**方式一：命令行一键切换（推荐，最省事）** 想要在跑任务时快速指定视觉模型？直接在服务器终端敲打一行命令，立即生效：\nopenclaw models set-image provider_B/vision-model-v1\n\n如果是想切换默认的主文本模型，只需将 set-image 换成 set-primary 即可。\n**方式二：直接修改 JSON 路由表** 如果你是个配置控，可以继续在 openclaw.json 里的 agents.defaults 节点下手动指定：\n\"agents\":{\n\"defaults\":{\n\"model\":{\n\"primary\":\"provider_A/text-model-v1\"\n},\n\"imageModel\":{\n\"primary\":\"provider_B/vision-model-v1\"\n}\n}\n}\n\n### 最后一步：重启服务\n无论你是修改了能力声明，还是手动改了 JSON 的路由规则，**请务必记住重启网关服务**，让新配置加载进内存：\nopenclaw gateway restart\n\n重启完成后，你可以输入 openclaw models status 检查一下当前状态。如果看到 Image model 已经成功指向了你的视觉模型，那么就算配置成功了\n\n想要学习AI，可以了解AI破局俱乐部星球，国内最大的AI学习社区，全年有多次免费实战。\n\n有需要交流AI信息的，AI编程，AI绘画，AI视频等等，都可以可以添加微信 ，备注：AI\n\n我是寂寞的熊猫，程序员，职场努力升职，业余时间探索副业，寻找第二曲线，聚焦AI绘画、 AI 编程、智能体方向副业探索与变现。\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点",
+  "images": [
+    "https://mmbiz.qpic.cn/mmbiz_png/BUPXicpaePuXQZBSymCpzcw6ic0FJDO2a3mh4NRYicfDfMReoObljr6dvJlCgdAbvcbE9N3zZSDSvOpjqntMc3icCbeDibITibCraXrrbuX1b8RUs/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/BUPXicpaePuXnEPGQ6nicIgTJLclNxm0Z4lnYyWia6v9HtibfWqBOcYibIWU0rEIIH01nBPkgIKjYKwlxmibPnnIt9dPycTiaic7ysnUHV4aQLWUSX8/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/BUPXicpaePuVk5DIRFrqCibjAusNslJg6vNQLTwHGiaq8a0x6XtJpOd9VibAB6WnIGPKC7X0tlvLmP1wmbr3NouSC48oCVHbPgdQO4Pib2RoPqjU/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_jpg/BUPXicpaePuU0B4iaMwb5ynQrbUB6OZc6pPM6ypcUNNWrCCroXHf5Pmm8lImCeZOqEDyXKdcRdNKfIge3sQBqetQOa52MB0eZgHwQnza6ricv4/640?wx_fmt=other&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=4",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/nxuwZyZz0YW74NpmAao2vAxlicR73D2R3GPaG75ZsMYE1wmdmhv1LEM5qCdMT73fXA0wmdKG8xxib13f7vCicuibnA/640?wx_fmt=png&from=appmsg"
+  ],
+  "contentLength": 2334,
+  "imageCount": 5,
+  "extractedAt": "2026-03-01T12:05:12.711Z"
+}

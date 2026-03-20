@@ -1,0 +1,93 @@
+[
+  {
+    "Skill Name": "article-card-to-bitable",
+    "Purpose": "收到文章链接且用户要萃取、提炼、抽卡、入库或写入飞书多维表格时使用；把文章折叠为可入知识系统的结构化卡片与扩展层记录。",
+    "Pros/Cons": "优点：已在 general-agent、writer-agent 安装；能保留证据、逻辑、案例、行动、边界五类扩展信息；直接衔接 Feishu Bitable。缺点：场景较窄，主要面向文章入库；依赖文章抓取与抽卡脚本。",
+    "Invocation": "触发：文章链接 + 萃取/提炼/抽卡/入表/入库意图；典型调用：python3 scripts/extract_cards.py extract ... && python3 scripts/extract_cards.py parse-card ...",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "batch-llm-calls",
+    "Purpose": "当用户明确说“集中调用”时，把多个相关 LLM 请求合并成一次或少数几次调用，以降低按次计费成本。",
+    "Pros/Cons": "优点：适合批量相似任务；能显著降低按次计费成本；支持批处理、请求合并、延迟批量三种策略。缺点：触发条件严格，必须有明确口令；不适合实时或流式输出场景。",
+    "Invocation": "触发词：集中调用；调用方式：把多个相关问题合并到单次 model(...) 请求，或用 batch-llm.js 做批处理/队列模式。",
+    "Authorized Callers": "面向主代理；仅在用户明确说“集中调用”时触发"
+  },
+  {
+    "Skill Name": "daily-stock-analysis-adapter",
+    "Purpose": "内部适配层，统一桥接 daily_stock_analysis 的 CLI、HTTP API 或 Python 模块，对上输出标准化 JSON。",
+    "Pros/Cons": "优点：统一多种分析后端；输出结构化 JSON，便于其他技能复用；可自动补充 ETF、公告、资金流等增强信息。缺点：不面向终端用户直接使用；调用方式主要由上层编排器控制。",
+    "Invocation": "内部调用 Supported Operations：market_review / single_stock_analysis / watchlist_parse / strategy_query / signal_backtest / report_materialize",
+    "Authorized Callers": "仅内部技能/编排器调用"
+  },
+  {
+    "Skill Name": "market-regime-review",
+    "Purpose": "对 A 股、美股或双市场做环境复盘，输出进攻、均衡或防守标签，并给出组合层面的行动建议。",
+    "Pros/Cons": "优点：适合作为股票分析前置环境判断；输入输出清晰。缺点：依赖上游市场数据与后续分析链路配合。",
+    "Invocation": "按意图触发：今天市场怎么样 / 现在适合进攻还是防守 / 先看环境再决定个股；输入含 market、date、style 等。",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "memory-optimizer",
+    "Purpose": "基于 SimplerMem 的三阶段记忆优化系统，提供时间归一化、密度过滤和语义压缩，用于优化对话记忆。",
+    "Pros/Cons": "优点：支持 /memory optimize、/memory analyze 与批量优化；能降低 token 占用并提升检索质量。缺点：更偏内部记忆维护，不是通用业务技能。",
+    "Invocation": "命令：/memory optimize；/memory analyze；/memory optimize --batch --days 7",
+    "Authorized Callers": "未指定"
+  },
+  {
+    "Skill Name": "report-and-push",
+    "Purpose": "把市场复盘和个股分析整理成聊天摘要或飞书文档，并完成最终交付。",
+    "Pros/Cons": "优点：适合承担分析结果的最终包装与交付；可输出摘要版或完整版。缺点：依赖前序分析结果质量。",
+    "Invocation": "按意图触发：把分析结果写成飞书文档 / 输出摘要版或完整版报告 / 将编排结果交付给用户。",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "search-orchestrator",
+    "Purpose": "智能搜索编排层，协调多个搜索数据源，提供统一搜索接口；当前目录缺少 SKILL.md，以下信息基于 README 提取。",
+    "Pros/Cons": "优点：支持意图识别、多源调度、并行执行与结果聚合；扩展性强。缺点：技能文档规范不完整；当前主要以代码/API 方式调用。",
+    "Invocation": "Python API：from search_orchestrator import SearchOrchestrator; orchestrator.search(query, sources=[...])",
+    "Authorized Callers": "未指定"
+  },
+  {
+    "Skill Name": "signal-backtester",
+    "Purpose": "对分析信号和策略做历史验证，输出胜率、止盈止损命中率以及有效/失效场景。",
+    "Pros/Cons": "优点：能补足策略验证闭环；输出结果适合量化比较。缺点：依赖历史数据质量与回测窗口设置。",
+    "Invocation": "按意图触发：这套策略靠谱吗 / 历史胜率是多少 / 回测一下过去一年表现；输入含 tickers、strategy、start_date、end_date。",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "stock-analysis-orchestrator",
+    "Purpose": "股票分析总控技能，综合市场环境、单股分析和报告生成，输出完整投资决策面板。",
+    "Pros/Cons": "优点：能把环境判断、单股分析、报告生成串成完整流程；适合批量分析。缺点：强依赖子技能完整可用。",
+    "Invocation": "编排流：market-regime-review -> stock-single-analyzer -> report-and-push；适用于批量分析股票、生成决策面板、做收盘复盘。",
+    "Authorized Callers": "面向主代理或上层编排器"
+  },
+  {
+    "Skill Name": "stock-single-analyzer",
+    "Purpose": "分析单只股票，输出技术面、基本面、风险点、关键价位及深推结论。",
+    "Pros/Cons": "优点：输出维度全，覆盖信号、风险、价位、公告、资金流、技术指标；可兼容股票与 ETF/基金。缺点：结果对数据源和参数依赖较强。",
+    "Invocation": "按意图触发：分析这只票 / 给我买点止损位 / 看看现在偏多还是偏空；输入含 ticker、market、strategy_context 等。",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "strategy-ask-stock",
+    "Purpose": "按指定策略视角问股，支持均线金叉、缠论、波浪理论、多头趋势等策略化分析。",
+    "Pros/Cons": "优点：适合策略视角问答；能把股票分析和具体策略框架结合。缺点：高度依赖用户明确给出分析策略。",
+    "Invocation": "按意图触发：用缠论分析某只股票 / 用波浪理论或趋势跟随看是否适合加仓 / 做多轮策略问答。",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "trend-reader",
+    "Purpose": "TrendRadar 热点趋势监控技能，用于今日热点、全网新闻聚合、舆情监控、趋势预测和领域热点追踪。",
+    "Pros/Cons": "优点：支持多平台聚合、智能过滤、趋势追踪、舆情分析和守护进程监控；适合持续采集。缺点：部分平台受登录态或反爬限制；部分平台仍在计划支持。",
+    "Invocation": "典型命令：cd scripts && python3 trend_collector.py；或 python3 trend_daemon.py [--daemon]",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  },
+  {
+    "Skill Name": "watchlist-importer",
+    "Purpose": "从图片、文件或文本中解析股票池，适合持仓截图识别、自选股导入和批量股票录入。",
+    "Pros/Cons": "优点：覆盖图片/文件/文本三类输入；适合批量导入股票池。缺点：解析准确率依赖原始输入质量。",
+    "Invocation": "按意图触发：用户发持仓截图 / 上传 CSV 或 Excel 股票池 / 粘贴股票名称或代码列表；输入含 input_type、input_ref。",
+    "Authorized Callers": "面向主代理；按用户意图触发"
+  }
+]

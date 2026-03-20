@@ -175,7 +175,7 @@ def skill_md_hashes() -> Dict[str, str]:
             continue
         md = d / "SKILL.md"
         if md.exists():
-            hashes[d.name] = sha256_text(md.read_text(encoding="utf-8"))
+            hashes[d.name] = hashlib.sha256(md.read_bytes()).hexdigest()
     return hashes
 
 
