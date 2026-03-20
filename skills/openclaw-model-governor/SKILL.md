@@ -12,6 +12,7 @@ description: 管理 OpenClaw 的模型治理：查看默认模型与各代理模
 2. **做切换**：给默认或单个代理换主模型 / fallback
 3. **做扩容**：新增 alias、往已有 provider 增加模型、接入新 provider
 4. **做接入闭环**：只给 key / base_url / model_name，自动探测协议、curl 测试、注册 provider+model，并可绑定 agent / 加入 fallback / 清理旧会话
+5. **做运行治理**：把跨代理可复用的运行问题、排障经验、稳定性规则沉淀到共享规则层，并同步写回管理技能
 
 ## 快速入口
 
@@ -101,6 +102,22 @@ openclaw models status --probe --plain
 7. 可选重启 gateway
 8. 可选清理目标 agent 的旧会话 transcript
 
+### E. 想把“本次踩坑经验”升级成 6 代理共享规则
+优先同时改两处：
+1. 共享规则：`/root/.openclaw/shared-memory/agent-runtime-rules-v2.md`
+2. 管理技能：当前技能 `SKILL.md`
+
+适用场景：
+- 这次踩坑不只是单个代理私有问题
+- 会影响多个代理的稳定性 / 交互体验 / 运维判断
+- 需要后续统一执行，而不是靠当前会话记住
+
+推荐写法：
+- 先写“故障信号”
+- 再写“排查顺序”
+- 再写“默认动作”
+- 最后写“体验层硬规则”（例如先占位再深查）
+
 ## 必守规则
 
 - 写操作优先走 `scripts/model_governor.py`，不要手抖直接乱改 JSON
@@ -117,6 +134,23 @@ openclaw models status --probe --plain
 
 ### references/
 - `references/config-patterns.md`：新增 provider / model 时再读。里面有配置形状、风险边界和推荐验收顺序。
+
+## 本次新增治理经验（6代理共享）
+
+### 1. 先占位，再深查
+- 任何预计超过 3 秒的动作，先给用户一条占位回复，再做日志排查、全盘扫描、网络探测或批量读取。
+- 否则即便系统还在工作，用户体感也会变成“断线”。
+
+### 2. `session file locked` 优先按运行时锁竞争处理
+- 当日志出现 `session file locked (timeout 10000ms)` 时，优先怀疑 gateway / agent 的 session 锁竞争。
+- 不要第一时间把锅甩给模型慢、provider 差或网络抖动。
+
+### 3. 多模型一起失败，不代表多模型同时坏了
+- 若同时看到 `lane task error` + `All models failed (3)` + `.jsonl.lock`，更可能是共享的 session / 调度层故障，而不是 3 个模型同时不可用。
+
+### 4. 排查要降噪
+- 优先查精确日志和锁文件，不要一上来 `grep -R /root/.openclaw` 全盘硬扫。
+- 全盘扫描会把备份、历史产物、无关目录全部卷进来，拖慢排查本身。
 
 ## 已知陷阱（必读）
 
