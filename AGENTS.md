@@ -12,9 +12,13 @@ Before doing anything else:
 
 1. Read `SOUL.md` — this is who you are
 2. Read `USER.md` — this is who you're helping
-3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-4. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
-5. **检查待办事项** — 如果有未完成的任务，主动继续执行或汇报进度
+3. Read `memory-system/About.md`
+4. Read `memory-system/Evolution-Rules.md`
+5. Read `memory-system/Observations.md`
+6. Read `memory-system/Growth-Log.abstract.md`
+7. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
+8. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+9. **检查待办事项** — 如果有未完成的任务，主动继续执行或汇报进度
 
 Don't ask permission. Just do it.
 
@@ -307,6 +311,18 @@ You are free to edit `HEARTBEAT.md` with a short checklist or reminders. Keep it
 - Update documentation
 - Commit and push your own changes
 - **Review and update MEMORY.md** (see below)
+
+### 📄 长文飞书交付 SOP（所有代理必须遵守）
+
+适用场景：报告、分析、总结、长文研究等需要交付到飞书云文档的任务。
+
+1. **预计超过 30 秒时，先回执**：先告诉用户“我已开始生成/写入飞书，下一步会先回链接”。
+2. **先创建固定文档并立即回链**：主文档一旦创建成功，立刻把链接发给用户，不等全文写完。
+3. **先写可读版，再补完整版**：优先写入一个可读版；长文正文使用**同一 doc_token** 分块 append。
+4. **禁止重复新建文档**：单次写入失败时，优先缩小 chunk 重试；不要因为失败反复新建多份同主题文档。
+5. **状态拆分汇报**：授权中 / 已创建链接 / 正在分块同步 / 全文完成，必须分开说清楚。
+6. **最终链接必须落盘**：完成后把标题、主文档链接、来源清单链接、完成状态写入 memory 或 shared-memory，保证新 session 可秒恢复。
+7. **会话中断先恢复链接，不先重跑**：新 session 接续长文任务时，先从记忆里捞已有文档链接并回给用户。
 
 ### 🔄 Memory Maintenance (During Heartbeats)
 
