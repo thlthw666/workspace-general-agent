@@ -1216,3 +1216,13 @@
 2026-03-20T16:30:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy recovered_after_pending_dispatch
 2026-03-20T17:00:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy pending_age=3m below_threshold
 2026-03-20T17:30:01+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy pending_age=1m below_threshold
+2026-03-20T18:00:01+08:00 status=ok memory=today:2026-03-20.md watchdog=healed msg=om_x100b54e52766d8b4c34a81846ef0352 age=17m
+2026-03-20T18:30:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy already_healed_msg=om_x100b54e52766d8b4c34a81846ef0352
+2026-03-20T19:00:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy already_healed_msg=om_x100b54e52766d8b4c34a81846ef0352
+2026-03-20T19:30:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy already_healed_msg=om_x100b54e52766d8b4c34a81846ef0352
+2026-03-20T20:00:01+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy recovered_after_pending_dispatch
+2026-03-20T20:30:01+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy recovered_after_pending_dispatch
+2026-03-20T21:00:01+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy recovered_after_pending_dispatch
+2026-03-20T21:30:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy pending_age=7m below_threshold
+2026-03-20T22:00:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy recovered_after_pending_dispatch
+2026-03-20T22:30:00+08:00 status=ok memory=today:2026-03-20.md watchdog=healthy recovered_after_pending_dispatch

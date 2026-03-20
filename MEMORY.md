@@ -448,3 +448,18 @@ _这是一份活的文档。随着每次互动而更新。_
 
 ### FACT
 - 当前结果：issues=0、tickets=0、files=0；按原任务约定应返回 `NO_REPLY`。
+
+
+## Durable Updates (2026-03-19)
+
+### FACT
+- 这次实际切换的是 `cognitive-agent` 的配置，不等于当前 Feishu DM 主会话已切到新模型。
+- 当前最可能根因：`model_governor.py ... --restart` 在本机未真正重启网关；日志明确显示 `Gateway service disabled` / `systemd user services are unavailable`，所以“配置写入成功”不等于“运行态已切换生效”。
+- 已完成真实网关替换：当前监听进程已变为新 PID（`openclaw-gateway pid=2308193`，21:49 启动），确认不再是旧的 Mar17 常驻进程。
+- 当前剩余阻塞：无法直接做“认知代理新会话内测”，因为跨代理 `session_status` / `sessions_send` 在本机被策略禁止；同时现存 `agent:cognitive-agent:main` 绑定的是另一位 Feishu 用户，不能静默拿对方会话做验收。
+
+### POLICY
+- 用户明确要求：将 `cognitive-agent` 的主模型切换为刚新增的 `xiaoro/gpt-5.4`。
+- 用户明确指出：**当前这轮主对话并没有切换**，仍然运行在 `sub2api/gpt-5.4`。
+- 后续表述必须区分：`当前聊天会话模型` vs `某个 agent 的默认/主模型配置`。
+- 本轮验收标准锁定为：新开的 `agent:cognitive-agent:main` transcript 中必须出现 `modelProvider=xiaoro`，否则视为未修复。

@@ -1,6 +1,6 @@
 # Memory Abstract Index
-updated_at: 2026-03-20 01:25:54 +0800
-total: 132 | P0: 4 | P1: 37 | P2: 91
+updated_at: 2026-03-20 21:00:09 +0800
+total: 136 | P0: 9 | P1: 36 | P2: 91
 
 ## Entries
 - `2026-02-18-0211.md` | P2 | 2026-02-18 | Session: 2026-02-18 02:11:01 UTC
@@ -132,6 +132,10 @@ total: 132 | P0: 4 | P1: 37 | P2: 91
 - `2026-03-17.md` | P1 | 2026-03-17 | 2026-03-17 体检报告
 - `2026-03-18.md` | P0 | 2026-03-18 | Skill Graph Daily Audit - 2026-03-18
 - `2026-03-19.md` | P0 | 2026-03-19 | 技能图谱体检报告 - 2026-03-19
-- `flush-history.md` | P1 | 2026-03-17 | Flush History
-- `shared-memory-pointer.md` | P0 | 2026-03-19 | Shared Memory Pointer
+- `2026-03-20-0058.md` | P0 | 2026-03-20 | Session: 2026-03-20 00:58:53 UTC
+- `2026-03-20-1132.md` | P0 | 2026-03-20 | Session: 2026-03-20 11:32:58 UTC
+- `2026-03-20-1152.md` | P0 | 2026-03-20 | Session: 2026-03-20 11:52:29 UTC
+- `2026-03-20.md` | P0 | 2026-03-20 | 17:42 Pre-compaction Memory Flush
+- `flush-history.md` | P0 | 2026-03-20 | Flush History
+- `shared-memory-pointer.md` | P0 | 2026-03-20 | Shared Memory Pointer
 - `working-buffer.md` | P0 | 2026-03-18 | Working Buffer — 2026-03-17 22:33 恢复
