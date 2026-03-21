@@ -131,6 +131,57 @@ def run(cmd: List[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, cwd=str(cwd) if cwd else None)
 
 
+def cleanup_flush_history(memory_dir: Path, keep_days: int = 7) -> int:
+    """保留最近 keep_days 天的 flush 记录，其余截断。返回删除的条目数。"""
+    fh = memory_dir / 'flush-history.md'
+    if not fh.exists():
+        return 0
+    content = fh.read_text(encoding='utf-8')
+    cutoff = (dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date() - dt.timedelta(days=keep_days)).isoformat()
+    lines = content.splitlines(keepends=True)
+    # 找到第一个 >= cutoff 的 ## 2026-xx 标题行
+    keep_from = None
+    for i, line in enumerate(lines):
+        m = re.match(r'^## (2026-\d{2}-\d{2})', line)
+        if m and m.group(1) >= cutoff:
+            keep_from = i
+            break
+    if keep_from is None:
+        return 0
+    removed = sum(1 for l in lines[:keep_from] if re.match(r'^## 2026-', l))
+    header_lines = [l for l in lines[:keep_from] if not re.match(r'^## 2026-', l)]
+    new_content = ''.join(header_lines) + ''.join(lines[keep_from:])
+    fh.write_text(new_content, encoding='utf-8')
+    return removed
+
+
+
+def merge_daily_fragments(memory_dir: Path) -> int:
+    """合并同一天的多个碎片文件（如 2026-03-20-0058.md）到主日期文件。返回合并数。"""
+    merged = 0
+    fragment_re = re.compile(r'^(\d{4}-\d{2}-\d{2})-\d{4}\.md$')
+    by_date: Dict[str, List[Path]] = {}
+    for f in sorted(memory_dir.glob('*.md')):
+        m = fragment_re.match(f.name)
+        if m:
+            by_date.setdefault(m.group(1), []).append(f)
+    for date_s, frags in by_date.items():
+        main_file = memory_dir / f'{date_s}.md'
+        for frag in frags:
+            frag_content = frag.read_text(encoding='utf-8').strip()
+            if not frag_content:
+                frag.unlink()
+                continue
+            if main_file.exists():
+                existing = main_file.read_text(encoding='utf-8')
+                main_file.write_text(existing.rstrip() + "\n\n" + frag_content + "\n", encoding="utf-8")
+            else:
+                frag.rename(main_file)
+                continue
+            frag.unlink()
+            merged += 1
+    return merged
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--date', default=default_target_date(), help='Target daily memory date in Asia/Shanghai, default=yesterday')
@@ -205,6 +256,11 @@ def main() -> int:
             return 1
         optimize_ran = True
 
+    # 清理 flush-history（保留7天）
+    flush_removed = cleanup_flush_history(GENERAL / "memory")
+    # 合并同天碎片文件
+    frags_merged = merge_daily_fragments(GENERAL / "memory")
+
     report = {
         'date': date_s,
         'workspace_summary': summary,
@@ -233,3 +289,5 @@ def main() -> int:
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
+
