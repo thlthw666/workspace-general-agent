@@ -1,23 +1,31 @@
-tags: [memory, lifecycle:P0]
-lifecycle: P0
+# Working Buffer - 2026-03-22 22:35
 
-# Working Buffer — 2026-03-17 22:33 恢复
+## 当前会话摘要（上下文80%，主动写入）
 
-## 上下文状态
-- 压缩后恢复，当前 104%，已切 fallback: zhongzhuan-liang/claude-sonnet-4-6
+### 用户本次会话主要请求
+1. 测速 → 正常
+2. 查看对话日志卡住原因 → 无异常
+3. 飞书文档知识库迁移 → 已建目录，规则已写入MEMORY.md
+4. 6代理技能清单 → 已生成飞书文档+多维表格
+5. "NO_REPLY"消息来源 → SEM-每周深度对齐，已改delivery:none
+6. 飞书机器人快捷菜单方案 → 已介绍方案1
+7. 安卓全局快捷输入 → 推荐HTTP Shortcuts+飞书Webhook
 
-## 今日关键工作（已完成）
-- 创建 `openclaw-model-governor` 技能，含 onboard/cleanup-sessions/set-agent/set-fallbacks 等子命令
-- 修复 dry-run 泄漏敏感配置问题
-- 全部测试通过，commit=49147ed，全局软链接已挂载
-- 用户确认技能已包装完成，下一步可做真实接入验收或发布 ClawHub
+### 关键产出链接
+- 知识库：space_id=7490459105528561667
+- 技能文档：https://www.feishu.cn/wiki/IAjFw0nWhiJeGUkWrDocpQ55nVf
+- 技能表格：https://tanghailin.feishu.cn/base/TDJNbDyBSaeXLLsMCfRcxcZqnlg
 
-## 待办
-- 用户尚未提供真实 key/base_url/model_name 做第一次真接入
-- ClawHub 发布待定
+### 未完成事项
+- trend-agent 模型切换（建议但未执行）
+- 知识库自动巡检 cron（用户说"自动运行"但尚未建立cron）
 
-## 巡检状态（22:33）
-- trigger 主链路：正常（22:30 ok，下次 23:00）
-- trend-heartbeat-watchdog：error（20:45 provider 全链路限流，单次抖动，下次 08:45）
-- memory-evolution-autopilot-v2：error（21:00 那轮，需关注）
-- 磁盘：80%，未超危险阈值
+## [2026-03-22 23:05] Flush @ 81%
+
+本会话核心产出：
+- 飞书知识库私有空间建目录（6层节点，node_token已写MEMORY.md）
+- 文档自动归档规则生效
+- 6代理技能清单：文档版+多维表格版（71条）均已交付
+- SEM weekly cron delivery改为none
+- trend-heartbeat error未修复（待下次处理）
+- 用户要求知识库结构化自动维护
