@@ -463,3 +463,54 @@ _这是一份活的文档。随着每次互动而更新。_
 - 用户明确指出：**当前这轮主对话并没有切换**，仍然运行在 `sub2api/gpt-5.4`。
 - 后续表述必须区分：`当前聊天会话模型` vs `某个 agent 的默认/主模型配置`。
 - 本轮验收标准锁定为：新开的 `agent:cognitive-agent:main` transcript 中必须出现 `modelProvider=xiaoro`，否则视为未修复。
+
+
+## Durable Updates (2026-03-20)
+
+### FACT
+- **FACT**: 已将启动序列 (AGENTS.md) 修改为优先加载该体系的稳定层与摘要层，确保“醒来即读修正”。
+- **FACT**: 当前模型 sixmq/anthropic/claude-sonnet-4.6，context 54%
+- **FACT**: 石头哥要求今日记忆复盘，已完成口头总结。
+- 当前会话和 agent 都正常在跑
+- 你刚才切回 `sub2api/gpt-5.4` 后，**当前聊天链路是正常的**
+- 也就是：**当前会话走本地网关，不走 `api.openclaw.ai`**
+- 也可能这台机子的当前部署压根不依赖它
+
+
+## Durable Updates (2026-03-21)
+
+### FACT
+- HEARTBEAT.md 已修复：Feishu通知规则改为显式指定 channel=feishu/account=trend-agent/target=user:ou_272fe1aafc03cddaefb8a3706c67bd71
+- 已修复 trend-agent HEARTBEAT.md：显式指定 channel=feishu/account=trend-agent/target=user:ou_272fe1aafc03cddaefb8a3706c67bd71
+- 已完成改动：cron payload 改为强制调用 message 工具，显式指定 channel=feishu/account=trend-agent/target
+- 今日已完成：HEARTBEAT.md修复、cron payload修复、memory清理脚本升级、安安医院事项补录
+
+## Durable Updates (2026-03-22)
+
+### PREF
+- 用户要求：后续生成的文档类内容（报告/分析/总结等）默认创建到飞书知识库，不再只放云文档目录。
+
+### FACT
+- 飞书知识库「测试」（私有）space_id: `7490459105528561667` 已建立完整目录结构。
+- 目录节点索引：
+  - 公文存档: `GgCAwFM21i0ugtkNmKFchiQnn0e`
+  - 研究分析: `US9IwUiF6iQviSk893JcxvQJn3z`
+    - 市场/投资: `Mr8vwWxjIikmWykVuuOcgVRtnQe`
+    - 技术/产品: `LA1RwLV8eiN38mk2IwwcTAA6nwd`
+    - 医疗/健康: `Rf2Lwqy3miDQTqkWMQ3c9JPWnCb`
+  - 日常记录: `A6mOwvNQMijXYMkGofucUtGgnZf`
+  - AI输出文档: `JLLKwsupwisVI2kePWRcWh8FnGg`
+    - 深度研究报告: `RCz5w1I8ni5Y0RkgF7tcXkUXn1f`
+    - 文章萃取卡片: `KyaowyLyJiqMmGk8Quvcq1Ykneh`
+    - 其他: `MbK3wBDdxi4nAakIbIjcn12knPz`
+
+### POLICY
+- 生成文档时默认用 `feishu_wiki_space_node` create 写入知识库，按以下规则选 parent_node_token：
+  - 深度研究报告 → `RCz5w1I8ni5Y0RkgF7tcXkUXn1f`
+  - 文章萃取/知识卡片 → `KyaowyLyJiqMmGk8Quvcq1Ykneh`
+  - 投资/市场分析 → `Mr8vwWxjIikmWykVuuOcgVRtnQe`
+  - 技术/产品分析 → `LA1RwLV8eiN38mk2IwwcTAA6nwd`
+  - 医疗/健康分析 → `Rf2Lwqy3miDQTqkWMQ3c9JPWnCb`
+  - 日记/随笔 → `A6mOwvNQMijXYMkGofucUtGgnZf`
+  - 公文/正式文件 → `GgCAwFM21i0ugtkNmKFchiQnn0e`
+  - 其他 → `MbK3wBDdxi4nAakIbIjcn12knPz`
