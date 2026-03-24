@@ -29,6 +29,12 @@
 
 ## 必查项（每次 Heartbeat）
 
+### 0.5 当日 memory 碎片收拢（轻量）
+- 先检查 `memory/` 下是否存在当日碎片文件：`YYYY-MM-DD-HHMM.md`
+- 若存在：将其内容**追加合并**到同日 canonical 文件 `YYYY-MM-DD.md`，然后删除碎片文件
+- 只处理**当天**碎片；不要做跨天大清理，不要顺手改历史文件
+- 目的：避免 heartbeat / compaction / 系统回执把临时 session dump 长时间留成独立碎片，继续污染后续上下文与索引
+
 ### 1. trigger 主链路
 - 检查 `openclaw-trigger.timer` 是否 active/waiting
 - 检查 `logs/trigger.log` 最新时间戳是否延迟 > 35 分钟
