@@ -6,6 +6,27 @@
 
 ---
 
+## 0. 噪声隔离（优先于所有检查）
+
+如果本轮 heartbeat 输入里夹带大量以下内容：
+- `System: Exec completed ...`
+- `System: Exec failed ...`
+- 大段旧日志、旧回执、旧卡片更新
+- `Session was just compacted ...`
+
+按 **噪声** 处理，不要复述、不做长分析、不把这些原文再总结回用户。
+
+处理原则：
+1. 先判断是否存在新的明确人工任务；没有就继续做本文件里的轻量巡检。
+2. 这些系统回执默认视为历史噪声，不当作“需要汇报的新异常”。
+3. 如果上下文已偏高（>60%）且本轮输入明显被系统回执灌满：
+   - 只做最小必要检查（trigger + `session_status`）
+   - 需要 flush 就 flush
+   - 若无新增高价值异常，直接回 `HEARTBEAT_OK`
+4. 不要因为旧 `Exec completed` 回执去追溯历史任务、重复轮询 `process list`、或生成长篇诊断。
+
+---
+
 ## 必查项（每次 Heartbeat）
 
 ### 1. trigger 主链路
