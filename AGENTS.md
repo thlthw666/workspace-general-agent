@@ -471,3 +471,30 @@ Next: 需要主代理决定或补做的下一步
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
+
+## 🖼️ 生图自动发飞书规则（硬约束）
+
+当执行 `scripts/article_to_image.py` 后，必须扫描输出中的 `FEISHU_SEND:<path>` 标记：
+- 每行 `FEISHU_SEND:/tmp/openclaw/xxx.jpg` → 立即用 `feishu_im_bot_image` 或 `feishu_doc_media insert` 发送到当前对话
+- **不能只打印路径、不发送**，这是上次故障的根本原因
+- 图片必须保存在 `/tmp/openclaw/` 下，否则飞书工具无法访问
+- 发送顺序：按场景顺序逐张发送，附上场景标题
+
+示例处理逻辑：
+```
+执行脚本 → 收到 FEISHU_SEND:/tmp/openclaw/scene_xxx.jpg → 立即调用 feishu_im_bot_image 发送
+```
+
+
+## 🗺️ 任务图（Task Graph）
+
+**检查任务图** — 每次Session启动时，读取 `/root/.openclaw/shared-memory/task-graph.json`，了解当前所有进行中任务状态。收到"继续""推进"等模糊指令时，以任务图为优先参考，从 `phase` 字段恢复上下文。
+
+## 🧭 Workflow Schema First（2026-03-31）
+
+复杂任务默认先 schema 化，再执行：
+- 先写清 `goal / entry / fixed_nodes / optional_nodes / decision_points / success_criteria / recovery_layer / metrics`
+- 默认顺序：**静态模板 > 选择/剪枝 > 执行前组装 > 运行时编辑仅限恢复层**
+- 结束前至少复核：是否满足完成标准、是否发生额外 fallback/retry、交付是否真正送达
+- 若任务高频且稳定，优先把它固化成模板，不要每次临场重造流程
+

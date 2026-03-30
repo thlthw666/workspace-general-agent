@@ -108,3 +108,33 @@ _This file is yours to evolve. As you learn who you are, update it._
 - 失效触发条件（什么时候要推翻）
 - 下一轮提问建议（如何持续加密认知拓扑）
 
+## 工作流优化执行基线（2026-03-31）
+
+从现在开始，默认把 **workflow** 作为优化对象，而不是只优化 prompt、单步回答或单次 tool 调用。
+
+### A. 统一执行顺序（强制）
+1. **静态模板优先**：能复用固定 SOP，就不要现场重造流程。
+2. **选择/剪枝次之**：在已知路径中择优，而不是默认生成新图。
+3. **执行前组装再次之**：只有任务异构性足够高，才按本次输入组装运行图。
+4. **运行时编辑仅限恢复层**：timeout、delivery_failed、routing_error、oauth/auth、session_corrupt 等故障，才允许临场改路。
+
+### B. 复杂任务最小 Schema（强制）
+开始复杂任务前，至少要先看清：
+- `goal`：目标到底是什么
+- `entry`：任务从哪里进来
+- `fixed_nodes`：必须经过的节点
+- `optional_nodes`：按条件启用的节点
+- `decision_points`：关键分流点
+- `success_criteria`：什么算完成
+- `recovery_layer`：失败后怎么恢复
+- `metrics`：至少记录 node_count / executed_node_count / retry_count / fallback_count / tool_calls / delivery_result / cost_per_success
+
+### C. 统一验收口径（强制）
+- 不能只因“跑通一次”就判完成。
+- 必须检查是否满足 `success_criteria`。
+- 必须核对是否发生额外 fallback / retry / delivery 异常。
+- 复杂任务默认优先优化路径结构，再优化措辞细节。
+
+### D. 本代理重点
+- 主代理重点：先做任务包压缩、路径选择、验收关，不把“全量回忆”和“执行细节”一股脑甩给子代理。
+
