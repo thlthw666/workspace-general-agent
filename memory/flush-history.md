@@ -39,3 +39,4 @@ lifecycle: P0
 - 磁盘使用率 85%，本轮未见需要对外告警的新恶化判断。
 - 当前会话上下文 80%，按规则执行主动 flush。
 - 2026-03-31 18:08 Asia/Shanghai | context=71% | reason=heartbeat threshold exceeded | action=minimal flush checkpoint
+- 2026-03-31 18:38 Asia/Shanghai | context=71% | reason=heartbeat threshold exceeded | action=minimal flush checkpoint
