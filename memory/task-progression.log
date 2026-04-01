@@ -1,0 +1,6 @@
+2026-04-01 09:13 | heartbeat | checked shared task graph; no general-agent phase change applied in this round.
+2026-04-01 09:28 | heartbeat reviewed task-graph | no auto-advance: skill-audit-remediation waiting API path; party-branch-reading-list lacks enough selection context for meaningful draft
+2026-04-01 09:59 | task=party-branch-reading-list | action=spawn_subagent | detail=启动后台书单草案整理 child=agent:general-agent:subagent:70053d72-7ca4-4792-bcd1-f2c251a436a7
+2026-04-01 10:29 | task=party-branch-reading-list | action=phase_update | detail=子代理草案已完成并回传主会话；task-graph 已更新为“候选草案+精简5本版已落盘，待用户确认是否压缩成正式提交版”
+2026-04-01 10:59:04 +0800 | heartbeat | checked task-graph; no general-agent/all task state change requiring action during light巡检
+2026-04-01 11:00 | heartbeat自检：当日无memory碎片；trigger.log最新11:00且watchdog=healthy；上下文29%；task-graph已检查，general-agent当前任务未出现可在本轮heartbeat内静默推进的新增动作，保持原阶段。
