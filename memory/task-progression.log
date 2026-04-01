@@ -4,3 +4,15 @@
 2026-04-01 10:29 | task=party-branch-reading-list | action=phase_update | detail=子代理草案已完成并回传主会话；task-graph 已更新为“候选草案+精简5本版已落盘，待用户确认是否压缩成正式提交版”
 2026-04-01 10:59:04 +0800 | heartbeat | checked task-graph; no general-agent/all task state change requiring action during light巡检
 2026-04-01 11:00 | heartbeat自检：当日无memory碎片；trigger.log最新11:00且watchdog=healthy；上下文29%；task-graph已检查，general-agent当前任务未出现可在本轮heartbeat内静默推进的新增动作，保持原阶段。
+2026-04-01 11:30 | heartbeat | checked task-graph: skill-audit-remediation still blocked pending API recovery; party-branch-reading-list waiting user confirmation/formalization; no autonomous phase change applied.
+2026-04-01 13:04 | heartbeat | checked trigger/context/task-graph | no actionable progression, no high-value anomaly
+[2026-04-01 17:36] heartbeat task-graph check: general/all active tasks reviewed; no new phase change or immediate action triggered.
+2026-04-01 20:06 heartbeat: checked task-graph; no general-agent task was auto-advancable without new user input or recovered API capacity. trigger healthy, context 39%%, disk 79%%, no 2026-04-01 fragments.
+2026-04-01 20:36 | heartbeat | checked trigger/context/task-graph/dream-log | no fragment merge needed; trigger healthy through 20:30; context 44%; disk 79%; today dream_v2 already ran; no autonomous phase change applied.
+2026-04-01 21:08 | heartbeat review | no actionable phase change for general-agent-owned tasks; trigger healthy; context 42%; disk 79%
+2026-04-01 22:10 | heartbeat | checked fragments/trigger/context/task-graph/dream-log | no fragment merge needed; trigger healthy through 22:00; context 41%; disk 79%; today dream_v2 already ran; no autonomous phase change applied.
+2026-04-02 00:46 | heartbeat | checked fragments/trigger/context/task-graph/dream-log/cron state | no fragment merge needed; trigger healthy through 00:30; context 38%; disk 79%; dream_v2 not due yet (<4h since latest巡检); no autonomous phase change applied.
+2026-04-02 01:07 | heartbeat | auto-advanced task=autodream-v2-evolution by launching silent background dream_v2 run
+[2026-04-02 03:08 CST] heartbeat no-op: fragments=0; trigger=healthy (03:00 fresh); context=37%; disk=79%; dream_v2 already logged today (partial); task-graph reviewed, no safe autonomous phase change for general-agent/all tasks in deep-night window.
+2026-04-02 04:36 | heartbeat | checked fragments/trigger/context/task-graph | no fragment merge needed; trigger healthy through 04:30; context 29%; disk 79%; no safe autonomous phase change for general-agent/all tasks.
+2026-04-02 06:16 | heartbeat | checked fragments/trigger/context/task-graph/dream-log | no fragment merge needed; trigger healthy through 06:00; context 29%; disk 79%; trend heartbeat ok; auto-updated task-graph phase for autodream-v2-evolution after today dream_v2 done.
