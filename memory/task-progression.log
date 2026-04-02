@@ -16,3 +16,5 @@
 [2026-04-02 03:08 CST] heartbeat no-op: fragments=0; trigger=healthy (03:00 fresh); context=37%; disk=79%; dream_v2 already logged today (partial); task-graph reviewed, no safe autonomous phase change for general-agent/all tasks in deep-night window.
 2026-04-02 04:36 | heartbeat | checked fragments/trigger/context/task-graph | no fragment merge needed; trigger healthy through 04:30; context 29%; disk 79%; no safe autonomous phase change for general-agent/all tasks.
 2026-04-02 06:16 | heartbeat | checked fragments/trigger/context/task-graph/dream-log | no fragment merge needed; trigger healthy through 06:00; context 29%; disk 79%; trend heartbeat ok; auto-updated task-graph phase for autodream-v2-evolution after today dream_v2 done.
+2026-04-02 08:07:44 +0800 | heartbeat | context=29% | trigger=ok@2026-04-02T08:00:00+08:00 watchdog=healthy | disk=79% | task_graph=no-action
+[2026-04-02 09:27 Asia/Shanghai] heartbeat: reviewed task-graph; no autonomous phase change. general-agent tasks either waiting on user confirmation (party-branch-reading-list), external/API recovery (skill-audit-remediation), or new source material (dinox-shared-knowledge-base).
