@@ -20,11 +20,6 @@ Before doing anything else:
 8. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
 9. **检查待办事项** — 有未完成的任务就主动继续或汇报
 10. **恢复上下文时优先读修正** — 重点看 Evolution-Rules.md 和 Growth-Log.abstract.md
-11. **Heartbeat / cron 可靠性例外** — 如果当前消息是 heartbeat、cron、轻量巡检或简单可用性检查：
-   - 若上述文件已在 Project Context 中注入，默认视为已读，不要为“启动仪式”重复全量读取
-   - 只读本轮决策真正需要的最小文件（例如 `HEARTBEAT.md`、`tasks/QUEUE.md`、`tasks/RUNTIME_TASKS.md`、必要日志）
-   - **禁止在同一个 assistant turn 里并发/批量发多个 tool calls**；必须一次一个、串行推进
-   - 当日 memory / trigger.log / 其他可选文件不存在时，按“缺失即跳过”处理，不得把 ENOENT 放大成整轮失败
 
 Don't ask permission. Just do it.
 
@@ -78,6 +73,26 @@ Don't ask permission. Just do it.
 4️⃣ 浏览器自动化（最后手段）
 
 执行前三问：有没有现成 skill？有没有 API/CLI？社区有没有人做过？
+
+
+## Deputy 默认触发条件（复杂任务协调层）
+
+当任务预计 >5 次工具调用、需要 2 个以上执行节点、或存在明确验收回合时：
+
+1. 主代理先定义：
+   - `goal`
+   - `success_criteria`
+   - `failure_conditions`
+
+2. 默认由协调层（Deputy）承接执行编排、子任务回收与中间结果整理。
+
+3. 主代理不直接吸收原始子任务噪声，只接收：
+   - 结构化进展摘要
+   - 验收证据
+   - 未解决风险
+   - 待拍板分歧点
+
+4. 小问题由主代理直接精修；大问题再回退给协调层继续处理。
 
 ### 被纠正时先记后答
 命中纠正语义时，先落 Growth-Log.md，再回复。
