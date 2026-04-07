@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 import workflow_trace  # noqa: E402
 import workflow_trace_core  # noqa: E402
+import workflow_trace_store  # noqa: E402
 
 
 class WorkflowTraceFeatureTests(unittest.TestCase):
@@ -131,6 +132,37 @@ class WorkflowTraceFeatureTests(unittest.TestCase):
         self.assertEqual(core_result['status'], file_result['status'])
         self.assertEqual(core_result['summary'], file_result['summary'])
         self.assertEqual(core_result['schema_ok'], file_result['schema_ok'])
+
+    def test_workflow_trace_store_roundtrip_start_and_checkpoint(self):
+        output = self.root / 'store-trace.json'
+
+        workflow_trace_store.start_trace(
+            task='store roundtrip',
+            goal='验证 store 层独立可用',
+            success=['trace 落盘'],
+            failure=['trace 未写入'],
+            estimated_tool_calls=6,
+            estimated_minutes=10,
+            external=False,
+            output=output,
+        )
+        workflow_trace_store.append_checkpoint(
+            output,
+            decision='写入 checkpoint',
+            fact='store 可独立修改 trace',
+            risk='如果没持久化会丢状态',
+            next_step='继续下一步',
+            tool_calls=2,
+            retry_inc=0,
+            fallback_inc=0,
+        )
+
+        trace = workflow_trace_store.read_trace(output)
+
+        self.assertEqual(trace['task'], 'store roundtrip')
+        self.assertEqual(trace['metrics']['tool_calls'], 2)
+        self.assertEqual(trace['checkpoints'][0]['NEXT'], '继续下一步')
+        self.assertIn('checkpoint', trace['executed_nodes'])
 
 
 if __name__ == '__main__':
