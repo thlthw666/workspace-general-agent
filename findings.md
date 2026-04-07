@@ -95,3 +95,10 @@
 - 已新增 `memory-system/templates/plan-template.md`，补齐 goal / success / failure 的统一模板。
 - 已新增 `scripts/workflow_trace.py`：支持 `start / recall / checkpoint / verify / writeback / show / validate`，trace 默认写入 `tasks/workflow-traces/`。
 - 已完成端到端验证：starter 输出正常；trace 文件可创建、追加 recall/checkpoint/verify/writeback，并最终 validate PASS。
+
+### 第五轮推进结果（planning 联动 + checkpoint 自动提醒）
+- 已为 `workflow_trace.py` 新增 `sync-plan`：可把 trace 摘要回写到 `task_plan.md` / `progress.md` 的标记块。
+- 已为 `workflow_trace.py` 新增 `checkpoint-hint`：根据 `tool_calls_at_checkpoint` 与当前累计 tool_calls 判断是否该提醒补 checkpoint。
+- 已为 `memory_workflow_hook.py` 新增 `plan` 与 `starter`，长任务起手现在可直接产出 intake + recall skeleton + plan skeleton。
+- 已补单测 `tests/test_workflow_trace_features.py`，覆盖 `sync_plan_files` 与 `should_trigger_checkpoint_reminder`。
+- 已实测：starter 正常；trace 可 sync-plan；checkpoint-hint 在最新 checkpoint 后返回 `fresh_enough`。

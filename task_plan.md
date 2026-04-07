@@ -98,3 +98,14 @@
 ## 错误记录
 | 时间 | 错误 | 尝试 | 处理 |
 |---|---|---|---|
+
+
+<!-- WORKFLOW_TRACE_START -->
+## Workflow Trace
+- trace_file: /root/.openclaw/workspace-general-agent/tasks/workflow-traces/继续推进记忆驱动工作流-接下来做-planning-联动和-checkpoint-提醒-01.json
+- task: 继续推进记忆驱动工作流，接下来做 planning 联动和 checkpoint 提醒
+- goal: 让 task_plan/progress/trace 真联动，并能自动提示 checkpoint
+- task_state: continuation
+- writeback_layers: (none)
+- verify: {}
+<!-- WORKFLOW_TRACE_END -->

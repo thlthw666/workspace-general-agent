@@ -146,13 +146,16 @@ _How-to patterns specific to the Coordinator agent._
 - **Goal**: 用持久化 trace 文件承接任务全过程，最后直接喂给 validator。
 - **Criteria**:
   1. trace 文件默认落到 `tasks/workflow-traces/`；
-  2. 支持 `start / recall / checkpoint / verify / writeback / show / validate`；
-  3. 每次 checkpoint 可累积 tool_calls / retry / fallback 指标；
-  4. validate 时不需要手工再拼 JSON。
+  2. 支持 `start / recall / checkpoint / verify / writeback / show / validate / checkpoint-hint / sync-plan`；
+  3. 每次 checkpoint 可累积 tool_calls / retry / fallback 指标，并记录 `tool_calls_at_checkpoint`；
+  4. 可把最新 trace 状态同步回 `task_plan.md` / `progress.md`；
+  5. validate 时不需要手工再拼 JSON。
 - **Recipe**:
   1. 起手：`python3 scripts/workflow_trace.py start ...`
   2. Recall：`python3 scripts/workflow_trace.py recall --trace-file <file> --known ... --rules ... --entities ... --gaps ...`
   3. Checkpoint：`python3 scripts/workflow_trace.py checkpoint --trace-file <file> --decision ... --fact ... --risk ... --next ... --tool-calls N`
   4. Verify：`python3 scripts/workflow_trace.py verify --trace-file <file> --evidence-type link --evidence <value>`
   5. Writeback：`python3 scripts/workflow_trace.py writeback --trace-file <file> --layer daily --layer procedural`
-  6. Validate：`python3 scripts/workflow_trace.py validate --trace-file <file>`
+  6. Checkpoint 提醒：`python3 scripts/workflow_trace.py checkpoint-hint --trace-file <file> [--threshold 3]`
+  7. Planning 联动：`python3 scripts/workflow_trace.py sync-plan --trace-file <file> --task-plan-file task_plan.md --progress-file progress.md`
+  8. Validate：`python3 scripts/workflow_trace.py validate --trace-file <file>`

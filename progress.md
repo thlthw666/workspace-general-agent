@@ -56,3 +56,20 @@
 - 已继续完成长任务起手式：starter 可直接生成 intake + recall skeleton + plan skeleton
 - 已继续完成 trace 自动累计层：新增 `scripts/workflow_trace.py`
 - 已验证：workflow trace 从 start 到 validate 全链路可跑通，结果 PASS（含 checkpoint 数量 warning）
+
+
+<!-- WORKFLOW_PROGRESS_START -->
+## 最新 Checkpoint
+- DEC: 新增 sync-plan 与 checkpoint-hint 功能
+- FACT: trace 可回写 planning 文件
+- RISK: 尚未接入全局执行器
+- NEXT: 做 validator 与 planning 联动验收
+
+## Trace Status
+- trace_file: /root/.openclaw/workspace-general-agent/tasks/workflow-traces/继续推进记忆驱动工作流-接下来做-planning-联动和-checkpoint-提醒-01.json
+- tool_calls: 4
+- checkpoint_reminder: {"should_remind": false, "reason": "fresh_enough", "tool_calls_since_last_checkpoint": 0, "threshold": 3}
+<!-- WORKFLOW_PROGRESS_END -->
+- 已继续完成 planning 联动：`workflow_trace.py sync-plan` 可回写 task_plan/progress 标记块
+- 已继续完成 checkpoint 自动提醒：`workflow_trace.py checkpoint-hint` 会按 tool call 阈值判断是否该补 checkpoint
+- 已按 TDD 补测试并通过：`python3 -m unittest tests/test_workflow_trace_features.py`
