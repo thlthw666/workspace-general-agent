@@ -63,6 +63,20 @@ def get_recent_logs(workspace: Path, days: int = 2) -> List[Tuple[Path, str]]:
     return logs
 
 
+def get_recent_trace_files(workspace: Path, limit: int = 10) -> List[Tuple[Path, Dict]]:
+    trace_dir = workspace / 'tasks' / 'workflow-traces'
+    if not trace_dir.exists():
+        return []
+    paths = sorted(trace_dir.glob('*.json'), key=lambda p: p.stat().st_mtime, reverse=True)[:limit]
+    result = []
+    for path in paths:
+        try:
+            result.append((path, json.loads(path.read_text(encoding='utf-8'))))
+        except Exception:
+            continue
+    return result
+
+
 def looks_promotable(line: str) -> bool:
     if len(line.strip()) < 8:
         return False
@@ -112,7 +126,7 @@ def extract_memory_updates(logs: List[Tuple[Path, str]]) -> Dict:
     contract = copy.deepcopy(load_contract())
     contract['meta']['generated_at'] = dt.datetime.now().isoformat()
     contract['meta']['source_files'] = [str(path) for path, _ in logs]
-    contract['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0}
+    contract['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
 
     proc_counter_local = 0
     proc_counter_shared = 0
@@ -143,7 +157,80 @@ def extract_memory_updates(logs: List[Tuple[Path, str]]) -> Dict:
                 if len(contract['discarded']) < 20:
                     contract['discarded'].append({'source': path.name, 'reason': 'low_signal', 'content': line[:160]})
 
-    # dedupe while keeping order
+    return _dedupe_contract(contract)
+
+
+def extract_trace_updates(traces: List[Tuple[Path, Dict]]) -> Dict:
+    contract = copy.deepcopy(load_contract())
+    contract['meta']['generated_at'] = dt.datetime.now().isoformat()
+    contract['meta']['trace_files'] = [str(path) for path, _ in traces]
+    contract['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
+
+    proc_counter = 0
+    for path, trace in traces:
+        task = trace.get('task', path.stem)
+        checkpoints = trace.get('checkpoints') or []
+        if checkpoints and trace.get('verify') and trace.get('writeback_layers'):
+            contract['summary']['trace_loops_detected'] += 1
+        for cp in checkpoints:
+            proc_counter += 1
+            line = f'{task} | DEC={cp.get("DEC", "")} | FACT={cp.get("FACT", "")} | NEXT={cp.get("NEXT", "")}'
+            contract['local']['procedural'].append(
+                f'## P-LOCAL-TRACE-{dt.datetime.now().strftime("%Y-%m-%d")}-{proc_counter:02d} {task[:40]}\n'
+                f'- Trigger: extracted from trace {path.name}\n'
+                f'- Goal: preserve verified task-flow pattern\n'
+                f'- Evidence: {line}\n'
+                f'- Recipe:\n'
+                f'  1. Reuse this checkpoint flow for similar tasks.\n'
+                f'  2. Verify before closeout.\n'
+            )
+            contract['summary']['promotions'] += 1
+
+        verify = trace.get('verify') or {}
+        if verify.get('evidence'):
+            contract['local']['index'].append(
+                f'## I-trace-verify-{len(contract["local"]["index"]) + 1}\n'
+                f'- Source: {path.name}\n'
+                f'- Value: {verify.get("evidence")}\n'
+                f'- Type: {verify.get("evidence_type", "unknown")}\n'
+            )
+            contract['summary']['index_items'] += 1
+
+        contract['local']['index'].append(
+            f'## I-trace-file-{len(contract["local"]["index"]) + 1}\n'
+            f'- Source: {path.name}\n'
+            f'- Value: {path}\n'
+            f'- Type: trace_path\n'
+        )
+        contract['summary']['index_items'] += 1
+
+    return _dedupe_contract(contract)
+
+
+def merge_contracts(*contracts: Dict) -> Dict:
+    merged = copy.deepcopy(load_contract())
+    merged['meta']['generated_at'] = dt.datetime.now().isoformat()
+    merged['meta']['source_files'] = []
+    merged['meta']['trace_files'] = []
+    merged['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
+    merged['discarded'] = []
+
+    for contract in contracts:
+        if not contract:
+            continue
+        merged['meta']['source_files'].extend(contract.get('meta', {}).get('source_files', []))
+        merged['meta']['trace_files'].extend(contract.get('meta', {}).get('trace_files', []))
+        for scope in ('shared', 'local'):
+            for key in ('procedural', 'index'):
+                merged[scope][key].extend(contract.get(scope, {}).get(key, []))
+        for key in merged['summary']:
+            merged['summary'][key] += int(contract.get('summary', {}).get(key, 0) or 0)
+        merged['discarded'].extend(contract.get('discarded', []))
+
+    return _dedupe_contract(merged)
+
+
+def _dedupe_contract(contract: Dict) -> Dict:
     for scope in ('shared', 'local'):
         for key in ('procedural', 'index'):
             seen = set()
@@ -154,7 +241,6 @@ def extract_memory_updates(logs: List[Tuple[Path, str]]) -> Dict:
                 seen.add(item)
                 deduped.append(item)
             contract[scope][key] = deduped
-
     return contract
 
 
@@ -189,6 +275,7 @@ def main():
     parser = argparse.ArgumentParser(description='Auto-Dream v2 with constrained output contract')
     parser.add_argument('--workspace', default=None)
     parser.add_argument('--days', type=int, default=2)
+    parser.add_argument('--trace-limit', type=int, default=10)
     parser.add_argument('--json-out', default=None)
     parser.add_argument('--stdout-json', action='store_true')
     parser.add_argument('--apply-local', action='store_true')
@@ -196,13 +283,19 @@ def main():
 
     workspace = resolve_workspace(args.workspace)
     logs = get_recent_logs(workspace, args.days)
-    if not logs:
+    traces = get_recent_trace_files(workspace, args.trace_limit)
+
+    log_data = extract_memory_updates(logs) if logs else None
+    trace_data = extract_trace_updates(traces) if traces else None
+
+    if not log_data and not trace_data:
         data = load_contract()
         data['meta']['generated_at'] = dt.datetime.now().isoformat()
         data['meta']['source_files'] = []
-        data['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0}
+        data['meta']['trace_files'] = []
+        data['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
     else:
-        data = extract_memory_updates(logs)
+        data = merge_contracts(log_data, trace_data)
 
     if args.apply_local:
         data['apply_result'] = apply_local_updates(workspace, data)

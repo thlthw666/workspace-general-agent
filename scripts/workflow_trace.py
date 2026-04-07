@@ -90,6 +90,23 @@ def should_trigger_checkpoint_reminder(trace: dict, threshold: int = 3) -> dict:
     }
 
 
+def scan_checkpoint_reminders(trace_dir: Path = None, threshold: int = 3) -> dict:
+    trace_dir = trace_dir or TRACE_DIR
+    items = []
+    if not trace_dir.exists():
+        return {'count': 0, 'items': []}
+    for path in sorted(trace_dir.glob('*.json')):
+        trace = read_trace(path)
+        reminder = should_trigger_checkpoint_reminder(trace, threshold=threshold)
+        if reminder['should_remind']:
+            items.append({
+                'trace_file': str(path),
+                'task': trace.get('task', path.stem),
+                'checkpoint_reminder': reminder,
+            })
+    return {'count': len(items), 'items': items}
+
+
 def sync_plan_files(trace_path: Path, task_plan_path: Path = None, progress_path: Path = None) -> dict:
     trace = read_trace(trace_path)
     task_plan_path = task_plan_path or (WORKSPACE / 'task_plan.md')
@@ -226,6 +243,10 @@ def sync_plan(trace_file: Path, task_plan_file: Path = None, progress_file: Path
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+def auto_check(trace_dir: Path = None, threshold: int = 3):
+    print(json.dumps(scan_checkpoint_reminders(trace_dir or TRACE_DIR, threshold=threshold), ensure_ascii=False, indent=2))
+
+
 def parser():
     p = argparse.ArgumentParser(description='Persistent workflow trace helper')
     sub = p.add_subparsers(dest='command', required=True)
@@ -280,6 +301,10 @@ def parser():
     sp.add_argument('--trace-file', required=True)
     sp.add_argument('--task-plan-file', default='')
     sp.add_argument('--progress-file', default='')
+
+    ac = sub.add_parser('auto-check')
+    ac.add_argument('--trace-dir', default='')
+    ac.add_argument('--threshold', type=int, default=3)
     return p
 
 
@@ -309,3 +334,5 @@ if __name__ == '__main__':
         checkpoint_hint(Path(args.trace_file), args.threshold)
     elif args.command == 'sync-plan':
         sync_plan(Path(args.trace_file), Path(args.task_plan_file) if args.task_plan_file else None, Path(args.progress_file) if args.progress_file else None)
+    elif args.command == 'auto-check':
+        auto_check(Path(args.trace_dir) if args.trace_dir else None, args.threshold)
