@@ -100,3 +100,30 @@ _How-to patterns specific to the Coordinator agent._
   1. 只读预览：`python3 scripts/dream_v2.py --stdout-json`
   2. 落 JSON：`python3 scripts/dream_v2.py --json-out /tmp/dream.json`
   3. 本地应用：`python3 scripts/dream_v2.py --apply-local --json-out /tmp/dream.json`
+
+## P-LOCAL-2026-04-07-05 Task Intake Auto-Trigger
+- **Trigger**: 任务刚进入、还未正式开工时。
+- **Goal**: 统一判断该任务是否属于长任务 / 续接任务 / 高风险任务，以及是否应自动触发 Recall / Checkpoint / Verify / Writeback。
+- **Criteria**:
+  1. 输出至少包含 `task_type / interaction_scope / risk_level / task_state`；
+  2. 明确判断 `needs_recall / needs_checkpoint / recommend_verify / suggested_writeback`；
+  3. 可作为长任务默认入口，不再靠临场拍脑袋；
+  4. 结果既能给人看，也能给程序读。
+- **Recipe**:
+  1. 普通模式：`python3 scripts/memory_workflow_hook.py intake --task "<任务>"`
+  2. 带估算：`python3 scripts/memory_workflow_hook.py intake --task "<任务>" --estimated-tool-calls 8 --estimated-minutes 20`
+  3. 程序读取：加 `--json`
+  4. 输出为 long / continuation / high risk 时，立刻接 Recall / Plan / Checkpoint 链。
+
+## P-LOCAL-2026-04-07-06 Workflow Trace Validation
+- **Trigger**: 复杂任务准备宣称完成、或需要检查这条链有没有按规则执行时。
+- **Goal**: 用 validator 检查任务 trace 是否真的经过 Recall / Checkpoint / Verify / Writeback，而不是只写了 goal。
+- **Criteria**:
+  1. 长任务必须包含 recall、checkpoint、verify、writeback_layers；
+  2. checkpoint 必须是 `DEC / FACT / RISK / NEXT`；
+  3. verify 必须带 `evidence_type + evidence`；
+  4. 模板示例固定放在 `memory-system/templates/workflow-trace-example.json`。
+- **Recipe**:
+  1. 先按模板组织 trace JSON；
+  2. 再执行：`python3 scripts/workflow_validator.py < trace.json`
+  3. 若返回 FAIL，优先补 recall / checkpoint / verify / writeback，而不是硬宣称完成。

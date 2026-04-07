@@ -82,3 +82,10 @@
 - 已新增 `memory-system/templates/` 模板集：Recall、Checkpoint、Daily / Durable / Procedural / Index Writeback、Dream Contract。
 - 已重写 `scripts/dream_v2.py`：输出受 `dream-extraction-contract.json` 约束，默认只产 JSON；仅在 `--apply-local` 时写本地 Procedural / Index。
 - 已完成最小验证：Recall / Writeback 模板正常输出，dream_v2 能返回 `allowed_actions + summary + local/shared` 结构。
+
+### 第三轮推进结果（自动触发层）
+- 已为 `scripts/memory_workflow_hook.py` 新增 `intake` 子命令，可在开工前自动判断：长/短任务、内/外部、风险级别、是否续接、是否应触发 Recall / Checkpoint / Verify / Writeback。
+- 已新增 `memory-system/templates/task-intake-template.md`，把 intake 输出固定成可读模板。
+- 已新增 `memory-system/templates/workflow-trace-example.json`，作为 validator 的 trace 样板。
+- 已重写 `scripts/workflow_validator.py`：长任务现在会检查 recall、checkpoint、verify、writeback_layers，而不再只看 goal/success_criteria/metrics。
+- 已完成最小验证：intake 能正确识别 continuation / external / high-risk；validator 能通过示例 trace，并在 checkpoint 数不足时给 warning。

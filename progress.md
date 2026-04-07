@@ -50,3 +50,6 @@
 - 已继续完成 2）模板化写回：新增 `memory-system/templates/` 模板集
 - 已继续完成 3）dream_v2 输出约束：重写 `scripts/dream_v2.py`，默认产出 contract JSON，`--apply-local` 才落本地文件
 - 已验证：Recall hook、Daily writeback 模板、dream_v2 contract 输出均可用
+- 已继续完成自动触发层：新增 Task Intake 自动判定入口
+- 已继续完成 validator 升级：长任务会强制检查 recall / checkpoint / verify / writeback_layers
+- 已验证：intake 模板输出正确，workflow_validator 对示例 trace 返回 PASS + warning

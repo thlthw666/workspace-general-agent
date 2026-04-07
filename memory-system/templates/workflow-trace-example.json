@@ -1,0 +1,33 @@
+{
+  "goal": "完成某项任务",
+  "success_criteria": ["有可验证产物"],
+  "failure_conditions": ["只有口头结论，没有证据"],
+  "estimated_tool_calls": 6,
+  "duration_min": 12,
+  "task_state": "continuation",
+  "recall": {
+    "KNOWN": ["已知事实"],
+    "RULES": ["必须遵守的规则"],
+    "ENTITIES": ["关键 ID / URL / 路径"],
+    "GAPS": ["仍缺失的信息"]
+  },
+  "checkpoints": [
+    {
+      "DEC": "刚做了什么决策",
+      "FACT": "确认了什么事实",
+      "RISK": "当前风险",
+      "NEXT": "下一步"
+    }
+  ],
+  "verify": {
+    "evidence_type": "link",
+    "evidence": "https://example.com/doc"
+  },
+  "writeback_layers": ["daily", "procedural"],
+  "metrics": {
+    "tool_calls": 6,
+    "retry_count": 0,
+    "fallback_count": 0
+  },
+  "executed_nodes": ["recall", "plan", "execute", "checkpoint", "verify", "writeback"]
+}
