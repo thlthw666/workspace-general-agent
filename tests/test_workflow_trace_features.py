@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 import workflow_trace  # noqa: E402
+import workflow_trace_core  # noqa: E402
 
 
 class WorkflowTraceFeatureTests(unittest.TestCase):
@@ -120,6 +121,16 @@ class WorkflowTraceFeatureTests(unittest.TestCase):
         self.assertGreaterEqual(result['summary']['warning'], 1)
         self.assertTrue(any(issue['level'] == 'error' for issue in result['issues']))
         self.assertTrue(any(issue['level'] == 'warning' for issue in result['issues']))
+
+    def test_workflow_trace_core_validate_trace_data_matches_file_validation(self):
+        trace = self._seed_trace()
+
+        file_result = workflow_trace.validate_trace_file(self.trace_file)
+        core_result = workflow_trace_core.validate_trace_data(trace)
+
+        self.assertEqual(core_result['status'], file_result['status'])
+        self.assertEqual(core_result['summary'], file_result['summary'])
+        self.assertEqual(core_result['schema_ok'], file_result['schema_ok'])
 
 
 if __name__ == '__main__':
