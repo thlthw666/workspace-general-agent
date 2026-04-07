@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""workflow_trace_core
+
+职责：
+- 负责 workflow trace 的编排逻辑、checkpoint 提醒与 planning 联动
+- 组合 store / validate 两层能力形成对外核心接口
+- 不直接承担 CLI 解析
+"""
+
 import json
 from pathlib import Path
 

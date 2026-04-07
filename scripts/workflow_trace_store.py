@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""workflow_trace_store
+
+职责：
+- 负责 workflow trace 的读写、落盘与状态变更
+- 提供 start / recall / checkpoint / verify / writeback 等 mutation 能力
+- 不负责校验分级、不负责 CLI 输出
+"""
+
 import json
 from pathlib import Path
 from typing import List

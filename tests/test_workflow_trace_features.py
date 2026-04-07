@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import workflow_trace  # noqa: E402
 import workflow_trace_core  # noqa: E402
 import workflow_trace_store  # noqa: E402
+import workflow_trace_validate  # noqa: E402
 
 
 class WorkflowTraceFeatureTests(unittest.TestCase):
@@ -163,6 +164,23 @@ class WorkflowTraceFeatureTests(unittest.TestCase):
         self.assertEqual(trace['metrics']['tool_calls'], 2)
         self.assertEqual(trace['checkpoints'][0]['NEXT'], '继续下一步')
         self.assertIn('checkpoint', trace['executed_nodes'])
+
+    def test_validate_trace_file_includes_trace_file_metadata_for_success_and_failure(self):
+        trace = self._seed_trace()
+
+        success_result = workflow_trace.validate_trace_file(self.trace_file)
+        missing_result = workflow_trace_validate.validate_trace_file(self.root / 'missing.json', workflow_trace_store.read_trace)
+        core_result = workflow_trace_core.validate_trace_file(self.trace_file)
+
+        self.assertEqual(success_result['trace_file'], str(self.trace_file))
+        self.assertEqual(core_result['trace_file'], str(self.trace_file))
+        self.assertEqual(missing_result['trace_file'], str(self.root / 'missing.json'))
+        self.assertIn(success_result['status'], {'PASS', 'WARN', 'FAIL'})
+
+    def test_workflow_trace_modules_expose_boundary_docstrings(self):
+        for module in (workflow_trace, workflow_trace_core, workflow_trace_store, workflow_trace_validate):
+            self.assertIsNotNone(module.__doc__)
+            self.assertIn('职责', module.__doc__)
 
 
 if __name__ == '__main__':

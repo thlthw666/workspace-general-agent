@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""workflow_trace
+
+职责：
+- 作为 workflow trace 的 CLI 入口
+- 负责参数解析、命令分发与 JSON 输出
+- 不承载核心业务规则，规则下沉到 core / validate / store
+"""
+
 import argparse
 import json
 import sys
@@ -16,7 +24,6 @@ from workflow_trace_core import (
     update_recall,
     update_verify,
     update_writeback,
-    validate_trace_data,
     validate_trace_file,
 )
 

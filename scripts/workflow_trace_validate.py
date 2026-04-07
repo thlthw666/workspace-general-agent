@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""workflow_trace_validate
+
+职责：
+- 负责 workflow trace 的 schema 校验与语义校验分级
+- 统一产出 validate 结果结构
+- 不负责 trace 读写、不负责 CLI 分发
+"""
+
 import json
 from pathlib import Path
 
@@ -101,7 +109,35 @@ def validate_trace_schema(trace: dict) -> list[dict]:
     return issues
 
 
-def validate_trace_data(trace: dict) -> dict:
+def build_validation_result(*, trace_file: str, issues: list[dict], workflow: dict | None, metrics: dict, errors: list[str], warnings: list[str]) -> dict:
+    summary = summarize_issues(issues)
+    status = 'FAIL' if (summary['critical'] or summary['error']) else 'WARN' if summary['warning'] else 'PASS'
+    return {
+        'trace_file': trace_file,
+        'status': status,
+        'schema_ok': summary['critical'] == 0,
+        'issues': issues,
+        'summary': summary,
+        'errors': errors,
+        'warnings': warnings,
+        'workflow': workflow,
+        'metrics': metrics,
+    }
+
+
+def build_file_error_result(path: Path, code: str, message: str) -> dict:
+    issues = [issue('critical', code, message, str(path))]
+    return build_validation_result(
+        trace_file=str(path),
+        issues=issues,
+        workflow=None,
+        metrics={},
+        errors=[],
+        warnings=[],
+    )
+
+
+def validate_trace_data(trace: dict, trace_file: str = '') -> dict:
     schema_issues = validate_trace_schema(trace)
     try:
         workflow = validate_workflow(trace)
@@ -117,27 +153,21 @@ def validate_trace_data(trace: dict) -> dict:
     issues = list(schema_issues)
     issues.extend(issue('error', 'workflow.error', msg) for msg in workflow.get('errors', []))
     issues.extend(issue('warning', 'workflow.warning', msg) for msg in workflow.get('warnings', []))
-    summary = summarize_issues(issues)
-    status = 'FAIL' if (summary['critical'] or summary['error']) else 'WARN' if summary['warning'] else 'PASS'
-    return {
-        'status': status,
-        'schema_ok': summary['critical'] == 0,
-        'issues': issues,
-        'summary': summary,
-        'errors': workflow.get('errors', []),
-        'warnings': workflow.get('warnings', []),
-        'workflow': workflow,
-        'metrics': workflow.get('metrics', trace.get('metrics', {})),
-    }
+    return build_validation_result(
+        trace_file=trace_file,
+        issues=issues,
+        workflow=workflow,
+        metrics=workflow.get('metrics', trace.get('metrics', {})),
+        errors=workflow.get('errors', []),
+        warnings=workflow.get('warnings', []),
+    )
 
 
 def validate_trace_file(path: Path, read_trace_fn) -> dict:
     try:
         trace = read_trace_fn(path)
     except FileNotFoundError:
-        issues = [issue('critical', 'io.file_not_found', f'Trace file not found: {path}', str(path))]
-        return {'status': 'FAIL', 'schema_ok': False, 'issues': issues, 'summary': summarize_issues(issues), 'errors': [], 'warnings': [], 'workflow': None, 'metrics': {}}
+        return build_file_error_result(path, 'io.file_not_found', f'Trace file not found: {path}')
     except json.JSONDecodeError as exc:
-        issues = [issue('critical', 'io.invalid_json', f'Invalid JSON: {exc}', str(path))]
-        return {'status': 'FAIL', 'schema_ok': False, 'issues': issues, 'summary': summarize_issues(issues), 'errors': [], 'warnings': [], 'workflow': None, 'metrics': {}}
-    return validate_trace_data(trace)
+        return build_file_error_result(path, 'io.invalid_json', f'Invalid JSON: {exc}')
+    return validate_trace_data(trace, trace_file=str(path))
