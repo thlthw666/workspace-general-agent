@@ -74,6 +74,61 @@ Don't ask permission. Just do it.
 
 执行前三问：有没有现成 skill？有没有 API/CLI？社区有没有人做过？
 
+### 记忆驱动工作流（P0 → P4）
+把“记忆”从结果副产品，改成流程节点。所有非瞬时任务，默认按这条链执行：
+
+`Task Intake → Recall → Plan → Execute → Checkpoint → Verify → Writeback → Dream`
+
+#### P0：Checkpoint 默认化（立即执行）
+- 每个阶段结束、每 3~5 次工具调用、出现失败/分叉、长任务准备汇报前，必须产出一次极短 checkpoint。
+- checkpoint 固定 4 行：
+  - `DEC`：刚做了什么决策
+  - `FACT`：确认了什么事实
+  - `RISK`：暴露了什么风险
+  - `NEXT`：下一步是什么
+- 不允许只堆原始日志，不允许把“聊天记录”误当记忆。
+
+#### P1：Recall 前置化（命中即触发）
+以下任一命中，开工前必须 Recall：
+- 用户说“继续 / 接着来 / 上次那个”
+- 任务涉及历史项目、长期交付物、既有决策、偏好、待办、日期、人名、链接、ID
+- 明显不是一次性问答，而是需要续接上下文的任务
+
+Recall 默认最小输出：
+- `KNOWN`：已知事实
+- `RULES`：本轮必须遵守的约束
+- `ENTITIES`：关键 ID / URL / token / 文件路径
+- `GAPS`：仍缺什么
+
+Recall 目标是“拿到最小够用背景”，不是全量回忆。
+
+#### P2：Writeback 分层化（任务后强制）
+任务结束后，至少判断一次信息应写入哪一层：
+- `Daily`：`memory/YYYY-MM-DD.md`，用于当天进展、阶段结果、当前阻塞
+- `Durable`：`MEMORY.md`，用于稳定偏好、长期决策、长期有效事实
+- `Procedural`：`memory-system/Procedural.md` / `Evolution-Rules.md` / AGENTS.md， 用于 SOP、复用流程、纠错规则
+- `Index`：索引型实体（doc 链接、token、table_id、event_id、文件路径、message_id）
+
+不允许把所有信息都塞进同一个文件；记忆必须分层。
+
+#### P3：Dream / Consolidation 升级（空闲时整理）
+Heartbeat / idle 时，默认对记忆做轻量 consolidation，只做四件事：
+- 去重
+- 压缩
+- 升级（一次性经验 → 稳定规则 / SOP）
+- 归档
+
+只有被重复验证、会影响多个后续任务、或具备稳定复用价值的信息，才有资格从 daily 升到 durable / procedural。
+
+#### P4：闭环验收化（完成前先验）
+声明“已完成 / 已修复 / 已恢复”前，必须至少具备一个可验证产物：
+- 真链接
+- 真文件路径
+- 真状态输出
+- 真记录 ID
+- 真结果证据
+
+先证据，后结论；先 Verify，再收尾。
 
 ## Deputy 默认触发条件（复杂任务协调层）
 

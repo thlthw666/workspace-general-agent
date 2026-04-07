@@ -61,3 +61,40 @@
 - `trend-heartbeat-watchdog` 曾跑满 420s，说明 scope 需要硬性收窄
 - 当前磁盘 80%，暂不是主因，但仍是边缘风险
 - `logs/trigger.log` 连续出现 `watchdog=healthy recovered_after_pending_dispatch`，主会话守卫处于恢复态观察期
+
+---
+
+# 任务计划：记忆驱动工作流分阶段改造（2026-04-07）
+
+## 目标
+将“记忆”从事后补档改成工作流节点，按 P0→P4 渐进落地到当前 OpenClaw 工作区的主代理规范与相关文件中。
+
+## 成功标准
+- P0：默认 checkpoint（DEC / FACT / RISK / NEXT）进入主规范
+- P1：Recall 触发条件与最小输出格式进入主规范
+- P2：Writeback 分层规则明确落入主规范/记忆规则文件
+- P3：Dream / consolidation 的升级口径进入 heartbeat 或记忆规则
+- P4：形成一份简洁的总纲，说明整套记忆驱动工作流如何运转
+- 改动已写入文件并提交 git commit
+
+## 失败条件
+- 只讨论，不落文件
+- 改动散落，没有统一口径
+- 没有 commit
+
+## 分阶段计划
+- [complete] Phase 0: 建立计划文件，盘点当前相关文件与约束
+- [complete] Phase 1: 落 P0（checkpoint 默认化）
+- [complete] Phase 2: 落 P1（Recall 触发机制）
+- [complete] Phase 3: 落 P2（Writeback 分层）
+- [complete] Phase 4: 落 P3（Dream / consolidation 升级规则）
+- [complete] Phase 5: 落 P4（总纲收口 + 一致性检查）
+- [in_progress] Phase 6: git commit + 向用户汇报
+
+## 当前决策
+- 先改规则文件（AGENTS.md / HEARTBEAT.md / memory-system）而不是先改脚本
+- 先做“流程钩子与口径统一”，后续再考虑代码化/自动化
+
+## 错误记录
+| 时间 | 错误 | 尝试 | 处理 |
+|---|---|---|---|

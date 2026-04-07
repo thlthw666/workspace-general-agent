@@ -80,6 +80,8 @@
    - **分层提取规则**：重点盯**任务闭环链条**（goal -> criteria -> delivery）。
    - **程序记忆 (Procedural)**：成功闭环的 SOP。
    - **索引记忆 (Index)**：实体 ID、URL、File Token。
+   - **整理动作只允许 4 类**：去重、压缩、升级、归档。
+   - **升级门槛**：只有被重复验证、能跨任务复用、或已稳定影响多个后续任务的信息，才允许升级为 durable / procedural。
    - **数据流向**：共识进 `/root/.openclaw/shared-memory/`，私有进 `memory-system/`。
    - 在 `memory/dream-log.md` 写入执行记录。
 3. 子代理完成后，主代理不等待。

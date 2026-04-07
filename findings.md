@@ -60,3 +60,19 @@
 - `workspace-general-agent/HEARTBEAT.md` 已瘦身为轻量巡检
 - `workspace-tech-explorer-agent/HEARTBEAT.md` 已移除 kimi-proxy / SearXNG / Chrome CDP keepalive
 - 运行态验证已确认：新的 schedule / delivery / timeout 已写入 cron 配置
+
+---
+
+## 当前任务：记忆驱动工作流分阶段改造（2026-04-07）
+
+### 初始发现
+- 当前工作区已经有较强的记忆体系与 heartbeat 机制，但“Recall / Checkpoint / Writeback / Dream”还未被统一收束成一套主流程。
+- AGENTS.md 是最适合落总规范的入口。
+- HEARTBEAT.md 适合承接 Dream / consolidation 与轻量巡检，不适合承载过多主流程细节。
+- 需要避免把所有规则都塞进 MEMORY.md；MEMORY 更适合存长期事实，而不是操作规范全文。
+
+### 本轮落地结果
+- 已在 `AGENTS.md` 新增“记忆驱动工作流（P0 → P4）”总规范，明确 Recall / Checkpoint / Verify / Writeback / Dream 的执行顺序与触发口径。
+- 已在 `memory-system/Evolution-Rules.md` 固化 5 条新规则：Recall、Checkpoint、Writeback、Dream Consolidation、Verify before Closeout。
+- 已在 `memory-system/Procedural.md` 新增本地 procedural recipe，把整套流程变成可执行步骤。
+- 已在 `HEARTBEAT.md` 收口 dream 升级规则：只允许去重、压缩、升级、归档，并设置升级门槛。

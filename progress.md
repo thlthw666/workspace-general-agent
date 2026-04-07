@@ -27,3 +27,13 @@
   - `workspace-tech-explorer-agent/HEARTBEAT.md` 清空过期保活职责
 - 已完成一轮只读回归验证：`openclaw cron list --json` 与相关 HEARTBEAT 文件内容已核对通过。
 - 当前残留：需要等待下一轮真实运行（07:00 / 08:00 / 13:45）验证运行态是否稳定恢复。
+
+## 2026-04-07 记忆驱动工作流分阶段改造
+- 初始化 planning-with-files 三件套
+- 盘点 AGENTS.md / HEARTBEAT.md / memory-system 相关规则文件
+- 已完成 P0：在 AGENTS.md 固化 DEC / FACT / RISK / NEXT checkpoint 规则
+- 已完成 P1：在 AGENTS.md + Evolution-Rules.md 固化 Recall 触发条件与最小输出格式
+- 已完成 P2：在 AGENTS.md + Evolution-Rules.md 固化 Daily / Durable / Procedural / Index 分层写回
+- 已完成 P3：在 HEARTBEAT.md + Evolution-Rules.md 固化 Dream / consolidation 的四类整理动作与升级门槛
+- 已完成 P4：在 AGENTS.md + Procedural.md 收口全链路 `Task Intake → Recall → Plan → Execute → Checkpoint → Verify → Writeback → Dream`
+- 待完成：git commit + 用户汇报
