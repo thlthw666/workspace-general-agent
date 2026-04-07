@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import List
 
@@ -36,6 +37,13 @@ def default_trace_path(task: str) -> Path:
 
 def read_trace(path: Path) -> dict:
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def try_read_trace(path: Path):
+    try:
+        return read_trace(path)
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
 def write_trace(path: Path, data: dict):
@@ -93,10 +101,14 @@ def should_trigger_checkpoint_reminder(trace: dict, threshold: int = 3) -> dict:
 def scan_checkpoint_reminders(trace_dir: Path = None, threshold: int = 3) -> dict:
     trace_dir = trace_dir or TRACE_DIR
     items = []
+    skipped = []
     if not trace_dir.exists():
-        return {'count': 0, 'items': []}
+        return {'count': 0, 'items': [], 'skipped_count': 0, 'skipped_files': []}
     for path in sorted(trace_dir.glob('*.json')):
-        trace = read_trace(path)
+        trace = try_read_trace(path)
+        if trace is None:
+            skipped.append(str(path))
+            continue
         reminder = should_trigger_checkpoint_reminder(trace, threshold=threshold)
         if reminder['should_remind']:
             items.append({
@@ -104,7 +116,7 @@ def scan_checkpoint_reminders(trace_dir: Path = None, threshold: int = 3) -> dic
                 'task': trace.get('task', path.stem),
                 'checkpoint_reminder': reminder,
             })
-    return {'count': len(items), 'items': items}
+    return {'count': len(items), 'items': items, 'skipped_count': len(skipped), 'skipped_files': skipped}
 
 
 def sync_plan_files(trace_path: Path, task_plan_path: Path = None, progress_path: Path = None) -> dict:
@@ -225,26 +237,34 @@ def update_writeback(path: Path, layers: List[str]):
 
 
 def show(path: Path):
-    print(json.dumps(read_trace(path), ensure_ascii=False, indent=2))
+    emit_json(read_trace(path))
 
 
 def validate(path: Path):
     result = validate_workflow(read_trace(path))
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    emit_json(result)
 
 
 def checkpoint_hint(path: Path, threshold: int):
     result = should_trigger_checkpoint_reminder(read_trace(path), threshold=threshold)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    emit_json(result)
 
 
 def sync_plan(trace_file: Path, task_plan_file: Path = None, progress_file: Path = None):
     result = sync_plan_files(trace_file, task_plan_file, progress_file)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    emit_json(result)
+
+
+def emit_json(data: dict):
+    try:
+        sys.stdout.write(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+        sys.stdout.flush()
+    except BrokenPipeError:
+        sys.stdout = None
 
 
 def auto_check(trace_dir: Path = None, threshold: int = 3):
-    print(json.dumps(scan_checkpoint_reminders(trace_dir or TRACE_DIR, threshold=threshold), ensure_ascii=False, indent=2))
+    emit_json(scan_checkpoint_reminders(trace_dir or TRACE_DIR, threshold=threshold))
 
 
 def parser():
@@ -313,19 +333,19 @@ if __name__ == '__main__':
     if args.command == 'start':
         path = Path(args.trace_file) if args.trace_file else default_trace_path(args.task)
         trace = start_trace(args.task, args.goal, args.success, args.failure, args.estimated_tool_calls, args.estimated_minutes, args.external, path)
-        print(json.dumps({'trace_file': str(path), 'trace': trace}, ensure_ascii=False, indent=2))
+        emit_json({'trace_file': str(path), 'trace': trace})
     elif args.command == 'recall':
         trace = update_recall(Path(args.trace_file), args.known, args.rules, args.entities, args.gaps)
-        print(json.dumps({'trace_file': args.trace_file, 'trace': trace}, ensure_ascii=False, indent=2))
+        emit_json({'trace_file': args.trace_file, 'trace': trace})
     elif args.command == 'checkpoint':
         trace = append_checkpoint(Path(args.trace_file), args.decision, args.fact, args.risk, args.next_step, args.tool_calls, args.retry_inc, args.fallback_inc)
-        print(json.dumps({'trace_file': args.trace_file, 'trace': trace}, ensure_ascii=False, indent=2))
+        emit_json({'trace_file': args.trace_file, 'trace': trace})
     elif args.command == 'verify':
         trace = update_verify(Path(args.trace_file), args.evidence_type, args.evidence)
-        print(json.dumps({'trace_file': args.trace_file, 'trace': trace}, ensure_ascii=False, indent=2))
+        emit_json({'trace_file': args.trace_file, 'trace': trace})
     elif args.command == 'writeback':
         trace = update_writeback(Path(args.trace_file), args.layer)
-        print(json.dumps({'trace_file': args.trace_file, 'trace': trace}, ensure_ascii=False, indent=2))
+        emit_json({'trace_file': args.trace_file, 'trace': trace})
     elif args.command == 'show':
         show(Path(args.trace_file))
     elif args.command == 'validate':

@@ -1,4 +1,5 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -76,6 +77,30 @@ class WorkflowTraceRuntimeTests(unittest.TestCase):
         self.assertIn('trace-for-dream.json', data['meta']['trace_files'][0])
         self.assertTrue(any('P-LOCAL-TRACE' in item for item in data['local']['procedural']))
         self.assertTrue(any('/tmp/final-report.md' in item for item in data['local']['index']))
+
+    def test_scan_checkpoint_reminders_skips_invalid_json_trace_files(self):
+        self._write_trace('healthy-trace', tool_calls=8, last_checkpoint_calls=4)
+        (self.trace_dir / 'broken.json').write_text('{not-valid-json', encoding='utf-8')
+
+        result = workflow_trace.scan_checkpoint_reminders(self.trace_dir, threshold=3)
+
+        self.assertEqual(result['count'], 1)
+        self.assertEqual(result['skipped_count'], 1)
+        self.assertEqual(result['items'][0]['task'], 'healthy-trace')
+
+    def test_dream_v2_stdout_json_remains_stable_when_pipe_is_closed_early(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        cmd = "python3 scripts/dream_v2.py --stdout-json | head -n 1 >/dev/null"
+
+        completed = subprocess.run(
+            ['bash', '-lc', cmd],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        )
+
+        self.assertEqual(completed.returncode, 0, msg=completed.stderr)
+        self.assertNotIn('BrokenPipeError', completed.stderr)
 
 
 if __name__ == '__main__':

@@ -5,12 +5,12 @@ import datetime as dt
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_WORKSPACE = SCRIPT_DIR.parent
-SHARED_MEM_DIR = Path('/root/.openclaw/shared-memory')
 CONTRACT_PATH = DEFAULT_WORKSPACE / 'memory-system' / 'templates' / 'dream-extraction-contract.json'
 
 INDEX_PATTERNS = {
@@ -50,6 +50,28 @@ def load_contract() -> Dict:
         'local': {'procedural': [], 'index': []},
         'discarded': []
     }
+
+
+def init_summary() -> Dict:
+    return {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
+
+
+def new_contract() -> Dict:
+    contract = copy.deepcopy(load_contract())
+    contract['meta']['generated_at'] = dt.datetime.now().isoformat()
+    contract['meta'].setdefault('source_files', [])
+    contract['meta'].setdefault('trace_files', [])
+    contract['summary'] = init_summary()
+    contract.setdefault('discarded', [])
+    return contract
+
+
+def emit_json(data: Dict):
+    try:
+        sys.stdout.write(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+        sys.stdout.flush()
+    except BrokenPipeError:
+        sys.stdout = None
 
 
 def get_recent_logs(workspace: Path, days: int = 2) -> List[Tuple[Path, str]]:
@@ -123,10 +145,8 @@ def extract_index_entries(text: str, source: str) -> List[str]:
 
 
 def extract_memory_updates(logs: List[Tuple[Path, str]]) -> Dict:
-    contract = copy.deepcopy(load_contract())
-    contract['meta']['generated_at'] = dt.datetime.now().isoformat()
+    contract = new_contract()
     contract['meta']['source_files'] = [str(path) for path, _ in logs]
-    contract['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
 
     proc_counter_local = 0
     proc_counter_shared = 0
@@ -161,10 +181,8 @@ def extract_memory_updates(logs: List[Tuple[Path, str]]) -> Dict:
 
 
 def extract_trace_updates(traces: List[Tuple[Path, Dict]]) -> Dict:
-    contract = copy.deepcopy(load_contract())
-    contract['meta']['generated_at'] = dt.datetime.now().isoformat()
+    contract = new_contract()
     contract['meta']['trace_files'] = [str(path) for path, _ in traces]
-    contract['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
 
     proc_counter = 0
     for path, trace in traces:
@@ -208,11 +226,9 @@ def extract_trace_updates(traces: List[Tuple[Path, Dict]]) -> Dict:
 
 
 def merge_contracts(*contracts: Dict) -> Dict:
-    merged = copy.deepcopy(load_contract())
-    merged['meta']['generated_at'] = dt.datetime.now().isoformat()
+    merged = new_contract()
     merged['meta']['source_files'] = []
     merged['meta']['trace_files'] = []
-    merged['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
     merged['discarded'] = []
 
     for contract in contracts:
@@ -289,11 +305,7 @@ def main():
     trace_data = extract_trace_updates(traces) if traces else None
 
     if not log_data and not trace_data:
-        data = load_contract()
-        data['meta']['generated_at'] = dt.datetime.now().isoformat()
-        data['meta']['source_files'] = []
-        data['meta']['trace_files'] = []
-        data['summary'] = {'loops_detected': 0, 'promotions': 0, 'index_items': 0, 'trace_loops_detected': 0}
+        data = new_contract()
     else:
         data = merge_contracts(log_data, trace_data)
 
@@ -304,7 +316,7 @@ def main():
         Path(args.json_out).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
 
     if args.stdout_json or not args.json_out:
-        print(json.dumps(data, ensure_ascii=False, indent=2))
+        emit_json(data)
 
 
 if __name__ == '__main__':
