@@ -73,3 +73,30 @@ _How-to patterns specific to the Coordinator agent._
   5. Verify：没有真链接、真文件、真状态、真记录号等证据时，不宣称完成；
   6. Writeback：按分层规则落到 daily / durable / procedural / index；
   7. Dream：空闲时只做去重、压缩、升级、归档，不重复堆日志。
+
+## P-LOCAL-2026-04-07-03 Memory Hook CLI
+- **Trigger**: 需要半自动 Recall / Checkpoint / Writeback 提示时。
+- **Goal**: 用一个轻量 CLI 把记忆驱动工作流从“靠自觉”推进到“有模板可调”。
+- **Criteria**:
+  1. Recall 能快速生成 `KNOWN / RULES / ENTITIES / GAPS` 骨架；
+  2. Checkpoint 能快速生成 `DEC / FACT / RISK / NEXT` 四行块；
+  3. Writeback 能按 `daily / durable / procedural / index` 输出模板；
+  4. 模板文件集中放在 `memory-system/templates/`，便于后续继续演进。
+- **Recipe**:
+  1. Recall：`python3 scripts/memory_workflow_hook.py recall --task "<任务>"`
+  2. Checkpoint：`python3 scripts/memory_workflow_hook.py checkpoint --goal "<目标>" --decision "<DEC>" --fact "<FACT>" --risk "<RISK>" --next "<NEXT>"`
+  3. Writeback：`python3 scripts/memory_workflow_hook.py writeback --kind daily|durable|procedural|index --task "<任务>"`
+  4. 需要程序读取时加 `--json`。
+
+## P-LOCAL-2026-04-07-04 Dream v2 Constrained Contract
+- **Trigger**: 运行 `scripts/dream_v2.py` 做本地梦境整理时。
+- **Goal**: 保证 dream 输出只做“去重 / 压缩 / 升级 / 归档”，并显式经过 promotion gate。
+- **Criteria**:
+  1. dream 输出必须符合 `memory-system/templates/dream-extraction-contract.json`；
+  2. 结果至少区分 `shared/local` × `procedural/index`；
+  3. 未达门槛的信息进 `discarded`，不硬升 durable / procedural；
+  4. 只有 `--apply-local` 时才写本地 Procedural / Index。
+- **Recipe**:
+  1. 只读预览：`python3 scripts/dream_v2.py --stdout-json`
+  2. 落 JSON：`python3 scripts/dream_v2.py --json-out /tmp/dream.json`
+  3. 本地应用：`python3 scripts/dream_v2.py --apply-local --json-out /tmp/dream.json`

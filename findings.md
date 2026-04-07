@@ -76,3 +76,9 @@
 - 已在 `memory-system/Evolution-Rules.md` 固化 5 条新规则：Recall、Checkpoint、Writeback、Dream Consolidation、Verify before Closeout。
 - 已在 `memory-system/Procedural.md` 新增本地 procedural recipe，把整套流程变成可执行步骤。
 - 已在 `HEARTBEAT.md` 收口 dream 升级规则：只允许去重、压缩、升级、归档，并设置升级门槛。
+
+### 第二轮推进结果（1 / 2 / 3）
+- 已新增 `scripts/memory_workflow_hook.py`，把 Recall / Checkpoint / Writeback 做成可调用的半自动 CLI。
+- 已新增 `memory-system/templates/` 模板集：Recall、Checkpoint、Daily / Durable / Procedural / Index Writeback、Dream Contract。
+- 已重写 `scripts/dream_v2.py`：输出受 `dream-extraction-contract.json` 约束，默认只产 JSON；仅在 `--apply-local` 时写本地 Procedural / Index。
+- 已完成最小验证：Recall / Writeback 模板正常输出，dream_v2 能返回 `allowed_actions + summary + local/shared` 结构。

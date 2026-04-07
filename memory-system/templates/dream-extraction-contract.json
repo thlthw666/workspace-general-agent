@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "allowed_actions": ["dedupe", "compress", "promote", "archive"],
+    "promotion_gate": [
+      "repeatedly_verified",
+      "cross_task_reusable",
+      "stable_rule_or_sop",
+      "high_value_index_entity"
+    ]
+  },
+  "shared": {
+    "procedural": [],
+    "index": []
+  },
+  "local": {
+    "procedural": [],
+    "index": []
+  },
+  "discarded": []
+}

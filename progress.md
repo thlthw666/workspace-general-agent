@@ -37,3 +37,16 @@
 - 已完成 P3：在 HEARTBEAT.md + Evolution-Rules.md 固化 Dream / consolidation 的四类整理动作与升级门槛
 - 已完成 P4：在 AGENTS.md + Procedural.md 收口全链路 `Task Intake → Recall → Plan → Execute → Checkpoint → Verify → Writeback → Dream`
 - 待完成：git commit + 用户汇报
+
+## DEC
+- 用户明确要求：按 1/2/3 继续推进（半自动钩子 → 写回模板 → dream_v2 约束）。
+## FACT
+- P0→P4 规则层已落地，当前进入半自动与模板层。
+## RISK
+- 若直接改脚本而不看现状，容易和已有 dream_v2 / memory 体系打架。
+## NEXT
+- 先读现有 scripts 与相关文件，再做最小侵入改造。
+- 已继续完成 1）半自动钩子：新增 `scripts/memory_workflow_hook.py`
+- 已继续完成 2）模板化写回：新增 `memory-system/templates/` 模板集
+- 已继续完成 3）dream_v2 输出约束：重写 `scripts/dream_v2.py`，默认产出 contract JSON，`--apply-local` 才落本地文件
+- 已验证：Recall hook、Daily writeback 模板、dream_v2 contract 输出均可用
