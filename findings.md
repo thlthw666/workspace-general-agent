@@ -89,3 +89,9 @@
 - 已新增 `memory-system/templates/workflow-trace-example.json`，作为 validator 的 trace 样板。
 - 已重写 `scripts/workflow_validator.py`：长任务现在会检查 recall、checkpoint、verify、writeback_layers，而不再只看 goal/success_criteria/metrics。
 - 已完成最小验证：intake 能正确识别 continuation / external / high-risk；validator 能通过示例 trace，并在 checkpoint 数不足时给 warning。
+
+### 第四轮推进结果（长任务起手式 + trace 自动累计层）
+- 已为 `memory_workflow_hook.py` 新增 `plan` 与 `starter` 子命令：长任务现在可以一键产出 intake + recall skeleton + plan skeleton。
+- 已新增 `memory-system/templates/plan-template.md`，补齐 goal / success / failure 的统一模板。
+- 已新增 `scripts/workflow_trace.py`：支持 `start / recall / checkpoint / verify / writeback / show / validate`，trace 默认写入 `tasks/workflow-traces/`。
+- 已完成端到端验证：starter 输出正常；trace 文件可创建、追加 recall/checkpoint/verify/writeback，并最终 validate PASS。

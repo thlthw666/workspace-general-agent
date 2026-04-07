@@ -132,9 +132,12 @@ Heartbeat / idle 时，默认对记忆做轻量 consolidation，只做四件事�
 
 #### 半自动辅助入口（当前可用）
 - Task Intake 自动触发：`python3 scripts/memory_workflow_hook.py intake --task "<任务>" [--estimated-tool-calls N --estimated-minutes N --external]`
+- 长任务起手式：`python3 scripts/memory_workflow_hook.py starter --task "<任务>" --goal "<目标>" --success "<成功标准>" --failure "<失败条件>" [--estimated-tool-calls N --estimated-minutes N]`
 - Recall 钩子：`python3 scripts/memory_workflow_hook.py recall --task "<任务>"`
+- Plan 钩子：`python3 scripts/memory_workflow_hook.py plan --goal "<目标>" --success "<成功标准>" --failure "<失败条件>"`
 - Checkpoint 钩子：`python3 scripts/memory_workflow_hook.py checkpoint --goal "<目标>" --decision "<DEC>" --fact "<FACT>" --risk "<RISK>" --next "<NEXT>"`
 - Writeback 模板：`python3 scripts/memory_workflow_hook.py writeback --kind daily|durable|procedural|index --task "<任务>"`
+- 持久化 Trace：`python3 scripts/workflow_trace.py start|recall|checkpoint|verify|writeback|show|validate ...`
 - Dream 约束预览：`python3 scripts/dream_v2.py --stdout-json`
 - Workflow 验证：`python3 scripts/workflow_validator.py < trace.json`
 

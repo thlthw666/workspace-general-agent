@@ -102,6 +102,46 @@ def render_recall(task: str, as_json: bool = False):
     print(load_template('recall-template.md').strip())
 
 
+def render_plan(goal: str, success_criteria: List[str], failure_conditions: List[str], as_json: bool = False):
+    payload = {
+        'goal': goal,
+        'success_criteria': success_criteria or [],
+        'failure_conditions': failure_conditions or []
+    }
+    if as_json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+    tpl = load_template('plan-template.md')
+    tpl = tpl.replace('{{GOAL}}', goal or '（目标）')
+    sc = '\n'.join(f'- {x}' for x in (success_criteria or ['（成功标准）']))
+    fc = '\n'.join(f'- {x}' for x in (failure_conditions or ['（失败条件）']))
+    tpl = tpl.replace('{{SUCCESS_CRITERIA}}', sc)
+    tpl = tpl.replace('{{FAILURE_CONDITIONS}}', fc)
+    print(tpl.strip())
+
+
+def render_starter(task: str, goal: str, success_criteria: List[str], failure_conditions: List[str], estimated_tool_calls: int, estimated_minutes: int, external: bool, as_json: bool = False):
+    intake = classify_task(task, estimated_tool_calls, estimated_minutes, external)
+    payload = {
+        'intake': intake,
+        'recall': {'KNOWN': [], 'RULES': [], 'ENTITIES': [], 'GAPS': []} if intake['needs_recall'] else None,
+        'plan': {
+            'goal': goal,
+            'success_criteria': success_criteria or [],
+            'failure_conditions': failure_conditions or []
+        }
+    }
+    if as_json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+    render_intake(task, estimated_tool_calls, estimated_minutes, external, as_json=False)
+    print('\n---')
+    if intake['needs_recall']:
+        render_recall(task, as_json=False)
+        print('\n---')
+    render_plan(goal, success_criteria, failure_conditions, as_json=False)
+
+
 def render_checkpoint(goal: str, decision: str, fact: str, risk: str, next_step: str, as_json: bool = False):
     payload = {'goal': goal, 'DEC': decision, 'FACT': fact, 'RISK': risk, 'NEXT': next_step}
     if as_json:
@@ -143,6 +183,22 @@ def build_parser():
     p_recall.add_argument('--task', required=True)
     p_recall.add_argument('--json', action='store_true')
 
+    p_plan = sub.add_parser('plan', help='Render goal / success / failure plan block')
+    p_plan.add_argument('--goal', default='')
+    p_plan.add_argument('--success', action='append', default=[])
+    p_plan.add_argument('--failure', action='append', default=[])
+    p_plan.add_argument('--json', action='store_true')
+
+    p_starter = sub.add_parser('starter', help='Render intake + recall + plan starter kit')
+    p_starter.add_argument('--task', required=True)
+    p_starter.add_argument('--goal', default='')
+    p_starter.add_argument('--success', action='append', default=[])
+    p_starter.add_argument('--failure', action='append', default=[])
+    p_starter.add_argument('--estimated-tool-calls', type=int, default=0)
+    p_starter.add_argument('--estimated-minutes', type=int, default=0)
+    p_starter.add_argument('--external', action='store_true')
+    p_starter.add_argument('--json', action='store_true')
+
     p_cp = sub.add_parser('checkpoint', help='Render checkpoint block')
     p_cp.add_argument('--goal', default='')
     p_cp.add_argument('--decision', default='')
@@ -165,6 +221,10 @@ if __name__ == '__main__':
         render_intake(args.task, args.estimated_tool_calls, args.estimated_minutes, args.external, args.json)
     elif args.command == 'recall':
         render_recall(args.task, args.json)
+    elif args.command == 'plan':
+        render_plan(args.goal, args.success, args.failure, args.json)
+    elif args.command == 'starter':
+        render_starter(args.task, args.goal, args.success, args.failure, args.estimated_tool_calls, args.estimated_minutes, args.external, args.json)
     elif args.command == 'checkpoint':
         render_checkpoint(args.goal, args.decision, args.fact, args.risk, args.next_step, args.json)
     elif args.command == 'writeback':

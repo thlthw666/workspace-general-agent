@@ -1,0 +1,76 @@
+{
+  "task": "继续推进记忆驱动工作流，接下来做 trace 自动累计层",
+  "goal": "让复杂任务可以自动累计 trace 并最终验证",
+  "success_criteria": [
+    "trace 可启动",
+    "可追加 recall/checkpoint/verify/writeback"
+  ],
+  "failure_conditions": [
+    "无法 validate"
+  ],
+  "estimated_tool_calls": 8,
+  "duration_min": 18,
+  "task_type": "long",
+  "interaction_scope": "internal",
+  "risk_level": "normal",
+  "task_state": "continuation",
+  "intake": {
+    "task": "继续推进记忆驱动工作流，接下来做 trace 自动累计层",
+    "task_type": "long",
+    "interaction_scope": "internal",
+    "risk_level": "normal",
+    "task_state": "continuation",
+    "needs_recall": true,
+    "needs_checkpoint": true,
+    "checkpoint_cadence": "each stage / every 3-5 tool calls / on failure or fork",
+    "suggested_writeback": [
+      "daily",
+      "procedural"
+    ],
+    "recommend_deputy": true,
+    "recommend_verify": true
+  },
+  "recall": {
+    "KNOWN": [
+      "已落地规则层与半自动层"
+    ],
+    "RULES": [
+      "长任务要走 recall/checkpoint/verify/writeback"
+    ],
+    "ENTITIES": [
+      "scripts/workflow_trace.py"
+    ],
+    "GAPS": [
+      "补自动累计"
+    ]
+  },
+  "checkpoints": [
+    {
+      "DEC": "新增持久化 trace 脚本",
+      "FACT": "可生成 trace 文件并追加节点",
+      "RISK": "还没接入更大执行流",
+      "NEXT": "补文档并验证"
+    }
+  ],
+  "verify": {
+    "evidence_type": "path",
+    "evidence": "/root/.openclaw/workspace-general-agent/tasks/workflow-traces/继续推进记忆驱动工作流-接下来做-trace-自动累计层-01.json"
+  },
+  "writeback_layers": [
+    "daily",
+    "procedural"
+  ],
+  "metrics": {
+    "tool_calls": 4,
+    "retry_count": 0,
+    "fallback_count": 0
+  },
+  "executed_nodes": [
+    "intake",
+    "plan",
+    "recall",
+    "checkpoint",
+    "verify",
+    "writeback"
+  ]
+}

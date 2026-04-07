@@ -53,3 +53,6 @@
 - 已继续完成自动触发层：新增 Task Intake 自动判定入口
 - 已继续完成 validator 升级：长任务会强制检查 recall / checkpoint / verify / writeback_layers
 - 已验证：intake 模板输出正确，workflow_validator 对示例 trace 返回 PASS + warning
+- 已继续完成长任务起手式：starter 可直接生成 intake + recall skeleton + plan skeleton
+- 已继续完成 trace 自动累计层：新增 `scripts/workflow_trace.py`
+- 已验证：workflow trace 从 start 到 validate 全链路可跑通，结果 PASS（含 checkpoint 数量 warning）

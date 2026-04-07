@@ -127,3 +127,32 @@ _How-to patterns specific to the Coordinator agent._
   1. 先按模板组织 trace JSON；
   2. 再执行：`python3 scripts/workflow_validator.py < trace.json`
   3. 若返回 FAIL，优先补 recall / checkpoint / verify / writeback，而不是硬宣称完成。
+
+## P-LOCAL-2026-04-07-07 Long-Task Starter Kit
+- **Trigger**: 明显是长任务、续接任务、或预计 >5 次工具调用 / >5 分钟的任务。
+- **Goal**: 让长任务一开场就自动产出 intake + recall skeleton + plan skeleton，而不是边做边补。
+- **Criteria**:
+  1. starter 至少输出 intake 分类、是否需要 recall、goal / success / failure 三件套；
+  2. continuation 任务必须自动带出 recall 骨架；
+  3. 支持纯展示与 JSON 两种模式；
+  4. 可作为后续 trace start 的前置入口。
+- **Recipe**:
+  1. `python3 scripts/memory_workflow_hook.py starter --task "<任务>" --goal "<目标>" --success "<成功标准>" --failure "<失败条件>" --estimated-tool-calls N --estimated-minutes N`
+  2. 若需程序化消费，加 `--json`
+  3. 输出为 long / continuation 时，直接转入 `workflow_trace.py start`
+
+## P-LOCAL-2026-04-07-08 Persistent Workflow Trace
+- **Trigger**: 需要把复杂任务的 recall / checkpoint / verify / writeback 累积成可验证链路时。
+- **Goal**: 用持久化 trace 文件承接任务全过程，最后直接喂给 validator。
+- **Criteria**:
+  1. trace 文件默认落到 `tasks/workflow-traces/`；
+  2. 支持 `start / recall / checkpoint / verify / writeback / show / validate`；
+  3. 每次 checkpoint 可累积 tool_calls / retry / fallback 指标；
+  4. validate 时不需要手工再拼 JSON。
+- **Recipe**:
+  1. 起手：`python3 scripts/workflow_trace.py start ...`
+  2. Recall：`python3 scripts/workflow_trace.py recall --trace-file <file> --known ... --rules ... --entities ... --gaps ...`
+  3. Checkpoint：`python3 scripts/workflow_trace.py checkpoint --trace-file <file> --decision ... --fact ... --risk ... --next ... --tool-calls N`
+  4. Verify：`python3 scripts/workflow_trace.py verify --trace-file <file> --evidence-type link --evidence <value>`
+  5. Writeback：`python3 scripts/workflow_trace.py writeback --trace-file <file> --layer daily --layer procedural`
+  6. Validate：`python3 scripts/workflow_trace.py validate --trace-file <file>`
