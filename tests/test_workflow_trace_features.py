@@ -95,6 +95,32 @@ class WorkflowTraceFeatureTests(unittest.TestCase):
         self.assertFalse(decision['should_remind'])
         self.assertEqual(decision['reason'], 'fresh_enough')
 
+    def test_validate_trace_file_reports_schema_critical_when_required_types_are_wrong(self):
+        trace = self._seed_trace()
+        trace['success_criteria'] = 'not-a-list'
+        trace['metrics'] = 'not-a-dict'
+        self.trace_file.write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding='utf-8')
+
+        result = workflow_trace.validate_trace_file(self.trace_file)
+
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertGreaterEqual(result['summary']['critical'], 2)
+        self.assertTrue(any(issue['code'] == 'schema.type_mismatch' for issue in result['issues']))
+
+    def test_validate_trace_file_grades_workflow_findings_into_error_and_warning(self):
+        trace = self._seed_trace()
+        trace['verify'] = {}
+        trace['writeback_layers'] = ['procedural']
+        self.trace_file.write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding='utf-8')
+
+        result = workflow_trace.validate_trace_file(self.trace_file)
+
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertGreaterEqual(result['summary']['error'], 1)
+        self.assertGreaterEqual(result['summary']['warning'], 1)
+        self.assertTrue(any(issue['level'] == 'error' for issue in result['issues']))
+        self.assertTrue(any(issue['level'] == 'warning' for issue in result['issues']))
+
 
 if __name__ == '__main__':
     unittest.main()
