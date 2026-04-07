@@ -111,6 +111,50 @@ class SkillHubTests(unittest.TestCase):
         self.assertTrue(payload['dry_run'])
         self.assertTrue(any(item['action'] == 'remove' for item in payload['actions']))
 
+    def test_summarize_audit_reports_outputs_pass_totals(self):
+        reports = [
+            {
+                'status': 'PASS',
+                'agent': 'writer-agent',
+                'summary': {'missing': 0, 'extra': 0, 'broken': 0, 'drift': 0},
+                'missing': [],
+                'extra': [],
+                'broken': [],
+                'drift': [],
+            },
+            {
+                'status': 'PASS',
+                'agent': 'trend-agent',
+                'summary': {'missing': 0, 'extra': 0, 'broken': 0, 'drift': 0},
+                'missing': [],
+                'extra': [],
+                'broken': [],
+                'drift': [],
+            },
+        ]
+
+        text = skill_hub_lib.summarize_audit_reports(reports)
+
+        self.assertIn('Skill Hub audit: PASS', text)
+        self.assertIn('agents=2', text)
+        self.assertIn('missing=0 extra=0 broken=0 drift=0', text)
+
+    def test_audit_cli_summary_text_highlights_non_pass_agents(self):
+        cmd = [
+            'python3', 'scripts/skill_hub_audit.py',
+            '--manifest', str(self.manifest),
+            '--source-dir', str(self.source),
+            '--targets-root', str(self.targets),
+            '--agent', 'writer-agent',
+            '--summary-text',
+        ]
+        completed = subprocess.run(cmd, cwd=WORKSPACE, capture_output=True, text=True)
+
+        self.assertEqual(completed.returncode, 1)
+        self.assertIn('Skill Hub audit: WARN', completed.stdout)
+        self.assertIn('writer-agent', completed.stdout)
+        self.assertIn('missing=2', completed.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

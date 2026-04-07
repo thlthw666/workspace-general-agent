@@ -239,5 +239,43 @@ def audit_target(source_dir: str | Path, target_dir: str | Path, resolved: dict[
     }
 
 
+def summarize_audit_reports(reports: list[dict[str, Any]]) -> str:
+    total_agents = len(reports)
+    totals = {
+        'missing': 0,
+        'extra': 0,
+        'broken': 0,
+        'drift': 0,
+    }
+    warn_agents: list[str] = []
+
+    for report in reports:
+        summary = report.get('summary', {}) or {}
+        for key in totals:
+            totals[key] += int(summary.get(key, 0) or 0)
+        if report.get('status') != 'PASS':
+            warn_agents.append(
+                f"- {report.get('agent', 'unknown')}: "
+                f"missing={summary.get('missing', 0)} "
+                f"extra={summary.get('extra', 0)} "
+                f"broken={summary.get('broken', 0)} "
+                f"drift={summary.get('drift', 0)}"
+            )
+
+    overall = 'PASS' if not warn_agents else 'WARN'
+    lines = [
+        (
+            f"Skill Hub audit: {overall} | agents={total_agents} | "
+            f"missing={totals['missing']} extra={totals['extra']} "
+            f"broken={totals['broken']} drift={totals['drift']}"
+        )
+    ]
+    if warn_agents:
+        lines.append('Non-pass agents:')
+        lines.extend(warn_agents)
+    return '\n'.join(lines) + '\n'
+
+
+
 def json_dump(data: Any) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + '\n'

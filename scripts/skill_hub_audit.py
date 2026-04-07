@@ -13,6 +13,7 @@ from skill_hub_lib import (
     load_manifest,
     resolve_agent_skills,
     resolve_target_dir,
+    summarize_audit_reports,
 )
 
 
@@ -23,6 +24,7 @@ def main() -> int:
     parser.add_argument('--targets-root', default=str(DEFAULT_TARGETS_ROOT))
     parser.add_argument('--agent', action='append', default=[])
     parser.add_argument('--all', action='store_true')
+    parser.add_argument('--summary-text', action='store_true')
     args = parser.parse_args()
 
     manifest = load_manifest(Path(args.manifest))
@@ -43,8 +45,11 @@ def main() -> int:
         if report['status'] != 'PASS':
             exit_code = 1
 
-    out = reports[0] if len(reports) == 1 else {'reports': reports}
-    print(json_dump(out), end='')
+    if args.summary_text:
+        print(summarize_audit_reports(reports), end='')
+    else:
+        out = reports[0] if len(reports) == 1 else {'reports': reports}
+        print(json_dump(out), end='')
     return exit_code
 
 
