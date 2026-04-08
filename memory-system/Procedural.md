@@ -159,3 +159,15 @@ _How-to patterns specific to the Coordinator agent._
   6. Checkpoint 提醒：`python3 scripts/workflow_trace.py checkpoint-hint --trace-file <file> [--threshold 3]`
   7. Planning 联动：`python3 scripts/workflow_trace.py sync-plan --trace-file <file> --task-plan-file task_plan.md --progress-file progress.md`
   8. Validate：`python3 scripts/workflow_trace.py validate --trace-file <file>`
+
+## P-MEM-2026-04-08-01 Local Memory MECE Boundary
+- **Condition**: 对本工作区做记忆整理、召回前置或跨轮收口时。
+- **Goal**: 保持 Daily / Durable / Procedural / Index / Shared 分层清晰，不把碎片会话直接堆进长期记忆。
+- **Recipe**:
+  1. `memory/YYYY-MM-DD.md` 只放当天原始事实、阶段结果、checkpoint 与阻塞；
+  2. `MEMORY.md` 只收稳定偏好、长期决策、长期有效事实；
+  3. `memory-system/Procedural.md` / `Evolution-Rules.md` 只收可复用 SOP 与纠错规则；
+  4. `memory-system/Index.md` 只登记链接、路径、ID、报告锚点；
+  5. `YYYY-MM-DD-HHMM.md` 碎片先并入同日主文件，再归档到 `memory/archive/merged-fragments/YYYY-MM/`；
+  6. `dream-log.md` / `working-buffer.md` / `flush-history.md` / `daily_learnings.md` 这类运行附件只留本地辅助层，不直接晋升到 Durable。
+- **Delivery**: 本地 `memory/.abstract`、`shared-memory-pointer.md` 与审计报告可单点说明记忆边界。
