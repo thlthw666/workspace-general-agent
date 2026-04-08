@@ -9,14 +9,14 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-KEY_JOB_NAMES = [
-    'trend-heartbeat-hourly',
-    'Skill Hub 自动巡检（06:30）',
-    'skill-graph-daily-audit（异常推送）-v3',
-    'memory-lifecycle-daily-cleanup',
-    'SEM-每日高价值经验写回（静默）-v3',
-    'memory-evolution-autopilot（静默）-v3',
-    '每日夜间汇总报告（21:20）-v4',
+KEY_JOBS = [
+    {'id': 'ee4a7438-354a-4a56-aeae-82590a7e93ce', 'label': 'trend-heartbeat-hourly'},
+    {'id': '7a4c9a00-c197-43ee-afb4-3cfc4bb5d821', 'label': 'Skill Hub 自动巡检'},
+    {'id': 'ff2f35c5-6e98-4742-b081-1e733e76c41c', 'label': 'skill-graph-daily-audit（异常推送）-v3'},
+    {'id': 'd5ed7c9c-b52d-4d80-8aef-431fa33fb531', 'label': 'memory-lifecycle-daily-cleanup'},
+    {'id': 'fc7235c9-bb8e-4341-a7d4-399013127859', 'label': 'SEM-每日高价值经验写回（静默）-v3'},
+    {'id': '448a13a3-03ee-4d5f-8eeb-652790a4892d', 'label': 'memory-evolution-autopilot（静默）-v3'},
+    {'id': '791d8091-18ee-4e33-a652-999734b736b7', 'label': '每日夜间汇总报告（21:20）-v4'},
 ]
 
 FIXED_RHYTHM = [
@@ -41,19 +41,21 @@ def summarize_job(job: dict[str, Any]) -> tuple[str, str, str]:
 
 
 def build_report(jobs: list[dict[str, Any]], now: datetime, skill_hub_summary: str | None = None) -> str:
-    by_name = {job.get('name'): job for job in jobs}
+    by_id = {str(job.get('id')): job for job in jobs if job.get('id') is not None}
+    by_name = {str(job.get('name')): job for job in jobs if job.get('name') is not None}
     completed_lines: list[str] = []
     abnormal_lines: list[str] = []
 
-    for name in KEY_JOB_NAMES:
-        job = by_name.get(name)
+    for spec in KEY_JOBS:
+        job = by_id.get(spec['id']) or by_name.get(spec['label'])
+        display_name = job.get('name') if job else spec['label']
         if job is None:
-            completed_lines.append(f'- {name}：unknown')
+            completed_lines.append(f'- {display_name}：unknown')
             continue
         _, status, error = summarize_job(job)
-        completed_lines.append(f'- {name}：{status}')
+        completed_lines.append(f'- {display_name}：{status}')
         if status != 'ok':
-            detail = f'{name}={status}'
+            detail = f'{display_name}={status}'
             if error:
                 detail += f'（{error}）'
             abnormal_lines.append(f'- {detail}')

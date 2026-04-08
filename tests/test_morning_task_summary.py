@@ -15,16 +15,19 @@ class MorningTaskSummaryTests(unittest.TestCase):
     def setUp(self):
         self.jobs = [
             {
+                'id': 'ee4a7438-354a-4a56-aeae-82590a7e93ce',
                 'name': 'trend-heartbeat-hourly',
                 'schedule': {'expr': '0,30 * * * *'},
                 'state': {'lastStatus': 'ok'},
             },
             {
-                'name': 'Skill Hub 自动巡检（06:30）',
-                'schedule': {'expr': '30 6 * * *'},
+                'id': '7a4c9a00-c197-43ee-afb4-3cfc4bb5d821',
+                'name': 'Skill Hub 自动巡检（06:24）',
+                'schedule': {'expr': '24 6 * * *'},
                 'state': {'lastStatus': 'error', 'lastError': 'cron: job execution timed out'},
             },
             {
+                'id': '791d8091-18ee-4e33-a652-999734b736b7',
                 'name': '每日夜间汇总报告（21:20）-v4',
                 'schedule': {'expr': '20 21 * * *'},
                 'state': {'lastStatus': 'ok'},
@@ -44,7 +47,7 @@ class MorningTaskSummaryTests(unittest.TestCase):
         self.assertIn('- 每日夜间汇总报告（21:20）-v4：ok', text)
         self.assertIn('2) 异常与待处理', text)
         self.assertIn('Skill Hub audit: WARN | agents=5 | missing=1 extra=0 broken=0 drift=0', text)
-        self.assertIn('Skill Hub 自动巡检（06:30）', text)
+        self.assertIn('Skill Hub 自动巡检（06:24）', text)
         self.assertIn('3) 今天固定节奏', text)
         self.assertIn('- 07:00 汇总（当前）', text)
 
