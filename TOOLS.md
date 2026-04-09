@@ -119,3 +119,15 @@ export TAVILY_BASE_URL="https://api.tavily.com"
 - 当前状态：Feishu 已补 fail-closed；若该 channel 存在 Feishu 绑定但本次请求未命中任何 binding，会直接报错 `No route binding matched...`，不再回退到默认 agent
 - 新增 Feishu account 时，必须同时补对应根级 binding，并做 DM + Doc + Bitable 回归
 - 可用静态校验命令：`python3 scripts/check_feishu_binding_guard.py --strict`
+
+### Dinox 六代理共享知识库（2026-04-09 起按最新版手册）
+
+- 唯一操作手册：`/root/.openclaw/shared-memory/dinox-shared-box.md`
+- 正式盒：`六代理共享知识库`（`019d3dd9-30ce-76c1-9597-af7ef984be61`）
+- 待审盒：`六代理共享知识库-待审区`（`019d700b-1161-77a2-bf37-67c4a046014e`）
+- CLI 参数统一使用：`--boxes`
+- 不再使用：`--box` / `--zettel_boxes`
+- 正式库只允许长期复用的 canonical card / SOP / 研究结论
+- `TEST` / `TMP` / 阶段汇报 / 日报快照 / 半成品 stub 禁止直接入正式库
+- 写入后必须执行：`dino note detail <note_id>` 回读验收
+- 若内容是否够格存在疑问：先放本地或待审盒，不直接污染正式库
