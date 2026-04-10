@@ -10,6 +10,7 @@
 import json
 from pathlib import Path
 
+from contract_validator import validate_contract
 from workflow_trace_store import (
     TRACE_DIR,
     read_trace,
@@ -94,6 +95,24 @@ def scan_checkpoint_reminders(trace_dir: Path = None, threshold: int = 3) -> dic
                 'checkpoint_reminder': reminder,
             })
     return {'count': len(items), 'items': items, 'skipped_count': len(skipped), 'skipped_files': skipped}
+
+
+def accept_subagent_report(trace_path: Path, report: dict) -> dict:
+    normalized = {str(k).lower(): v for k, v in (report or {}).items()}
+    ok, message = validate_contract(normalized)
+    if not ok:
+        return {
+            'status': 'DENY',
+            'message': message,
+            'trace_file': str(trace_path),
+        }
+    trace = update_verify(trace_path, 'subagent_contract', json.dumps(normalized, ensure_ascii=False))
+    return {
+        'status': 'PASS',
+        'message': message,
+        'trace_file': str(trace_path),
+        'verify': trace.get('verify', {}),
+    }
 
 
 def sync_plan_files(trace_path: Path, task_plan_path: Path = None, progress_path: Path = None) -> dict:

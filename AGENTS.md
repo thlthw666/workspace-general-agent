@@ -77,7 +77,29 @@ Don't ask permission. Just do it.
 ### 记忆驱动工作流（P0 → P4）
 把“记忆”从结果副产品，改成流程节点。所有非瞬时任务，默认按这条链执行：
 
-`Task Intake → Recall → Plan → Execute → Checkpoint → Verify → Writeback → Dream`
+`Clarify → Plan → Execute → Checkpoint → Verify → Deliver → Writeback → Dream`
+
+#### P-Clarify：Clarify Gate (澄清门)
+- 复杂任务起手式。禁止直接执行，先收目标边界。
+- 必须确认：`Goal`, `Constraints`, `Success Criteria`, `Non-goals`, `Unknowns`。
+
+#### P-Plan：Plan Gate (计划门)
+- 执行前的硬许可。
+- 必须产出：`milestones`, `fixed_nodes`, `deliverable`, `recovery_layer`。
+
+#### P-Loop：Owner Loop (持续推进)
+- 任务必须由 Owner 盯到完成。
+- 未满足 `Success Criteria`、未完成 `Deliver`、未通过 `Verify` 不准收口。
+
+#### P-Swarm：Team Runtime (团队运行时)
+- 多代理协作强制基于 **Contract**。
+- 分发必须有 `Task Contract` (Goal/Criteria/Deliverable)；回传必须有 `Deliverable Contract` (Status/Result/Evidence)。
+- 子代理回传后，默认用 `python3 scripts/workflow_trace.py subagent-accept --trace-file <trace> --report-json '<JSON>'` 过闸；校验失败视为未交付。
+- 严禁模糊指令，严禁无证据回传。
+
+#### P-HUD：State View (产品化视图)
+- 使用 `python3 scripts/hud.py` 随时查看任务图与执行进度。
+- 复杂任务每轮 Checkpoint 后必须同步更新 `task-graph.json`，确保 HUD 视图准确。
 
 #### P0：Checkpoint 默认化（立即执行）
 - 每个阶段结束、每 3~5 次工具调用、出现失败/分叉、长任务准备汇报前，必须产出一次极短 checkpoint。

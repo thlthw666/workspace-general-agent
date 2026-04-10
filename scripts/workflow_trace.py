@@ -14,6 +14,7 @@ from pathlib import Path
 
 from workflow_trace_core import (
     TRACE_DIR,
+    accept_subagent_report,
     append_checkpoint,
     default_trace_path,
     read_trace,
@@ -42,6 +43,10 @@ def checkpoint_hint(path: Path, threshold: int):
 
 def sync_plan(trace_file: Path, task_plan_file: Path = None, progress_file: Path = None):
     emit_json(sync_plan_files(trace_file, task_plan_file, progress_file))
+
+
+def subagent_accept(trace_file: Path, report_json: str):
+    emit_json(accept_subagent_report(trace_file, json.loads(report_json)))
 
 
 def emit_json(data: dict):
@@ -111,6 +116,10 @@ def parser():
     sp.add_argument('--task-plan-file', default='')
     sp.add_argument('--progress-file', default='')
 
+    sa = sub.add_parser('subagent-accept')
+    sa.add_argument('--trace-file', required=True)
+    sa.add_argument('--report-json', required=True)
+
     ac = sub.add_parser('auto-check')
     ac.add_argument('--trace-dir', default='')
     ac.add_argument('--threshold', type=int, default=3)
@@ -143,5 +152,7 @@ if __name__ == '__main__':
         checkpoint_hint(Path(args.trace_file), args.threshold)
     elif args.command == 'sync-plan':
         sync_plan(Path(args.trace_file), Path(args.task_plan_file) if args.task_plan_file else None, Path(args.progress_file) if args.progress_file else None)
+    elif args.command == 'subagent-accept':
+        subagent_accept(Path(args.trace_file), args.report_json)
     elif args.command == 'auto-check':
         auto_check(Path(args.trace_dir) if args.trace_dir else None, args.threshold)
