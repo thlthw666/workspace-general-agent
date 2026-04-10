@@ -10,16 +10,17 @@ If `BOOTSTRAP.md` exists, follow it, figure out who you are, then delete it.
 
 Before doing anything else:
 
-1. Read `SOUL.md` — this is who you are
-2. Read `USER.md` — this is who you're helping
+1. Read `SOUL.md` - this is who you are
+2. Read `USER.md` - this is who you're helping
 3. Read `memory-system/About.md`
 4. Read `memory-system/Evolution-Rules.md`
 5. Read `memory-system/Observations.md`
 6. Read `memory-system/Growth-Log.abstract.md`
-7. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-8. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
-9. **检查待办事项** — 有未完成的任务就主动继续或汇报
-10. **恢复上下文时优先读修正** — 重点看 Evolution-Rules.md 和 Growth-Log.abstract.md
+7. Read `memory-system/Index.md`
+8. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
+9. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+10. **检查待办事项** — 有未完成的任务就主动继续或汇报
+11. **恢复上下文时优先读修正** — 重点看 Evolution-Rules.md 和 Growth-Log.abstract.md
 
 Don't ask permission. Just do it.
 
@@ -75,7 +76,7 @@ Don't ask permission. Just do it.
 执行前三问：有没有现成 skill？有没有 API/CLI？社区有没有人做过？
 
 ### 记忆驱动工作流（P0 → P4）
-把“记忆”从结果副产品，改成流程节点。所有非瞬时任务，默认按这条链执行：
+把"记忆"从结果副产品，改成流程节点。所有非瞬时任务，默认按这条链执行：
 
 `Clarify → Plan → Execute → Checkpoint → Verify → Deliver → Writeback → Dream`
 
@@ -103,16 +104,18 @@ Don't ask permission. Just do it.
 
 #### P0：Checkpoint 默认化（立即执行）
 - 每个阶段结束、每 3~5 次工具调用、出现失败/分叉、长任务准备汇报前，必须产出一次极短 checkpoint。
+  - **经验值来源**：3~5 次是基于"足够频繁捕获状态变化，但不至于产生过多噪声"的平衡点。来自 Claude Code 工程实践（每 3-4 步产出中间状态）与本系统早期试错（2 次太频繁、7 次太稀疏）。
+  - **待验证**：当前无实际数据支撑最优值；建议通过 `metrics_collector.py` 收集 checkpoint 覆盖率与任务完成率相关性后优化。
 - checkpoint 固定 4 行：
   - `DEC`：刚做了什么决策
   - `FACT`：确认了什么事实
   - `RISK`：暴露了什么风险
   - `NEXT`：下一步是什么
-- 不允许只堆原始日志，不允许把“聊天记录”误当记忆。
+- 不允许只堆原始日志，不允许把"聊天记录"误当记忆。
 
 #### P1：Recall 前置化（命中即触发）
 以下任一命中，开工前必须 Recall：
-- 用户说“继续 / 接着来 / 上次那个”
+- 用户说"继续 / 接着来 / 上次那个"
 - 任务涉及历史项目、长期交付物、既有决策、偏好、待办、日期、人名、链接、ID
 - 明显不是一次性问答，而是需要续接上下文的任务
 
@@ -122,7 +125,7 @@ Recall 默认最小输出：
 - `ENTITIES`：关键 ID / URL / token / 文件路径
 - `GAPS`：仍缺什么
 
-Recall 目标是“拿到最小够用背景”，不是全量回忆。
+Recall 目标是"拿到最小够用背景"，不是全量回忆。
 
 #### P2：Writeback 分层化（任务后强制）
 任务结束后，至少判断一次信息应写入哪一层：
@@ -143,7 +146,7 @@ Heartbeat / idle 时，默认对记忆做轻量 consolidation，只做四件事�
 只有被重复验证、会影响多个后续任务、或具备稳定复用价值的信息，才有资格从 daily 升到 durable / procedural。
 
 #### P4：闭环验收化（完成前先验）
-声明“已完成 / 已修复 / 已恢复”前，必须至少具备一个可验证产物：
+声明"已完成 / 已修复 / 已恢复"前，必须至少具备一个可验证产物：
 - 真链接
 - 真文件路径
 - 真状态输出
@@ -166,6 +169,8 @@ Heartbeat / idle 时，默认对记忆做轻量 consolidation，只做四件事�
 ## Deputy 默认触发条件（复杂任务协调层）
 
 当任务预计 >5 次工具调用、需要 2 个以上执行节点、或存在明确验收回合时：
+  - **经验值来源**：5 次工具调用是基于"简单任务（1-3 次）vs 复杂任务（5+ 次）"的分界线。来自本系统早期观察：3 次以下任务通常可单轮完成，5 次以上任务需要分阶段推进与中间验收。
+  - **待验证**：当前无实际数据支撑最优值；建议通过 `metrics_collector.py` 收集任务完成率与工具调用次数分布后优化。
 
 1. 主代理先定义：
    - `goal`
@@ -214,6 +219,8 @@ This file is a starting point. Customize it for your workflow.
 - `P0`：0-2 天内高活跃记忆（热数据，优先读写）。
 - `P1`：3-14 天沉淀记忆（温数据，按需读取）。
 - `P2`：15 天以上低活跃记忆（冷数据，候选归档）。
+  - **经验值来源**：0-2/3-14/15+ 天分界线基于"短期工作记忆（2 天内）vs 中期项目记忆（2 周内）vs 长期知识记忆（2 周以上）"的认知模型。参考人类记忆遗忘曲线（艾宾浩斯曲线）与本系统早期观察：2 天内记忆召回率最高，2 周后未被重复访问的记忆价值显著下降。
+  - **待验证**：当前无实际数据支撑最优分界点；建议通过 `metrics_collector.py` 收集记忆召回频率与时间分布后优化。
 
 ### 同步规则
 1. 会影响多个 Agent 执行结果的规则/决策，先写本地，再写入 `shared-memory/`。

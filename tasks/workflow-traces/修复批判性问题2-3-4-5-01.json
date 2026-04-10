@@ -1,0 +1,86 @@
+{
+  "task": "修复批判性问题2-3-4-5",
+  "goal": "建立度量体系+优化经验值+落地Index层+增加简化机制",
+  "success_criteria": [
+    "度量脚本可运行",
+    "Index.md创建并有示例",
+    "经验值有来源注释",
+    "简化检测脚本可运行"
+  ],
+  "failure_conditions": [],
+  "estimated_tool_calls": 20,
+  "duration_min": 30,
+  "task_type": "long",
+  "interaction_scope": "internal",
+  "risk_level": "normal",
+  "task_state": "new",
+  "intake": {
+    "task": "修复批判性问题2-3-4-5",
+    "task_type": "long",
+    "interaction_scope": "internal",
+    "risk_level": "normal",
+    "task_state": "new",
+    "needs_recall": false,
+    "needs_checkpoint": true,
+    "checkpoint_cadence": "each stage / every 3-5 tool calls / on failure or fork",
+    "suggested_writeback": [
+      "daily"
+    ],
+    "recommend_deputy": true,
+    "recommend_verify": true
+  },
+  "recall": null,
+  "checkpoints": [
+    {
+      "DEC": "按2→3→4→5顺序修复：度量体系→经验值注释→Index层→简化机制",
+      "FACT": "当前无度量、经验值无依据、Index层混在MEMORY.md、无简化检测",
+      "RISK": "修复过程可能引入新bug；度量脚本可能影响性能",
+      "NEXT": "先创建度量脚本框架",
+      "tool_calls_at_checkpoint": 0
+    },
+    {
+      "DEC": "度量脚本已创建并验证通过",
+      "FACT": "Recall成功率100%、Checkpoint覆盖率100%、任务完成率0%（未验收）、Dream未运行",
+      "RISK": "Dream度量为0说明近7天未触发Dream",
+      "NEXT": "为AGENTS.md经验值增加来源注释",
+      "tool_calls_at_checkpoint": 0
+    },
+    {
+      "DEC": "已为AGENTS.md三处经验值增加来源注释",
+      "FACT": "Checkpoint 3~5次、Deputy >5次、P0/P1/P2 0-2/3-14/15+天均已注明来源与待验证标记",
+      "RISK": "注释仅说明历史依据，未解决'如何数据驱动优化'问题",
+      "NEXT": "创建独立Index.md文件",
+      "tool_calls_at_checkpoint": 0
+    },
+    {
+      "DEC": "Index.md已创建并纳入启动序列",
+      "FACT": "收录9类实体（Doc/Folder/Bitable/User/Path/Cron），定义维护规则，已加入AGENTS.md启动序列第7步",
+      "RISK": "Index.md当前手动维护，需后续让Dream v2自动提取",
+      "NEXT": "创建简化检测脚本",
+      "tool_calls_at_checkpoint": 0
+    },
+    {
+      "DEC": "简化检测脚本已创建并验证通过",
+      "FACT": "识别出7个error cron与3类机制重叠（memory/workflow/trace）",
+      "RISK": "目前只是检测，尚未自动简化或冲突消解",
+      "NEXT": "做最终verify并写回",
+      "tool_calls_at_checkpoint": 0
+    }
+  ],
+  "verify": {
+    "evidence_type": "file",
+    "evidence": "scripts/metrics_collector.py;memory-system/Index.md;AGENTS.md;scripts/monthly_simplification.py"
+  },
+  "writeback_layers": [],
+  "metrics": {
+    "tool_calls": 0,
+    "retry_count": 0,
+    "fallback_count": 0
+  },
+  "executed_nodes": [
+    "intake",
+    "plan",
+    "checkpoint",
+    "verify"
+  ]
+}

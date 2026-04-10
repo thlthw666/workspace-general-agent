@@ -1,65 +1,110 @@
-# Local Index Memory (general-agent)
-_Mnemonic index specific to the Coordinator agent._
+# Index
 
-## I-LOCAL-SESSIONS (Key Context)
-- **Current Task**: Auto-Dream v2 Evolution.
-- **Last Sync**: 2026-04-01 15:30.
-- **Next Node**: `dream_v2.py` logic design.
+> 索引层：保存可快速查找的实体 ID / URL / token / 文件路径 / message_id
+> 原则：只收录高价值、跨任务复用、长期有效的实体。私密原文不直接写入。
 
-## I-LOCAL-FILES (Active Files)
-- `shared-memory/Procedural.md`: Shared recipes.
-- `shared-memory/Index.md`: Shared entities.
-- `memory-system/Procedural.md`: Local recipes.
-- `memory-system/Index.md`: Local entities.
+---
 
-## I-LOCAL-2026-04-02-01 Feishu Record Backfill Artifacts
-- **Task GUID**: `ff1429c8-2283-44da-a945-08c730b34ecc`
-- **Bitable Record ID**: `recvfxOPhVG2bq`
-- **Calendar Event ID**: `a2324045-e6c8-4f05-b8ae-96a618258c7b_0`
-- **Pending Dirty Record**: `recvfl0hrM0D2Z`
+## Doc Links
 
-## I-LOCAL-2026-04-03-01 Skill Graph Remediation Artifacts
-- **Audit Report**: `/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-04-03_030020.json`
-- **Board**: `/root/.openclaw/workspace-general-agent/tasks/skill-graph-remediation-board.md`
-- **Sync Log**: `/root/.openclaw/workspace-general-agent/logs/skill-graph-remediation.log`
-- **Ticket Store**: `/root/.openclaw/workspace-general-agent/tasks/skill-graph-remediation-tickets.json`
+- https://www.feishu.cn/docx/HkMDdPzbVoQg5exhMtEcj2ANnag
+  - 名称：卡片宪法 初稿
+  - 日期：2026-03-13
+  - 来源：MEMORY.md Durable Updates (2026-03-13)
+  - 用途：知识卡片萃取技能的核心设计原则文档
 
-## I-LOCAL-2026-04-04-01 Skill Graph Remediation Artifacts
-- **Audit Report**: `/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-04-04_030019.json`
-- **Board**: `/root/.openclaw/workspace-general-agent/tasks/skill-graph-remediation-board.md`
-- **Sync Log**: `/root/.openclaw/workspace-general-agent/logs/skill-graph-remediation.log`
-- **Ticket Store**: `/root/.openclaw/workspace-general-agent/tasks/skill-graph-remediation-tickets.json`
-- **Sync Counts**: `新增 1 / 更新 9 / 重开 0 / 自动关闭 0`
-- **New Offender**: `dinox-adapter`
+---
 
-## I-LOCAL-2026-04-05-01 Auto-Dream Midnight Source Proof
-- **Runtime**: `2026-04-05 00:03 Asia/Shanghai`
-- **Workspace Script**: `/root/.openclaw/workspace-general-agent/scripts/dream_v2.py`
-- **Actual Source Daily Log**: `/root/.openclaw/workspace-general-agent/memory/2026-04-04.md`
-- **Observed Stdout**: `Dreaming on 2026-04-05 logs...`
-- **Previous Completion Record**: `/root/.openclaw/workspace-general-agent/memory/dream-log.md`（2026-04-04 已覆盖同一 source）
-- **Result**: `same-source dedupe；本轮无新增 shared/local artifact 写回`
+## Folder Tokens
 
-## I-LOCAL-2026-04-07-01 Skill Graph Critical Audit Artifacts
-- **Audit Report**: `/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-04-07_030756.json`
-- **Board**: `/root/.openclaw/workspace-general-agent/tasks/skill-graph-remediation-board.md`
-- **Ticket Store**: `/root/.openclaw/workspace-general-agent/tasks/skill-graph-remediation-tickets.json`
-- **Sync Log**: `/root/.openclaw/workspace-general-agent/logs/skill-graph-remediation.log`
-- **History File**: `/root/.openclaw/workspace-general-agent/logs/skill-graph-remediation-history.jsonl`
-- **Daily Summary Note**: `/root/.openclaw/workspace-general-agent/memory/2026-04-07.md`
-- **Counts**: `created 2 / updated 18 / reopened 0 / auto_resolved 0 / offenders 20 / critical_open 2`
-- **Critical Offenders**: `nuwa-skill`, `wang-yangming-perspective`
+- DJ9WfQRWulkwIxdeUqqcKDvunDb
+  - 名称：Feishu 默认云文档目录
+  - 链接：https://tanghailin.feishu.cn/drive/folder/DJ9WfQRWulkwIxdeUqqcKDvunDb
+  - 日期：长期有效
+  - 来源：TOOLS.md
+  - 用途：新生成的飞书云文档默认写入目录
 
-## I-LOCAL-2026-04-08-01 Memory Workflow Trace Artifacts
-- **Closed Trace**: `/root/.openclaw/workspace-general-agent/tasks/workflow-traces/继续推进记忆驱动工作流-接下来做-trace-自动累计层-01.json`
-- **Partial Trace**: `/root/.openclaw/workspace-general-agent/tasks/workflow-traces/继续推进记忆驱动工作流-接下来做-planning-联动和-checkpoint-提醒-01.json`
-- **Daily Source**: `/root/.openclaw/workspace-general-agent/memory/2026-04-07.md`
-- **Closure Rule**: `shared-memory/Procedural.md -> P-2026-04-08-01`
-- **Use**: 续接记忆驱动工作流时，先看 closed trace，再把 partial trace 当局部上下文，不直接当完成证据。
+---
 
-## I-MEM-2026-04-08-01 Memory Audit Anchors
-- **Local Abstract**: `/root/.openclaw/workspace-general-agent/memory/.abstract`
-- **Shared Pointer**: `/root/.openclaw/workspace-general-agent/memory/shared-memory-pointer.md`
-- **Audit Report**: `/root/.openclaw/workspace-general-agent/reports/memory-mece/memory-mece-audit-2026-04-08.md`
-- **Fragment Archive Root**: `/root/.openclaw/workspace-general-agent/memory/archive/merged-fragments`
-- **Shared Rollup**: `/root/.openclaw/shared-memory/memory-mece-rollup-2026-04-08.md`
+## Bitable App Tokens
+
+- QamdbgHdzahV3qs0DHocYIWEnzc
+  - 名称：个人日程看板
+  - 日期：2026-03-11
+  - 来源：MEMORY.md Durable Updates (2026-03-11)
+  - 用途：用户要求写入“个人任务/日程看板”时的默认目标 Bitable
+
+---
+
+## User / Chat IDs
+
+- ou_272fe1aafc03cddaefb8a3706c67bd71
+  - 名称：石头哥
+  - 类型：Feishu open_id
+  - 来源：当前主会话 / USER.md / MEMORY.md
+  - 用途：用户 DM、Feishu 通知默认对象
+
+---
+
+## Paths
+
+- /root/.openclaw/workspace-general-agent
+  - 名称：general-agent 主工作区
+  - 类型：workspace path
+  - 来源：MEMORY.md System Config
+  - 用途：当前代理的全局工作目录
+
+- /root/.openclaw/shared-memory/dinox-shared-box.md
+  - 名称：Dinox 六代理共享知识库唯一操作手册
+  - 类型：shared doc path
+  - 来源：TOOLS.md
+  - 用途：Dinox 共享知识库操作规范
+
+- /root/.openclaw/workspace-general-agent/tasks/workflow-traces/
+  - 名称：workflow trace 存储目录
+  - 类型：directory path
+  - 来源：scripts/workflow_trace.py
+  - 用途：长任务 trace 持久化与验证
+
+---
+
+## Cron / Task IDs
+
+- fc7235c9-bb8e-4341-a7d4-399013127859
+  - 名称：SEM-每日高价值经验写回（静默）-v3
+  - 类型：cron job id
+  - 来源：openclaw cron list
+  - 用途：每日经验写回自动化任务
+
+- 448a13a3-03ee-4d5f-8eeb-652790a4892d
+  - 名称：memory-evolution-autopilot-v2
+  - 类型：cron job id
+  - 来源：openclaw cron list
+  - 用途：每日记忆演化自动化任务
+
+- 5c1a53bc-b9db-4ecc-9504-81f7b0ebc0c5
+  - 名称：每日早间任务完成情况汇总（07:00）-v1
+  - 类型：cron job id
+  - 来源：openclaw cron list
+  - 用途：每日 07:00 给石头哥发送整体任务完成情况汇总
+
+---
+
+## 维护规则
+
+1. 新增实体需满足至少一条：
+   - 跨任务复用
+   - 长期有效
+   - 查找成本高
+   - 对外部系统有唯一标识作用
+
+2. 不收录：
+   - 临时调试文件
+   - 一次性 message_id
+   - 当天即失效的短期状态
+   - 私密对话原文
+
+3. 更新方式：
+   - 优先由 Dream v2 自动提取
+   - 也可在任务完成后手动追加
+   - 重复实体只更新，不新增重复条目
