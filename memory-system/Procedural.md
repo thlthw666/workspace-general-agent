@@ -171,3 +171,151 @@ _How-to patterns specific to the Coordinator agent._
   5. `YYYY-MM-DD-HHMM.md` 碎片先并入同日主文件，再归档到 `memory/archive/merged-fragments/YYYY-MM/`；
   6. `dream-log.md` / `working-buffer.md` / `flush-history.md` / `daily_learnings.md` 这类运行附件只留本地辅助层，不直接晋升到 Durable。
 - **Delivery**: 本地 `memory/.abstract`、`shared-memory-pointer.md` 与审计报告可单点说明记忆边界。
+
+## P-MEM-2026-04-10-01 General-Agent Dream v2 Safe Apply Rule
+- **Condition**: 在 `workspace-general-agent` 执行 Auto-Dream v2，对 daily / workflow traces 做本地整理时。
+- **Goal**: 把 `dream_v2.py` 的默认 JSON 输出当作候选层，而不是直接写回层，先做去重、压缩、敏感值剔除，再决定是否升级。
+- **Recipe**:
+  1. 先执行 `python3 scripts/dream_v2.py`，读取候选 procedural / index；
+  2. 若候选缺少明确闭环链条（goal / criteria / delivery），则只保留在执行日志，不提升到 `memory-system`；
+  3. 若候选把 key、token、泛路径、弱语义“已完成”误识别为 index / rule，直接丢弃；
+  4. 只有通过门槛的本地 SOP 或 trace 闭环，才手动写入 `memory-system/Procedural.md` / `Index.md`；
+  5. 最后统一在 `memory/dream-log.md` 留痕，说明本轮是“仅候选”还是“已写回”。
+- **Delivery**: 本地长期层只保留经过人工门控的高信号流程记忆，不接收原样 dream JSON 噪音。
+## P-LOCAL-2026-04-10-01 已完成对 https://github.com/LearnPrompt/cc-harness-s
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: - 已完成对 `https://github.com/LearnPrompt/cc-harness-skills` 的结构化学习。
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-02 已按用户提供信息新增 provider：codexapis-claude，协议 anthropi
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: - 已按用户提供信息新增 provider：`codexapis-claude`，协议 `anthropic-messages`，baseUrl=`https://www.codexapis.com/v1`，模型=`claude-opus-4-6`。
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-03 ## Dinox 共享库规则更新（10:41）
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: ## Dinox 共享库规则更新（10:41）
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-04 正式库仅允许长期复用的 canonical card / SOP / 研究结论；TEST / T
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: - 正式库仅允许长期复用的 canonical card / SOP / 研究结论；`TEST` / `TMP` / 阶段汇报 / 日报快照 / 半成品 stub 禁止直接入库
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-05 Dinox 写入后必须执行 dino note detail <note_id> 回读验收
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: - Dinox 写入后必须执行 `dino note detail <note_id>` 回读验收
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-06 把默认模型切到 codexapis/gpt-5.4**
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 1. **把默认模型切到 `codexapis/gpt-5.4`**
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-07 已完成基于 memory-evolution-autopilot v2 的最终收口复核。
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: - 已完成基于 `memory-evolution-autopilot v2` 的最终收口复核。
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-08 默认交付形态锁定为 **主图 + 副图 + 选股/预警 + 综合评分** 的分层实现；
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 2. 默认交付形态锁定为 **主图 + 副图 + 选股/预警 + 综合评分** 的分层实现；
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-09 通达信交付规则锁定为 **稳定、可解释、可直接复制完整终版**，并以高质量低误报为 V1 目标。
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 3. 通达信交付规则锁定为 **稳定、可解释、可直接复制完整终版**，并以高质量低误报为 V1 目标。
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-10 当日 08:00 / 13:00 / 20:00 三个正式 heartbeat 槽位均已完成并回
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 3. 当日 `08:00 / 13:00 / 20:00` 三个正式 heartbeat 槽位均已完成并回写到同一日报；
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-11 新增生图任务已完成需求理解，但 **provider 未初始化**，仍处阻塞态。
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 4. 新增生图任务已完成需求理解，但 **provider 未初始化**，仍处阻塞态。
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-12 trend / heartbeat 场景默认只提升正式槽位完成、链接、验收口径、阻塞点这类高信号
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 1. trend / heartbeat 场景默认只提升“正式槽位完成、链接、验收口径、阻塞点”这类高信号项；
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-13 对以冒号结尾但未展开的行（如默认采用分层实现：）禁止提升；
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: 3. 对以冒号结尾但未展开的行（如“默认采用分层实现：”）禁止提升；
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-2026-04-10-14 NEXT：后续优先收紧 extract_items() 规则，再跑下一轮 autopilot 验
+- Trigger: extracted from 2026-04-09.md
+- Goal: preserve a stable reusable rule / SOP
+- Evidence: - NEXT：后续优先收紧 `extract_items()` 规则，再跑下一轮 autopilot 验证降噪效果。
+- Recipe:
+  1. Recall this rule before similar tasks.
+  2. Reuse only after verification.
+
+## P-LOCAL-TRACE-2026-04-10-01 继续推进记忆驱动工作流，接下来做 planning 联动和 checkpoint
+- Trigger: extracted from trace 继续推进记忆驱动工作流-接下来做-planning-联动和-checkpoint-提醒-01.json
+- Goal: preserve verified task-flow pattern
+- Evidence: 继续推进记忆驱动工作流，接下来做 planning 联动和 checkpoint 提醒 | DEC=新增 sync-plan 与 checkpoint-hint 功能 | FACT=trace 可回写 planning 文件 | NEXT=做 validator 与 planning 联动验收
+- Recipe:
+  1. Reuse this checkpoint flow for similar tasks.
+  2. Verify before closeout.
+
+## P-LOCAL-TRACE-2026-04-10-02 继续推进记忆驱动工作流，接下来做 trace 自动累计层
+- Trigger: extracted from trace 继续推进记忆驱动工作流-接下来做-trace-自动累计层-01.json
+- Goal: preserve verified task-flow pattern
+- Evidence: 继续推进记忆驱动工作流，接下来做 trace 自动累计层 | DEC=新增持久化 trace 脚本 | FACT=可生成 trace 文件并追加节点 | NEXT=补文档并验证
+- Recipe:
+  1. Reuse this checkpoint flow for similar tasks.
+  2. Verify before closeout.
+
+## P-LOCAL-TRACE-2026-04-10-03 工作流中间层真实压测与恢复收口
+- Trigger: runtime-pressure-test-01
+- Goal: preserve verified runtime workflow pattern
+- Evidence: 当并行子代理回传失败时，不等待空结果；立即把失败当作真实中断场景，转入本地主链恢复，并继续完成 `task-sync -> verify -> writeback -> validate` 收口。
+- Recipe:
+  1. 为长任务创建 trace，并立即 `task-sync` 到 task-graph。
+  2. 若外部分支失效，先写 checkpoint，再将 blocked 场景显式落入 task-graph。
+  3. 改走本地主链自验，补齐 verify / writeback / validate。
+  4. 只有 trace validate PASS 后，才允许宣称任务收口。

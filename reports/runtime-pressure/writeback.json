@@ -1,0 +1,68 @@
+{
+  "trace_file": "tasks/workflow-traces/runtime-pressure-test-01.json",
+  "trace": {
+    "task": "工作流 runtime 压测",
+    "goal": "验证 task-graph/trace 绑定、子代理过闸与中断恢复",
+    "success_criteria": [
+      "task-graph 状态结构化更新",
+      "两个子代理结果过闸",
+      "中断后恢复并收口"
+    ],
+    "failure_conditions": [
+      "无法从 blocked 恢复",
+      "无证据即收口"
+    ],
+    "estimated_tool_calls": 12,
+    "duration_min": 20,
+    "task_type": "long",
+    "interaction_scope": "internal",
+    "risk_level": "normal",
+    "task_state": "new",
+    "intake": {
+      "task": "工作流 runtime 压测",
+      "task_type": "long",
+      "interaction_scope": "internal",
+      "risk_level": "normal",
+      "task_state": "new",
+      "needs_recall": false,
+      "needs_checkpoint": true,
+      "checkpoint_cadence": "each stage / every 3-5 tool calls / on failure or fork",
+      "suggested_writeback": [
+        "daily",
+        "procedural"
+      ],
+      "recommend_deputy": true,
+      "recommend_verify": true
+    },
+    "recall": null,
+    "checkpoints": [
+      {
+        "DEC": "子代理分支失效，切换本地主链自验恢复",
+        "FACT": "结构化状态层、task-sync、contract gate 均可在本地直接验证",
+        "RISK": "失去并行回传样本，但可把本次失败本身作为真实中断场景",
+        "NEXT": "本地执行双链路校验并完成 verify/deliver",
+        "tool_calls_at_checkpoint": 0
+      }
+    ],
+    "verify": {
+      "evidence_type": "report_bundle",
+      "evidence": "reports/runtime-pressure"
+    },
+    "writeback_layers": [
+      "daily",
+      "procedural"
+    ],
+    "metrics": {
+      "tool_calls": 0,
+      "retry_count": 0,
+      "fallback_count": 0
+    },
+    "executed_nodes": [
+      "intake",
+      "plan",
+      "checkpoint",
+      "verify",
+      "writeback"
+    ]
+  }
+}

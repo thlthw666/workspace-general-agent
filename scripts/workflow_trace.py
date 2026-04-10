@@ -22,6 +22,7 @@ from workflow_trace_core import (
     should_trigger_checkpoint_reminder,
     start_trace,
     sync_plan_files,
+    sync_task_graph,
     update_recall,
     update_verify,
     update_writeback,
@@ -47,6 +48,10 @@ def sync_plan(trace_file: Path, task_plan_file: Path = None, progress_file: Path
 
 def subagent_accept(trace_file: Path, report_json: str):
     emit_json(accept_subagent_report(trace_file, json.loads(report_json)))
+
+
+def task_sync(trace_file: Path, task_id: str, owner: str, priority: str = 'medium', title: str = '', context_hint: str = '', blocked_reason: str = '', graph_file: Path | None = None):
+    emit_json(sync_task_graph(trace_file, task_id, owner, priority, title, context_hint, blocked_reason, graph_file or Path('/root/.openclaw/shared-memory/task-graph.json')))
 
 
 def emit_json(data: dict):
@@ -120,6 +125,16 @@ def parser():
     sa.add_argument('--trace-file', required=True)
     sa.add_argument('--report-json', required=True)
 
+    ts = sub.add_parser('task-sync')
+    ts.add_argument('--trace-file', required=True)
+    ts.add_argument('--task-id', required=True)
+    ts.add_argument('--owner', required=True)
+    ts.add_argument('--priority', default='medium')
+    ts.add_argument('--title', default='')
+    ts.add_argument('--context-hint', default='')
+    ts.add_argument('--blocked-reason', default='')
+    ts.add_argument('--graph-file', default='')
+
     ac = sub.add_parser('auto-check')
     ac.add_argument('--trace-dir', default='')
     ac.add_argument('--threshold', type=int, default=3)
@@ -154,5 +169,7 @@ if __name__ == '__main__':
         sync_plan(Path(args.trace_file), Path(args.task_plan_file) if args.task_plan_file else None, Path(args.progress_file) if args.progress_file else None)
     elif args.command == 'subagent-accept':
         subagent_accept(Path(args.trace_file), args.report_json)
+    elif args.command == 'task-sync':
+        task_sync(Path(args.trace_file), args.task_id, args.owner, args.priority, args.title, args.context_hint, args.blocked_reason, Path(args.graph_file) if args.graph_file else None)
     elif args.command == 'auto-check':
         auto_check(Path(args.trace_dir) if args.trace_dir else None, args.threshold)

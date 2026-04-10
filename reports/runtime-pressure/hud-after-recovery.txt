@@ -1,0 +1,51 @@
+
+============================================================
+ 🚀 OpenClaw HUD | 2026-04-10 09:38:09 
+============================================================
+
+📁 Active Tasks (7):
+  - [[93mMEDIUM[0m] 技能体检整改（warning=9）
+    Owner: general-agent | Status: working | Verify: pending | Delivery: pending
+    Phase: [91m[1m[ORPHANED?] 已手动修复 orchestration-frontdoor-shared YAML 缺失问题。警告技能余 8 个。下一步：待 API 恢复后对超标技能按 Skill Evolution Manager 规范进行 re[0m
+    Updated: 2026-03-30
+  - [[91mHIGH[0m] Dinox六代理共享知识库（持续归档）
+    Owner: all | Status: working | Verify: pending | Delivery: pending
+    Phase: [91m[1m[ORPHANED?] 2026-04-09 11:03 CST cognitive-agent 已完成一轮待审复核：将 3 个最明确的不合格/重复条目移出共享盒子（SA-TEST-SIMPLE 测试条目、待审区重复的《六代理共享知识库·全[0m
+    Updated: 2026-04-09 11:03 CST
+  - [[93mMEDIUM[0m] article-card-to-bitable卡片萃取链路
+    Owner: writer-agent | Status: working | Verify: pending | Delivery: pending
+    Phase: [91m[1m[ORPHANED?] 2026-04-02 00:06 Auto-Dream 复核：本地回归已通过（`python3 -m unittest skills/article-card-to-bitable/tests/test_extrac[0m
+    Updated: 2026-04-02
+  - [[91mHIGH[0m] 支部读书分享书单（4月份学习计划）
+    Owner: general-agent | Status: working | Verify: pending | Delivery: pending
+    Phase: [91m[1m[ORPHANED?] 2026-04-02 12:36 heartbeat 自动推进：已在既有草案基础上压缩出正式提交版，产物落盘到 reports/2026-04-02-party-branch-reading-list-submiss[0m
+    Updated: 2026-04-02
+  - [[93mMEDIUM[0m] 全球热点巡检日报（持续任务）
+    Owner: trend-agent | Status: accepted | Verify: pending | Delivery: pending
+    Phase: [91m[1m[ORPHANED?] 2026-04-10 08:00 全量巡检已补槽完成；当日飞书日报已创建并回读确认（https://www.feishu.cn/wiki/HtjewIcdZi07tDk2U93c4JLonIb），bitable 已同[0m
+    Updated: 2026-04-10 08:12 CST
+  - [[91mHIGH[0m] Auto-Dream v2 分层记忆进化
+    Owner: all | Status: done | Verify: pending | Delivery: pending
+    Phase: [92m2026-04-10 03:17 CST heartbeat 补跑已完成：已执行 `python3 scripts/dream_v2.py`，按 closure-only 从 `memory/2026-04-09.md` 提炼出 1 条新的[0m
+    Updated: 2026-04-10 03:17 CST
+  - [[91mHIGH[0m] 工作流 runtime 压测
+    Owner: general-agent | Status: working | Verify: pending | Delivery: pending
+    Phase: [94m结构化状态层、task-sync、contract gate 均可在本地直接验证；下一步：本地执行双链路校验并完成 verify/deliver[0m
+    Trace: tasks/workflow-traces/runtime-pressure-test-01.json
+    Updated: 2026-04-10 09:38 CST
+
+------------------------------------------------------------
+
+🔍 Latest Traces (Last 3):
+  - 工作流 runtime 压测
+    DEC: 子代理分支失效，切换本地主链自验恢复
+    NEXT: 本地执行双链路校验并完成 verify/deliver
+  - 继续推进记忆驱动工作流，接下来做 planning 联动和 checkpoint 提醒
+    DEC: 新增 sync-plan 与 checkpoint-hint 功能
+    NEXT: 做 validator 与 planning 联动验收
+  - 继续推进记忆驱动工作流，接下来做 trace 自动累计层
+    DEC: 新增持久化 trace 脚本
+    NEXT: 补文档并验证
+
+============================================================
+

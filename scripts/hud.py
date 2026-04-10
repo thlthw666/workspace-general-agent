@@ -72,7 +72,8 @@ def is_active_phase(phase):
 def is_stale_task(task, now=None):
     now = now or datetime.now()
     phase = task.get("phase", "")
-    if is_terminal_phase(phase):
+    status = str(task.get("status", "")).lower()
+    if status == 'done' or is_terminal_phase(phase):
         return False
     last_updated = parse_last_updated(task.get("last_updated", ""))
     if last_updated is None:
@@ -94,23 +95,33 @@ def render_hud():
                 for t in tasks:
                     priority = t.get("priority", "low")
                     p_color = get_color(priority)
-                    status = t.get("phase", "unknown")
+                    phase_text = t.get("phase", "unknown")
+                    status_value = t.get("status", "")
+                    verify_status = t.get("verify_status", "")
+                    delivery_status = t.get("delivery_status", "")
+                    blocked_reason = t.get("blocked_reason", "")
                     last_updated = t.get("last_updated", "")
 
                     stale = is_stale_task(t)
                     s_color = "\033[0m"
+                    display = phase_text
                     if stale:
                         s_color = get_color("stale")
-                        status = f"[ORPHANED?] {status}"
-                    elif is_terminal_phase(status):
+                        display = f"[ORPHANED?] {phase_text}"
+                    elif status_value == 'done' or is_terminal_phase(phase_text):
                         s_color = get_color("done")
-                    elif is_blocked_phase(status):
+                    elif status_value == 'blocked' or is_blocked_phase(phase_text):
                         s_color = get_color("blocked")
-                    elif is_active_phase(status):
+                    elif status_value in ('working', 'accepted') or is_active_phase(phase_text):
                         s_color = get_color("working")
 
                     print(f"  - [{p_color}{priority.upper()}{reset_color()}] {t.get('title')}")
-                    print(f"    Owner: {t.get('owner')} | Phase: {s_color}{status[:80]}{reset_color()}")
+                    print(f"    Owner: {t.get('owner')} | Status: {t.get('status', 'unknown')} | Verify: {verify_status or 'pending'} | Delivery: {delivery_status or 'pending'}")
+                    print(f"    Phase: {s_color}{display[:120]}{reset_color()}")
+                    if blocked_reason:
+                        print(f"    Blocked: {blocked_reason}")
+                    if t.get('trace_file'):
+                        print(f"    Trace: {t.get('trace_file')}")
                     print(f"    Updated: {last_updated}")
         except Exception as e:
             print(f"  Error reading task-graph: {e}")

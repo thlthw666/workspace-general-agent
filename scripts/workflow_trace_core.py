@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from contract_validator import validate_contract
+from task_graph_runtime import GRAPH_PATH, sync_from_trace
 from workflow_trace_store import (
     TRACE_DIR,
     read_trace,
@@ -113,6 +114,19 @@ def accept_subagent_report(trace_path: Path, report: dict) -> dict:
         'trace_file': str(trace_path),
         'verify': trace.get('verify', {}),
     }
+
+
+def sync_task_graph(trace_path: Path, task_id: str, owner: str, priority: str = 'medium', title: str = '', context_hint: str = '', blocked_reason: str = '', graph_file: Path = GRAPH_PATH) -> dict:
+    return sync_from_trace(
+        graph_file,
+        trace_path,
+        task_id=task_id,
+        owner=owner,
+        priority=priority,
+        title=title or None,
+        context_hint=context_hint,
+        blocked_reason=blocked_reason,
+    )
 
 
 def sync_plan_files(trace_path: Path, task_plan_path: Path = None, progress_path: Path = None) -> dict:

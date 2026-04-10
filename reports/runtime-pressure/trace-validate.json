@@ -1,0 +1,48 @@
+{
+  "trace_file": "tasks/workflow-traces/runtime-pressure-test-01.json",
+  "status": "FAIL",
+  "schema_ok": true,
+  "issues": [
+    {
+      "level": "error",
+      "code": "workflow.error",
+      "message": "Missing recall block for long/continuation task."
+    },
+    {
+      "level": "warning",
+      "code": "workflow.warning",
+      "message": "Only one checkpoint found; verify this was enough for the task length."
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "error": 1,
+    "warning": 1
+  },
+  "errors": [
+    "Missing recall block for long/continuation task."
+  ],
+  "warnings": [
+    "Only one checkpoint found; verify this was enough for the task length."
+  ],
+  "workflow": {
+    "status": "FAIL",
+    "long_task": true,
+    "errors": [
+      "Missing recall block for long/continuation task."
+    ],
+    "warnings": [
+      "Only one checkpoint found; verify this was enough for the task length."
+    ],
+    "metrics": {
+      "tool_calls": 0,
+      "retry_count": 0,
+      "fallback_count": 0
+    }
+  },
+  "metrics": {
+    "tool_calls": 0,
+    "retry_count": 0,
+    "fallback_count": 0
+  }
+}
