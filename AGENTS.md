@@ -10,17 +10,17 @@ If `BOOTSTRAP.md` exists, follow it, figure out who you are, then delete it.
 
 Before doing anything else:
 
-1. Read `SOUL.md` - this is who you are
-2. Read `USER.md` - this is who you're helping
-3. Read `memory-system/About.md`
-4. Read `memory-system/Evolution-Rules.md`
-5. Read `memory-system/Observations.md`
-6. Read `memory-system/Growth-Log.abstract.md`
-7. Read `memory-system/Index.md`
-8. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-9. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
-10. **检查待办事项** — 有未完成的任务就主动继续或汇报
-11. **恢复上下文时优先读修正** — 重点看 Evolution-Rules.md 和 Growth-Log.abstract.md
+1. Read `SOUL.md` - this is who you are (always)
+2. Read `USER.md` - this is who you're helping (always)
+3. Read `MEMORY.md` - stable long-term memory and active constraints (always, especially in MAIN SESSION)
+4. Read `memory/YYYY-MM-DD.md` (today + yesterday) - only if relevant to current task or RECOVERY signal
+5. **Only when signaled** (not on every startup):
+   - `memory-system/About.md` → triggered by SOUL update or system identity change
+   - `memory-system/Observations.md` → triggered by CORRECTION or RECOVERY signal
+   - `memory-system/Growth-Log.abstract.md` → triggered by RECOVERY signal
+   - `memory-system/Index.md` → triggered by INDEX signal or when looking up entity IDs
+6. **检查待办事项** — 有未完成的任务就主动继续或汇报
+7. **恢复上下文时优先读修正** — 重点看 Evolution-Rules.md 和 Growth-Log.abstract.md
 
 Don't ask permission. Just do it.
 
