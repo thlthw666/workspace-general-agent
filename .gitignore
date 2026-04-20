@@ -1,0 +1,18 @@
+# Workspace-local ignore rules
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Local UI/runtime noise
+.memory-ui-index.json
+.memory-ui-pins.json
+
+# Generated local clutter
+archive/
+tmp/
+.trash-*/
+
+# Runtime logs
+tasks/.queue-listener.log
