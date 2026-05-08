@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-05-01T07:22:58.361748",
+  "updates": [
+    {
+      "skill": "dogfood",
+      "trigger": "微信文章直接用 browser 而非 wechat-reader",
+      "update_type": "add_anti_pattern",
+      "suggestion": {
+        "section": "## 反模式（Anti-Patterns）",
+        "content": "\n### ❌ 微信文章直接用 browser 而非 wechat-reader\n\n**失败场景**：\n**失败场景**：\n用户要求阅读微信文章时，直接调用 browser 工具而非专用的 wechat-reader 技能。\n\n**根因**：\n- 没有执行\"资产优先\"检查\n- URL 模式匹配未触发技能推荐\n- 规则在文件里但未被执行\n\n**正确做法**：\n1. 任务执行前先调用 `rule_enforcer.py` 检查\n2. 识别 `mp.weixin.qq.com` 域名时强制推荐 wecha...\n\n**正确做法**：\n[待补充：基于失败轨迹的正向策略]\n\n**触发条件**：\n- 当遇到 [关键词] 时\n- 避免 [错误动作]\n\n**来源**：失败驱动学习（2026-05-01）\n"
+      }
+    },
+    {
+      "skill": "wechat-reader",
+      "trigger": "微信文章直接用 browser 而非 wechat-reader",
+      "update_type": "add_anti_pattern",
+      "suggestion": {
+        "section": "## 反模式（Anti-Patterns）",
+        "content": "\n### ❌ 微信文章直接用 browser 而非 wechat-reader\n\n**失败场景**：\n**失败场景**：\n用户要求阅读微信文章时，直接调用 browser 工具而非专用的 wechat-reader 技能。\n\n**根因**：\n- 没有执行\"资产优先\"检查\n- URL 模式匹配未触发技能推荐\n- 规则在文件里但未被执行\n\n**正确做法**：\n1. 任务执行前先调用 `rule_enforcer.py` 检查\n2. 识别 `mp.weixin.qq.com` 域名时强制推荐 wecha...\n\n**正确做法**：\n[待补充：基于失败轨迹的正向策略]\n\n**触发条件**：\n- 当遇到 [关键词] 时\n- 避免 [错误动作]\n\n**来源**：失败驱动学习（2026-05-01）\n"
+      }
+    },
+    {
+      "skill": "llm-wiki-full",
+      "trigger": "微信文章直接用 browser 而非 wechat-reader",
+      "update_type": "add_anti_pattern",
+      "suggestion": {
+        "section": "## 反模式（Anti-Patterns）",
+        "content": "\n### ❌ 微信文章直接用 browser 而非 wechat-reader\n\n**失败场景**：\n**失败场景**：\n用户要求阅读微信文章时，直接调用 browser 工具而非专用的 wechat-reader 技能。\n\n**根因**：\n- 没有执行\"资产优先\"检查\n- URL 模式匹配未触发技能推荐\n- 规则在文件里但未被执行\n\n**正确做法**：\n1. 任务执行前先调用 `rule_enforcer.py` 检查\n2. 识别 `mp.weixin.qq.com` 域名时强制推荐 wecha...\n\n**正确做法**：\n[待补充：基于失败轨迹的正向策略]\n\n**触发条件**：\n- 当遇到 [关键词] 时\n- 避免 [错误动作]\n\n**来源**：失败驱动学习（2026-05-01）\n"
+      }
+    }
+  ]
+}

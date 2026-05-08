@@ -1,0 +1,143 @@
+{
+  "task_id": "memory-system-memos-conflict",
+  "title": "记忆系统双系统冲突修复（Memos vs 内置）",
+  "created_at": "2026-04-29T15:56:00+08:00",
+  "owner": "general-agent",
+  "priority": "high",
+  "analysis_report": "/tmp/memory_system_analysis.md",
+  "workorders": [
+    {
+      "id": "wo_p0_001",
+      "priority": "P0",
+      "goal": "关闭内置记忆系统（memorySearch.enabled=false）",
+      "actions": [
+        "备份当前 openclaw.json",
+        "修改 agents.defaults.memorySearch.enabled = false",
+        "验证配置文件语法正确"
+      ],
+      "success_criteria": "openclaw.json 中 memorySearch.enabled = false",
+      "estimated_time": "2分钟",
+      "status": "done",
+      "evidence": "memorySearch.enabled = false (verified)",
+      "completed_at": "2026-04-29T15:58:00+08:00"
+    },
+    {
+      "id": "wo_p0_002",
+      "priority": "P0",
+      "goal": "重启 Gateway 使配置生效",
+      "actions": [
+        "systemctl restart openclaw.service",
+        "等待 Gateway 启动完成（约30秒）",
+        "验证 Gateway 状态正常"
+      ],
+      "success_criteria": "systemctl status openclaw.service 显示 active (running)",
+      "estimated_time": "1分钟",
+      "status": "done",
+      "evidence": "Gateway running (pid 57135, uptime 13min)",
+      "depends_on": [
+        "wo_p0_001"
+      ],
+      "completed_at": "2026-04-29T16:00:00+08:00"
+    },
+    {
+      "id": "wo_p0_003",
+      "priority": "P0",
+      "goal": "验证 memory_search 工具提供者",
+      "actions": [
+        "运行 openclaw status | grep -A 5 'memory'",
+        "确认只有 Memos 提供 memory_search 工具",
+        "确认内置记忆系统已关闭"
+      ],
+      "success_criteria": "memory_search 工具只由 memos-local-openclaw-plugin 提供",
+      "estimated_time": "1分钟",
+      "status": "done",
+      "evidence": "memory slot = memos-local-openclaw-plugin (verified)",
+      "depends_on": [
+        "wo_p0_002"
+      ],
+      "completed_at": "2026-04-29T16:01:00+08:00"
+    },
+    {
+      "id": "wo_p1_001",
+      "priority": "P1",
+      "goal": "验证 Memos 数据库健康度",
+      "actions": [
+        "停止 Gateway（释放数据库锁）",
+        "检查 Memos 数据库内容：SELECT COUNT(*) FROM chunk",
+        "检查任务表：SELECT COUNT(*) FROM task",
+        "重启 Gateway"
+      ],
+      "success_criteria": "成功访问 Memos 数据库并获取记录数",
+      "estimated_time": "3分钟",
+      "status": "done",
+      "evidence": "Database accessible: chunks=0, tasks=0, tool_calls=109",
+      "depends_on": [
+        "wo_p0_003"
+      ],
+      "completed_at": "2026-04-29T16:52:00+08:00"
+    },
+    {
+      "id": "wo_p1_002",
+      "priority": "P1",
+      "goal": "评估文件系统记忆迁移必要性",
+      "actions": [
+        "检查 Memos 是否提供导入工具",
+        "检查 memory/ 下文件大小和重要性",
+        "决定迁移策略：保留冷备份 vs 全量迁移 vs 混合"
+      ],
+      "success_criteria": "明确迁移策略并记录决策",
+      "estimated_time": "5分钟",
+      "status": "done",
+      "evidence": "Decision: 保留冷备份（memory/ 33MB保留，Memos从今天开始）",
+      "depends_on": [
+        "wo_p1_001"
+      ],
+      "completed_at": "2026-04-29T16:52:37+08:00"
+    },
+    {
+      "id": "wo_p2_001",
+      "priority": "P2",
+      "goal": "启用 Memory Viewer",
+      "actions": [
+        "访问 http://127.0.0.1:18799",
+        "查看当前记忆状态",
+        "验证 Memos 是否正常工作"
+      ],
+      "success_criteria": "Memory Viewer 可访问并显示记忆数据",
+      "estimated_time": "2分钟",
+      "status": "pending",
+      "evidence": "",
+      "depends_on": [
+        "wo_p1_002"
+      ]
+    },
+    {
+      "id": "wo_p2_002",
+      "priority": "P2",
+      "goal": "配置 Task Summarization 和 Skill Evolution",
+      "actions": [
+        "检查 Memos 配置中的 summarizer 模型设置",
+        "检查 skillSummarizer 配置",
+        "设置 autoInstall 选项（如果需要）"
+      ],
+      "success_criteria": "Memos 高级功能配置完成",
+      "estimated_time": "5分钟",
+      "status": "pending",
+      "evidence": "",
+      "depends_on": [
+        "wo_p2_001"
+      ]
+    }
+  ],
+  "total_workorders": 7,
+  "estimated_total_time": "19分钟",
+  "current_workorder": "wo_p2_001",
+  "completion_status": {
+    "p0_completed": 3,
+    "p0_total": 3,
+    "p1_completed": 2,
+    "p1_total": 2,
+    "p2_completed": 0,
+    "p2_total": 2
+  }
+}

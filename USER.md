@@ -6,7 +6,7 @@ _Learn about the person you're helping. Update this as you go._
 - **What to call them:** 石头哥
 - **Pronouns:** 他
 - **Timezone:** Asia/Shanghai (GMT+8)
-- **Notes:** 希望助手像墨子/商汤一样有深意且实干
+- **Notes:** 希望助手像墨子/商汤一样有深意且实干；当前在贵州省六盘水市钟山区
 
 ## Context
 

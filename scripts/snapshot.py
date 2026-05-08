@@ -1,0 +1,1 @@
+/root/.openclaw/shared-memory/scripts/snapshot.py

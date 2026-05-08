@@ -241,7 +241,7 @@ def main() -> int:
         print((lifecycle.stderr or lifecycle.stdout).strip())
         return 1
 
-    analyze = run([sys.executable, 'analyze.py'], cwd=GENERAL / 'skills' / 'memory-optimizer')
+    analyze = run([sys.executable, 'analyze.py', '--date', date_s], cwd=BASE / 'skills' / 'memory-optimizer')
     if analyze.returncode != 0:
         print('ERROR: memory-optimizer analyze failed')
         print((analyze.stderr or analyze.stdout).strip())
@@ -249,7 +249,7 @@ def main() -> int:
 
     optimize_ran = False
     if '无需优化' not in (analyze.stdout or ''):
-        optimize = run([sys.executable, 'optimize.py', '--date', date_s], cwd=GENERAL / 'skills' / 'memory-optimizer')
+        optimize = run([sys.executable, 'optimize.py', '--date', date_s], cwd=BASE / 'skills' / 'memory-optimizer')
         if optimize.returncode != 0:
             print('ERROR: memory-optimizer optimize failed')
             print((optimize.stderr or optimize.stdout).strip())

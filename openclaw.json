@@ -1,0 +1,145 @@
+{
+  "providers": {
+    "ai98": {
+      "baseUrl": "https://ai98.vip/v1",
+      "apiKey": "sk-emI8MrlTg3WReTiMD6205a81Be4645De81859776495a5820",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "gemini-3-pro-preview-thinking",
+          "name": "Gemini 3 Pro Preview Thinking",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "name": "Gemini 3.1 Flash Lite Preview",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "name": "Gemini 3 Flash Preview",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3.1-pro-preview-high",
+          "name": "Gemini 3.1 Pro Preview High",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 8192
+        }
+      ],
+      "fallback": {
+        "baseUrl": "https://api.smallai.asia/v1",
+        "apiKey": "sk-emI8MrlTg3WReTiMD6205a81Be4645De81859776495a5820",
+        "api": "openai-completions"
+      }
+    },
+    "sixmq": {
+      "baseUrl": "https://api.aicy.pro/v1",
+      "apiKey": "sk-0O4PgHfoJe5XFEIxoWFszFZL4xYs3LkSDuwUZCuA59qPsqiH",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "gpt-5.4-mini",
+          "name": "gpt-5.4-mini",
+          "api": "openai-completions",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 391000,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gpt-5.3-codex-spark",
+          "name": "gpt-5.3-codex-spark",
+          "api": "openai-completions",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3.1-pro",
+          "name": "gemini-3.1-pro",
+          "api": "openai-completions",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 8192
+        }
+      ]
+    }
+  }
+}

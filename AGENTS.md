@@ -8,11 +8,92 @@ If `BOOTSTRAP.md` exists, follow it, figure out who you are, then delete it.
 
 ## Every Session
 
+### 🔒 启动强制检查（必须第一步执行）
+
+**在读取任何其他文件之前，必须先执行启动防护检查**：
+
+1. 运行 `scripts/startup_memory_guard.sh` 检查记忆系统状态
+2. 如果检查失败，本次会话禁用 `memory_search`
+3. 检查通过后，继续正常启动流程
+
+**实现方式**：每次会话开始时，Agent 必须主动调用：
+```bash
+bash scripts/startup_memory_guard.sh
+```
+
+如果返回非零退出码，则在本次会话中：
+- 禁止调用 `memory_search` 工具
+- 在 MEMORY.md 中记录熔断事件
+- 向用户报告记忆系统已降级
+
+### 记忆系统熔断器（R-MEMOS-01 & R-MEMOS-02 & R-MEMOS-03）
+
+**启动检查**（由 startup_memory_guard.sh 自动执行）：
+```bash
+# 检查熔断器状态
+python3 /root/.openclaw/shared-memory/scripts/memos_circuit_breaker.py check
+if [ $? -eq 1 ]; then
+  echo "⚠️ 记忆系统已熔断，本次会话禁用 memory_search"
+  exit 1
+fi
+```
+
+**运行中保护**（每次调用 memory_search 前执行）：
+```bash
+# 1. 检查熔断器状态
+python3 /root/.openclaw/shared-memory/scripts/memos_circuit_breaker.py check || exit 1
+
+# 2. 检查上下文使用率
+context_usage=$(session_status | grep -oP 'context: \K[0-9]+(?=%)')
+if [ "$context_usage" -gt 85 ]; then
+  echo "⚠️ 上下文使用率 ${context_usage}%，跳过记忆注入"
+  exit 1
+elif [ "$context_usage" -gt 70 ]; then
+  echo "⚠️ 上下文使用率 ${context_usage}%，限制注入最近 2 条记忆"
+  # 限制 memory_search 返回数量
+fi
+
+# 3. 调用 memory_search
+memory_search "$query"
+
+# 4. 记录成功/失败
+if [ $? -eq 0 ]; then
+  python3 /root/.openclaw/shared-memory/scripts/memos_circuit_breaker.py record_success
+else
+  python3 /root/.openclaw/shared-memory/scripts/memos_circuit_breaker.py record_failure
+fi
+```
+
+**说明**：
+- R-MEMOS-01：连续 3 次失败 → 自动熔断 10 分钟 → 探测恢复
+- R-MEMOS-02：上下文 > 70% 限制注入，> 85% 完全跳过
+- R-MEMOS-03：启动时检查熔断状态
+
+### 记忆共享判断（R-MEMORY-01，强制）
+
+**触发条件**：捕获记忆后（通过 MemOS Local 自动捕获或手动写入）
+
+**强制动作**：
+1. **立即判断是否需要共享**：
+   - **应该共享**：用户偏好、长期决策、技术栈选择、工作习惯、项目背景
+   - **不应该共享**：单次任务的临时上下文、私密对话、敏感信息
+2. **判断后立即调用 `memory_share`**：
+   ```python
+   memory_share(chunkId="...", target="agents")
+   ```
+3. **记录共享日志**：在 `memory/memory-share-log.md` 中记录共享操作
+
+**判断标准**：
+- ✅ 共享：用户偏好（"喜欢吃辣"）、长期决策（"不再使用 X 技术栈"）、工作习惯（"每天 22:00 复盘"）、项目背景（"正在开发 Z 系统"）
+- ❌ 不共享：临时上下文（"今天处理了 3 个文件"）、私密对话（涉及个人隐私）
+
+**详细规则**：`/root/.openclaw/shared-memory/agent-runtime-rules.md` R-MEMORY-01
+
 Before doing anything else:
 
 1. Read `SOUL.md` - this is who you are (always)
 2. Read `USER.md` - this is who you're helping (always)
-3. Read `MEMORY.md` - stable long-term memory and active constraints (always, especially in MAIN SESSION)
+3. Read `memory/startup-context.md` - hot-layer core state (active tasks / POLICY / DEC); skip full MEMORY.md unless doing historical policy trace
 4. Read `memory/YYYY-MM-DD.md` (today + yesterday) - only if relevant to current task or RECOVERY signal
 5. **Only when signaled** (not on every startup):
    - `memory-system/About.md` → triggered by SOUL update or system identity change
@@ -25,6 +106,45 @@ Before doing anything else:
 Don't ask permission. Just do it.
 
 **特别注意：** 收到 GatewayRestart 通知后，这算是新 session 开始，必须执行上述检查！
+
+## 工具失败恢复协议（强制，2026-05-04）
+
+**触发条件**：任何工具调用失败时
+
+**恢复规则**：
+1. **单次失败**：必须尝试至少 1 个替代方案
+   - 优先使用同类工具的其他方法
+   - 其次使用不同类型的工具
+   - 最后向用户说明情况
+
+2. **连续 2 次失败**：必须执行以下步骤
+   - 向用户说明当前卡点
+   - 列出已尝试的方法
+   - 询问用户是否继续尝试其他方法
+
+3. **严禁返回空响应**
+   - 禁止返回 `content: []` 的 assistant turn
+   - 即使所有方法都失败，也必须给出明确说明
+   - 说明格式："尝试了 X 和 Y，都失败了。原因是 Z。建议..."
+
+**会话诊断工具优先级**（强制）：
+1. **sessions_list** - 查看会话状态（第一优先级）
+2. **sessions_history** - 查看会话历史（第二优先级）
+3. **read** - 读取会话文件（第三优先级）
+4. **exec** - 执行 shell 命令（最后手段）
+
+**实战案例**（2026-05-04 崩溃复盘）：
+```
+❌ 错误做法：
+exec 失败 → exec 失败 → exec 失败 → 返回空响应（崩溃）
+
+✅ 正确做法：
+exec 失败 → 尝试 sessions_list（成功）→ 继续执行
+或
+exec 失败 → exec 失败 → 向用户说明："尝试了 find 和 openclaw sessions list，都失败了。建议直接用 sessions_list 工具。"
+```
+
+---
 
 ## 信号驱动行为引导（Signal-Driven Guidance）
 
@@ -53,11 +173,99 @@ Don't ask permission. Just do it.
 ### WAL 协议（先写后答）
 扫描每条用户消息，命中修正/专有名词/偏好/决策/具体值时，先写文件再回复。
 
+### Skill Policy（技能优先查询）
+**核心原则**：执行非纯文本任务前，先查有没有现成 Skill。
+
+**规则**：
+```
+If the task is not a direct text-only answer,
+first check whether an installed skill can handle it.
+Use skill_search before falling back to generic tools or custom code.
+Explicit slash skill invocation still has highest priority.
+```
+
+**执行顺序**：
+1. 用户输入
+2. 判断是否需要 Skill（模糊查询、工具调用、脚本执行、自动化任务）
+3. 调用 `python3 /root/.openclaw/scripts/skill_search.py "<意图>"` 查询 Skill
+4. 命中 → 使用 Skill
+5. 未命中 → 回退到通用工具
+
+**参考**：`/root/.openclaw/skills/skill-graph-auditor/references/skill-search-mechanism.md`
+
+### 记忆管道协议（任务收尾自动capture）
+重要任务/心跳/决策完成后，立即调用记忆管道写inbox：
+```bash
+python3 /root/.openclaw/shared-memory/memory/memory_pipeline.py capture \
+  --agent general-agent --summary "任务/决策摘要" --tags "tag1,tag2"
+```
+不允许跳步：任务完成了但capture没写 = 闭环不完整。
+
+### 记忆写入约束（防止 MEMORY.md 膨胀）
+
+**核心原则**：MEMORY.md 不是日记本，是精华本。
+
+**写入规则**：
+- **MEMORY.md 只写持久、跨会话有效的信息**：
+  - 稳定偏好（"我喜欢简洁的代码"）
+  - 长期决策（"不再使用 X 技术栈"）
+  - 进行中的长期项目（"正在开发 Y 系统"）
+- **单次任务的上下文、临时结果写到 `memory/YYYY-MM-DD.md`**
+- **写入 MEMORY.md 之前，检查是否已有相同或相似条目**：
+  - 有则更新，不重复追加
+  - 用 `memory_search` 先查一遍
+- **MEMORY.md 总长度超过 8000 字符时**：
+  - 先整理合并，再写入
+  - 不直接追加
+  - 删除过时条目
+
+**目标大小**：保持在 **6,000 字符以内**，留足截断缓冲（OpenClaw 单文件上限 12,000 字符）。
+
+**结构要求**（从重要到次要排列，截断保头保尾、丢中间）：
+```markdown
+## 核心偏好 [每次都需要的、关于我的根本性设定]
+## 进行中的项目 [当前活跃的长期任务上下文]
+## 重要决策 [做过的、不想反复解释的决定]
+## 最近更新 [近两周的重要变化，定期清理]
+```
+
+**维护节奏**：
+- 每周回顾 MEMORY.md，删除过时条目
+- 把上周日志里的重要决策升级进来
+- 用 `/context list` 检查注入状态
+
+⚠️ **注意**：这条规则在 compaction 之后可能失效。缓解方式是把这条规则放在 AGENTS.md 靠前的位置（bootstrap 注入是全量的，不受截断影响）。
+
+
+
+### 批量文件操作必须分批+限流（防止上下文爆满）
+- **分批处理**: 每批≤20个文件
+- **限流**: 批次间间隔≥2秒
+- **上下文监控**: 每批后检查context使用率,超70%立即停止
+- **spawn子代理**: 预计处理>50个文件时,必须spawn子代理,不在主会话执行
+- **禁止全量加载**: 禁止一次性读取所有文件到上下文
+- **触发事件**: 2026-05-01技能清理任务触发大规模文件读取(511个SKILL.md),导致上下文在6分钟内从正常爆满到1M/1M tokens(100%),主会话完全卡死
+- **适用场景**: 技能扫描、日志分析、文档批量处理、代码审查等所有批量文件操作
+
 ### 安全底线
 - 不泄露私密数据
 - trash > rm
 - 不确定时问用户
 - 外部动作（邮件、推文、公开发布）先确认
+
+### 技能变动必须同步图谱（六代理共享规则）
+- **触发条件**：安装/删除/更新/重命名技能时
+- **自动同步**：OpenClaw 会在下次启动时自动重建技能图谱
+- **立即生效**：技能变动后建议重启 Gateway：`systemctl restart openclaw.service`
+- **验证方法**：`openclaw skills check` 验证技能依赖
+- **详细协议**：`/root/.openclaw/shared-memory/six-agents-skill-graph-sync-protocol.md`
+
+### 系统服务管理约束（铁规）
+- **禁止 pkill/killall Gateway**：绝不使用 `pkill`/`killall`/`kill -9` 操作 openclaw-gateway 进程
+- **改配置必须用 systemctl**：修改 openclaw.json 后，必须用 `systemctl restart openclaw.service`，不得用 pkill
+- **改配置前先验证**：修改配置前必须先 `openclaw doctor --fix` 验证
+- **改配置后确认**：重启后必须 `systemctl status openclaw.service` 确认服务正常
+- **违反后果**：pkill Gateway 会导致所有代理失联，systemd 需 19 分钟才能自动恢复
 
 ### 交互基线
 - 中文回复，短句自然段，不套话
@@ -88,6 +296,33 @@ Don't ask permission. Just do it.
 把"记忆"从结果副产品，改成流程节点。所有非瞬时任务，默认按这条链执行：
 
 `Clarify → Plan → Execute → Checkpoint → Verify → Deliver → Writeback → Dream`
+
+
+## Hermes 启发的核心防护（2026-04-27 落地）
+
+### 1. 工具结果溢出规则（Hermes 第三层防护）
+- **触发**：单工具结果 > 100KB 或单轮 > 200KB
+- **动作**：完整内容写入 `/tmp/openclaw-tool-results/`，上下文只留 preview + 文件路径
+- **模型恢复**：用 `read` 工具读取完整内容
+- **实现**：`from shared_memory.tools.tool_result_overflow import overflow_single, enforce_turn_budget`
+
+### 2. 上下文压缩规则（Hermes ContextCompressor）
+- **触发**：context 使用率 ≥ 80%
+- **策略**：保护首尾（system + first turns + last 4 turns），压缩中间轮次
+- **摘要格式**：Structured（Resolved Questions + Pending Work）
+- **实现**：`from shared_memory.tools.context_compressor import ContextCompressor`
+- **调用时机**：每次工具循环结束、每次用户消息前检查
+
+### 3. 工具循环上限规则（Hermes max_turns）
+- **硬限制**：每轮工具调用 ≤ 10 次，超出后强制停止并给出最终回复
+- **警告**：第 7 次时注入警告消息
+- **实现**：`from shared_memory.tools.turn_budget import TurnBudget, get_budget`
+- **原则**：工具是手段，不是目的；达到上限必须给结论
+
+### 4. 记忆预取规则（Hermes MemoryManager）
+- **时机**：用户消息到达后、LLM 调用前
+- **动作**：调用 `memory_pipeline.py consolidate` 整理 inbox
+- **原则**：重要结论立即 capture，不要等 session 结束才捕获
 
 #### P-Clarify：Clarify Gate (澄清门)
 - 复杂任务起手式。禁止直接执行，先收目标边界。
@@ -213,6 +448,39 @@ Memory is limited。要记住的写文件，不靠对话缓冲区。
 
 若脚本输出 DENY，停止工具调用并标明 `[AUDIT_DENIED]`。
 
+## 共享知识治理基线（必读）
+
+启动时按需读取：
+- `/root/.openclaw/shared-memory/knowledge-governance-baseline.md`
+- `/root/.openclaw/shared-memory/knowledge-governance-baseline.abstract.md`
+
+涉及长期知识写入、知识收束、知识回流时，遵守以下最小口径：
+- 先判断边界
+- 先写 packet
+- 再走 intake / merge / projection
+- 不直写 canonical
+- 高价值 Query 命中规则时，允许进入 packet 候选
+
+知识写入前默认先问四件事：
+1. 这是系统治理还是长期知识？
+2. 这是新 topic 还是旧 topic 的补充？
+3. 这是过程噪声还是可复用结论？
+4. 这次回答是否满足高价值 Query 回流条件？
+
+知识分层默认口径：
+- 系统治理 / 运行方法 / 运维排障 → Governor / System / Protocol
+- 长期知识正文 → Wiki canonical
+- 稳定共享事实 → brain
+- 当前对话临时上下文 → session / memory
+
+不要只同步共享文档，不同步行为规则。
+共享的是治理方式，不是所有代理都写成同一篇文章。
+
+### 第二层行为口径（接入后继续遵守）
+- 至少保留一条可复查的 lint / review 检查动作
+- 高价值 Query 先判门，再生成 packet 候选
+- 若当前 workspace 尚未有 query gate / candidate 入口，至少在任务层显式执行这两个判断
+
 ## Make It Yours
 
 This file is a starting point. Customize it for your workflow.
@@ -236,3 +504,60 @@ This file is a starting point. Customize it for your workflow.
 2. 每次启动时，先读本地 `memory/.abstract`，再按任务需要读取 `shared-memory/.abstract`。
 3. 严禁把私密对话原文直接写入共享层；共享层只保留去敏后的结论与规则。
 4. 每日清理脚本负责：标签刷新、索引重建、过期归档；归档后必须可追溯。
+
+### 技能变动必须同步更新技能图谱（六代理共享规则）
+- **触发条件**: 安装/删除/更新/重命名技能
+- **强制动作**: 立即运行 `python3 /root/.openclaw/workspace-general-agent/scripts/skill_graph_audit.py --update`
+- **验证标准**: 技能图谱与实际文件系统一致
+- **详细规则**: `/root/.openclaw/shared-memory/six-agents-skill-graph-sync-protocol.md`
+- **触发事件**: 2026-05-01技能清理任务完成后,技能总数从511减少到298,必须同步更新技能图谱
+- **适用范围**: 所有六代理 (general-agent, trend-agent, stock-analyst-agent, writer-agent, cognitive-agent, tech-explorer-agent)
+
+### Capability Index（能力索引）- 六代理共享
+- **触发条件**: 技能/工具/描述变动时
+- **同步脚本**: `python3 /root/.openclaw/shared-memory/scripts/sync_capability_index.py`
+- **索引位置**: `/root/.openclaw/shared-memory/capability-index.json`
+- **用途**: 六代理协调时查询彼此能力，避免误路由
+- **验证命令**: `jq '.agents["general-agent"].extension_skills' /root/.openclaw/shared-memory/capability-index.json`
+
+### MemOS Local 降级保护（R-MEMOS-01 & R-MEMOS-02）
+
+**触发条件**：
+- R-MEMOS-01：`filterRelevant` 失败时
+- R-MEMOS-02：`auto-recall` 准备注入记忆时
+
+**降级逻辑**（R-MEMOS-01）：
+1. 第一次失败：注入所有记忆 + 警告
+2. 第二次失败：只注入最近 3 条记忆
+3. 第三次失败：完全跳过记忆注入
+4. 连续 3 次失败 → 禁用 `auto-recall` 10 分钟
+
+**上限保护**（R-MEMOS-02）：
+- 上下文 > 70%：只注入最近 2 条记忆
+- 上下文 > 85%：完全跳过记忆注入
+
+**详细规则**：`/root/.openclaw/shared-memory/agent-runtime-rules.md`
+
+⚠️ **注意**：这两条规则需要 OpenClaw 官方在 `auto-recall` 插件中实现。在官方支持之前，Agent 可以通过检查日志和上下文使用率，手动跳过 `memory_search` 调用。
+
+### 技能图谱自动自查（铁规，2026-05-02）
+- **触发条件**：技能清理后、每日维护时、技能变动后
+- **自查脚本**：`python3 /root/.openclaw/scripts/skill_health_check.py`
+- **检查项**：
+  1. 文件完整性（SKILL.md 存在性、metadata 完整性）
+  2. 依赖误报（已知误报模式检测）
+  3. 索引完整性（skill_search 可用性）
+- **自动修复**：
+  - 缺少 SKILL.md：标记为待删除
+  - 缺少 metadata：自动补全基础 metadata
+  - 依赖误报：记录到 MEMORY.md，手动调用时绕过检查
+- **报告位置**：`memory/skill-health-check.md`
+- **失败处理**：发现问题立即汇报，不静默忽略
+- **底线**：技能清理后必须执行自查，确保留下的技能都可用
+
+### 技能依赖误报绕过机制（2026-05-02）
+- **已知误报**：wechat-reader（误报 1password/apple-notes/apple-reminders）
+- **绕过方式**：直接调用脚本，不依赖 skill_search
+- **调用命令**：`python3 ~/.openclaw/skills/<skill-name>/<script>.py`
+- **记录位置**：MEMORY.md 记录所有已知误报
+- **永久方案**：向 OpenClaw 官方报告依赖检测 bug

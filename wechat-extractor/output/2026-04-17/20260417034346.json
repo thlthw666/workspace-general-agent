@@ -1,0 +1,21 @@
+{
+  "title": "OpenClaw 卡顿、响应慢？一条提示词让它提速 95%",
+  "author": "悟鸣",
+  "nickname": "悟鸣AI",
+  "publishTime": "2026-03-19T23:46:14.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/e2_YcZazvauh4qX-srFcrA",
+  "content": "大家好，我是悟鸣。\n如果你也觉得 OpenClaw 越用越卡，这篇内容可能正好能帮你排查一个高频问题。\nCreator Buddy 的创始人兼 CEO Alex Finn 上周就遇到了这个情况。他发现自己的 OpenClaw 慢得离谱。\n后来发现，问题出在几个月积累下来的定时任务输出，全都被带进上下文了。\n也就是说，你每发一次消息，系统都可能顺带把这些历史内容一起背上，速度自然就越来越慢。\n他分享了一条很好用的提示词：\nCheck how many session files are in ~/.openclaw/agents/main/sessions/ and how big sessions.json is. If there are thousands of old cron session files bloating it, delete all the old .jsonl files except the main session, then rebuild sessions.json to only reference sessions that still exist on disk.\n对应的中文版是：\n检查 ~/.openclaw/agents/main/sessions/ 目录下有多少 session 文件，以及 sessions.json 有多大。如果有成千上万个旧的 cron session 文件在占空间，就把除了主 session 之外的所有 .jsonl 文件都删掉，然后重建 sessions.json，只保留磁盘上还存在的 session 引用。\n他执行完这条指令之后，OpenClaw 立刻顺畅了很多。\n这条提示词的核心作用，就是清掉那些和 cron 相关、但已经没有继续保留价值的旧 session 数据。\n而且这还不是个例。\n也有网友表示，用了这个方法后，sessions.json 从 43MB 降到了 9.7MB，缩小了 77%。\n还有人从 41MB 降到了 2MB。\n更夸张的是，有的人甚至从 142MB 降到了 18MB。\n考虑到这条提示词后面大概率还会反复用，我干脆把它封装成了一个 OpenClaw Session 清理 skill。\nGitHub 地址： https://github.com/chujianyun/skills/tree/main/skills/openclaw-session-cleaner\n如果你想用，直接让你的龙虾安装并执行就行。\n我自己之前也清出来过不少。\n现在再执行时，如果已经没什么可清理的，它也会直接告诉你无需处理。\n你也可以让你的龙虾每周的特定一天执行一次这个 skills 来做一次清理。\n如果你的对话很多，OpenClaw 也明显变慢了，可以先去看看 sessions 目录是不是已经堆积得太夸张。\n如果确实有大量旧的 cron session，这条提示词，或者这个 skill，基本都值得你试一次。\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点\n\n        修改于",
+  "images": [
+    "https://mmbiz.qpic.cn/mmbiz_png/d5FwhibzVibEH856lrn3CR2ic5ZrnicYKreDmjpnl8FsAZgw2PQ6wNVKSpkzkPcK2OSq7xuIQt0IY9yrMU1EcXIgVEHCiadlI6OnyCMROybxpl1U/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/d5FwhibzVibEEicSURicGyezzRvDJMuAIr0ib0RxQ8bNkvOUMO9MKYhehA3U7l0F2aBxMbDfn24j0ib1Ie83ScqH73XXjMSIDFE5QnNI0o4xWt2sY/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/d5FwhibzVibEEvMHlicWfD5SghSANWq7pIicuhbY7k86KMyqpA7tetiaOBDgaXviadkPpiacDibVHic6pkiaoUamPYmfrRu9ibcTaLrYad3KnzYROOHKzE/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/d5FwhibzVibEGsib3GrXNjxuLq1hfDyhIVExKGLaLMsOkHfWSn78KxT0SBxJtictGcquUUUz7CWJXuLMLrSFibNeEI1jvgCic9iaBLJWBha8jGhuzg/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/d5FwhibzVibEGNCkV4FLfhic3yyVeicibH5LXxrJcNLCw56icLAc1Qnnx9hMO3Il4sVLHWwYdpfcU8gPoePKkFHtzSLLkOr2A4XzKI5FSlaqw9iaia0/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/d5FwhibzVibEEibBHAoHuAFLg15UViaic7NM5KXRq7modL5DjblRADP4TugXKdc9bPC1r8JwFApdYkrKLnaZ0etXsRTa4qq6CedaT23DrQ5tGtuY/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/d5FwhibzVibEFibBZgs7xlBt4PRwSWM2ibU6xGqNZtXnQ04P7neOe0zdwsFmIgJLvdLYu4mGTib4JY4TgibmUhzw2LElGIJy78VtuyUsZzfKsVuBM/640?wx_fmt=png&from=appmsg"
+  ],
+  "contentLength": 1559,
+  "imageCount": 7,
+  "extractedAt": "2026-04-17T03:43:46.145Z"
+}

@@ -1,1 +1,0 @@
-export const DEFAULT_DAEMON_PORT = 45678;

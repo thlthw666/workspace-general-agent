@@ -65,53 +65,75 @@ def collect_dream_metrics(workspace: Path, days: int = 7) -> Dict:
     """收集 Dream 度量"""
     dream_log = workspace / 'memory' / 'dream-log.md'
     if not dream_log.exists():
-        return {'total_runs': 0, 'total_items': 0, 'promoted_items': 0, 'promotion_rate': 0.0}
-    
+        return {
+            'total_runs': 0,
+            'done_runs': 0,
+            'partial_runs': 0,
+            'total_items': 0,
+            'promoted_items': 0,
+            'promotion_rate': 0.0,
+        }
+
     total_runs = 0
+    done_runs = 0
+    partial_runs = 0
     total_items = 0
     promoted_items = 0
     cutoff = datetime.now() - timedelta(days=days)
-    
+
     try:
         content = dream_log.read_text(encoding='utf-8')
         lines = content.split('\n')
-        
+
         for line in lines:
-            # 匹配日期行：## 2026-04-10 或 ### 2026-04-10
-            if line.startswith('##') and len(line.split()) >= 2:
-                date_str = line.split()[1]
-                try:
-                    log_date = datetime.strptime(date_str, '%Y-%m-%d')
+            s = line.strip()
+            # 表格行：| 2026-04-14 | workspace-general-agent | done | loops=4 promotions=29 ... |
+            if s.startswith('| 20') and 'workspace-' in s:
+                cols = [c.strip() for c in s.strip('|').split('|')]
+                if len(cols) >= 4:
+                    date_str, _workspace, status, details = cols[:4]
+                    try:
+                        log_date = datetime.strptime(date_str, '%Y-%m-%d')
+                    except ValueError:
+                        continue
                     if log_date < cutoff:
                         continue
                     total_runs += 1
-                except ValueError:
+                    if status == 'done':
+                        done_runs += 1
+                    elif status == 'partial':
+                        partial_runs += 1
+
+                    m_loops = re.search(r'loops=(\d+)', details)
+                    if m_loops:
+                        total_items += int(m_loops.group(1))
+                    m_prom = re.search(r'promotions?=(\d+)', details)
+                    if m_prom:
+                        promoted_items += int(m_prom.group(1))
                     continue
-            
-            # 匹配处理条目：- 处理 X 条
-            if '处理' in line and '条' in line:
+
+            # 兼容旧格式：- 处理 X 条 / 升级 X 条
+            if '处理' in s and '条' in s:
                 try:
-                    num = int(line.split('处理')[1].split('条')[0].strip())
+                    num = int(s.split('处理')[1].split('条')[0].strip())
                     total_items += num
                 except (ValueError, IndexError):
                     pass
-            
-            # 匹配升级条目：- 升级 X 条 或 - 提升 X 条
-            if ('升级' in line or '提升' in line) and '条' in line:
+            if ('升级' in s or '提升' in s) and '条' in s:
                 try:
-                    if '升级' in line:
-                        num = int(line.split('升级')[1].split('条')[0].strip())
-                    else:
-                        num = int(line.split('提升')[1].split('条')[0].strip())
+                    token = '升级' if '升级' in s else '提升'
+                    num = int(s.split(token)[1].split('条')[0].strip())
                     promoted_items += num
                 except (ValueError, IndexError):
                     pass
     except Exception:
         pass
-    
+
     promotion_rate = (promoted_items / total_items * 100) if total_items > 0 else 0.0
     return {
         'total_runs': total_runs,
+        'done_runs': done_runs,
+        'partial_runs': partial_runs,
         'total_items': total_items,
         'promoted_items': promoted_items,
         'promotion_rate': round(promotion_rate, 2)
@@ -187,50 +209,78 @@ def collect_task_completion_metrics(workspace: Path, days: int = 7) -> Dict:
 
 
 def collect_evolution_metrics(workspace: Path, days: int = 30) -> Dict:
-    """收集进化速度度量"""
+    """收集进化速度度量 + 重复错误映射"""
     growth_log = workspace / 'memory-system' / 'Growth-Log.md'
     if not growth_log.exists():
-        return {'first_errors': 0, 'repeated_errors': 0, 'evolution_speed': 0.0}
-    
+        return {
+            'first_errors': 0,
+            'repeated_errors': 0,
+            'evolution_speed': 100.0,
+            'repeated_error_map': []
+        }
+
+    cutoff = datetime.now() - timedelta(days=days)
     first_errors = 0
     repeated_errors = 0
-    cutoff = datetime.now() - timedelta(days=days)
-    
+    repeated_error_map = []
+
     try:
         content = growth_log.read_text(encoding='utf-8')
-        lines = content.split('\n')
-        
-        for line in lines:
-            # 匹配日期：2026-04-10 或 ### 2026-04-10
-            if any(line.startswith(prefix) for prefix in ['###', '-', '##']):
-                # 提取日期
-                parts = line.split()
-                for part in parts:
-                    if len(part) == 10 and part.count('-') == 2:
-                        try:
-                            log_date = datetime.strptime(part, '%Y-%m-%d')
-                            if log_date < cutoff:
-                                continue
-                        except ValueError:
-                            continue
-            
-            # 匹配首次错误：根因、修复、结果
-            if '根因：' in line and '修复：' in line:
+        blocks = [b.strip() for b in re.split(r'\n(?=##\s+\d{4}-\d{2}-\d{2}|\n?-\s+\d{4}-\d{2}-\d{2})', content) if b.strip()]
+
+        for block in blocks:
+            lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+            text = '\n'.join(lines)
+
+            date_match = re.search(r'(\d{4}-\d{2}-\d{2})', lines[0]) if lines else None
+            if date_match:
+                try:
+                    log_date = datetime.strptime(date_match.group(1), '%Y-%m-%d')
+                    if log_date < cutoff:
+                        continue
+                except ValueError:
+                    pass
+
+            phenomenon = ''
+            root = ''
+            fix = ''
+            result = ''
+            repeated_no = None
+
+            for line in lines:
+                if '现象：' in line:
+                    phenomenon = line.split('现象：', 1)[1].strip()
+                elif '根因：' in line:
+                    root = line.split('根因：', 1)[1].strip()
+                elif '修复：' in line:
+                    fix = line.split('修复：', 1)[1].strip()
+                elif '结果：' in line:
+                    result = line.split('结果：', 1)[1].strip()
+                elif '是否重复：' in line and '是' in line:
+                    m = re.search(r'第(\d+)次', line)
+                    repeated_no = int(m.group(1)) if m else 2
+
+            if root and fix:
                 first_errors += 1
-            
-            # 匹配重复错误：同类错误、再次出现
-            if '同类错误' in line or '再次出现' in line or '重复' in line:
+            if repeated_no is not None:
                 repeated_errors += 1
+                repeated_error_map.append({
+                    'date': date_match.group(1) if date_match else '',
+                    'repeat_no': repeated_no,
+                    'phenomenon': phenomenon,
+                    'root_cause': root,
+                    'fix_action': fix,
+                    'result': result,
+                })
     except Exception:
         pass
-    
-    # 进化速度 = 1 - (重复错误数 / 首次错误数)
-    # 越接近 1 说明进化越快（重复错误越少）
-    evolution_speed = (1 - (repeated_errors / first_errors)) * 100 if first_errors > 0 else 100.0
+
+    evolution_speed = max(0.0, (1 - (repeated_errors / first_errors)) * 100) if first_errors > 0 else 100.0
     return {
         'first_errors': first_errors,
         'repeated_errors': repeated_errors,
-        'evolution_speed': round(evolution_speed, 2)
+        'evolution_speed': round(evolution_speed, 2),
+        'repeated_error_map': repeated_error_map,
     }
 
 

@@ -1,42 +1,54 @@
 # Memory Abstract Index
-updated_at: 2026-04-08 23:05:30 +0800
-total: 35 | daily: 31 | auxiliary: 4 | P0: 7 | P1: 12 | P2: 16
+updated_at: 2026-05-08 03:00:50 +0800
+total: 49 | P0: 17 | P1: 14 | P2: 18
 
-## Daily Entries
-- `2026-03-09.md` | P2 | 2026-03-09 | 2026-03-09 Daily Memory
-- `2026-03-10.md` | P2 | 2026-03-10 | 2026-03-10 Daily Memory
-- `2026-03-11.md` | P2 | 2026-03-11 | 2026-03-11 Daily Memory
-- `2026-03-12.md` | P2 | 2026-03-12 | 2026-03-12
-- `2026-03-13.md` | P2 | 2026-03-13 | 每日记忆进化自动化执行摘要 (2026-03-13)
-- `2026-03-14.md` | P2 | 2026-03-14 | Skill Graph 每日体检报告 (2026-03-14)
-- `2026-03-15.md` | P2 | 2026-03-15 | 2026-03-15 Skill Graph 每日体检报告
-- `2026-03-16.md` | P2 | 2026-03-16 | Skill Graph 体检报告 - 2026-03-16
-- `2026-03-17.md` | P2 | 2026-03-17 | 2026-03-17 体检报告
-- `2026-03-18.md` | P2 | 2026-03-18 | Skill Graph Daily Audit - 2026-03-18
-- `2026-03-19.md` | P2 | 2026-03-19 | 技能图谱体检报告 - 2026-03-19
-- `2026-03-20.md` | P2 | 2026-03-20 | 17:42 Pre-compaction Memory Flush
-- `2026-03-21.md` | P2 | 2026-03-21 | 2026-03-21 Skill Graph 体检报告
-- `2026-03-22.md` | P2 | 2026-03-22 | 2026-03-22 Skill Graph 体检报告
-- `2026-03-23.md` | P2 | 2026-03-23 | Skill Graph 每日体检报告 (2026-03-23)
-- `2026-03-24.md` | P2 | 2026-03-24 | Skill Graph 每日体检报告 (2026-03-24)
-- `2026-03-25.md` | P1 | 2026-03-25 | Skill Graph Daily Audit - 2026-03-25
-- `2026-03-26.md` | P1 | 2026-03-26 | 2026-03-26 记录
-- `2026-03-27.md` | P1 | 2026-03-27 | 每日体检报告 (2026-03-27)
-- `2026-03-28.md` | P1 | 2026-03-28 | Skill Graph 每日体检报告 - 2026-03-28
-- `2026-03-29.md` | P1 | 2026-03-29 | Skill Graph 体检报告 - 2026-03-29
-- `2026-03-30.md` | P1 | 2026-03-30 | Skill Graph 体检报告 - 2026-03-30
-- `2026-03-31.md` | P1 | 2026-03-31 | Skill Graph 体检报告 - 2026-03-31
-- `2026-04-01.md` | P1 | 2026-04-01 | 2026-04-01 紧急上下文刷盘 (Context 95%)
-- `2026-04-02.md` | P1 | 2026-04-02 | Skill Graph Audit Report - 2026-04-02
-- `2026-04-03.md` | P1 | 2026-04-03 | Skill Graph 体检报告 - 2026-04-03
-- `2026-04-04.md` | P1 | 2026-04-04 | 2026-04-04 技能体检报告
-- `2026-04-05.md` | P1 | 2026-04-05 | Skill Graph Audit Report - 2026-04-05
-- `2026-04-06.md` | P0 | 2026-04-06 | Daily Memory Lifecycle Maintenance (2026-04-06 01:26:34 CST)
-- `2026-04-07.md` | P0 | 2026-04-07 | Skill Graph 每日体检报告 (2026-04-07)
-- `2026-04-08.md` | P0 | 2026-04-08 | Skill Graph 每日体检报告 (2026-04-08)
-
-## Auxiliary Entries
-- `dream-log.md` | P0 | 2026-04-08 | Dream Log
-- `flush-history.md` | P0 | 2026-04-07 | 2026-04-01 06:18 | Context 84% -> Flush | Reason: Proactive flush per HEARTBEAT.md (>70% threshold). Status: SESSION-STA
-- `shared-memory-pointer.md` | P0 | 2026-04-08 | Shared Memory Pointer
-- `working-buffer.md` | P0 | 2026-04-07 | Working Buffer - 2026-03-25 flush @ 00:35
+## Entries
+- `2026-04-08.md` | P2 | 2026-04-08 | Skill Graph 每日体检报告 (2026-04-08)
+- `2026-04-09.md` | P2 | 2026-04-09 | 2026-04-09 Skill Graph Audit Summary
+- `2026-04-10.md` | P2 | 2026-04-10 | 2026-04-10 工作记录
+- `2026-04-11.md` | P2 | 2026-04-11 | 2026-04-11 Daily Memory
+- `2026-04-12.md` | P2 | 2026-04-12 | Skill Graph 体检报告 - 2026-04-12
+- `2026-04-13.md` | P2 | 2026-04-13 | [memory-lifecycle-daily-cleanup 2026-04-13 01:26:34 CST]
+- `2026-04-14.md` | P2 | 2026-04-14 | Skill Graph 每日体检报告 - 2026-04-14
+- `2026-04-15.md` | P2 | 2026-04-15 | 每日分层记忆维护 (01:25)
+- `2026-04-16.md` | P2 | 2026-04-16 | Skill Graph 每日体检报告
+- `2026-04-16.optimized.md` | P2 | 2026-04-16 | Skill Graph 每日体检报告
+- `2026-04-17.md` | P2 | 2026-04-17 | Skill Graph 每日体检报告
+- `2026-04-18.md` | P2 | 2026-04-18 | Skill Graph 每日体检报告
+- `2026-04-19.md` | P2 | 2026-04-19 | Light Sleep
+- `2026-04-19.optimized.md` | P2 | 2026-04-19 | Light Sleep
+- `2026-04-20.md` | P2 | 2026-04-20 | Memory lifecycle maintenance (2026-04-20 01:28:00 CST)
+- `2026-04-21.md` | P2 | 2026-04-21 | Light Sleep
+- `2026-04-22.md` | P2 | 2026-04-22 | Light Sleep
+- `2026-04-23.md` | P2 | 2026-04-23 | Light Sleep
+- `2026-04-24.md` | P1 | 2026-04-24 | Light Sleep
+- `2026-04-26.md` | P1 | 2026-04-26 | [cron:v2] memory-evolution-autopilot (2026-04-27 22:27:05 CST)
+- `2026-04-27.md` | P1 | 2026-04-27 | 2026-04-27 Durable Updates
+- `2026-04-28.md` | P1 | 2026-04-28 | 01:25 记忆生命周期维护
+- `2026-04-29.md` | P1 | 2026-04-29 | 03:00 Skill Graph 每日体检
+- `2026-04-30.md` | P1 | 2026-04-30 | Skill Graph Daily Audit - 2026-04-30
+- `2026-04-30.optimized.md` | P1 | 2026-04-30 | Skill Graph Daily Audit - [DATE]
+- `2026-05-01.md` | P1 | 2026-05-01 | 2026-05-01 记忆
+- `2026-05-02.md` | P1 | 2026-05-02 | Session: 2026-05-02 11:28:37 GMT+8
+- `2026-05-03.md` | P1 | 2026-05-03 | 2026-05-03 记忆日志
+- `2026-05-04.md` | P1 | 2026-05-04 | Session: 2026-05-04 17:17:13 GMT+8
+- `2026-05-05.md` | P1 | 2026-05-05 | SEM Daily Writeback
+- `2026-05-05.optimized.md` | P1 | 2026-05-05 | SEM Daily Writeback
+- `2026-05-06.md` | P0 | 2026-05-06 | SEM Daily Writeback
+- `2026-05-07.md` | P0 | 2026-05-07 | Session: 2026-05-07 16:31:51 GMT+8
+- `dream-log.md` | P0 | 2026-05-06 | Dream Log
+- `error-patterns.md` | P0 | 2026-05-08 | 错误模式库 - 失败驱动学习
+- `fallback-template.md` | P0 | 2026-05-07 | 兜底策略模板
+- `flush-history.md` | P0 | 2026-05-07 | Flush History
+- `meta-reflection-trigger.md` | P0 | 2026-05-07 | 元反思触发检查表
+- `pending-delivery-2026-05-01-2120.md` | P1 | 2026-05-01 | 待投递：每日夜间汇总报告（2026-05-01）
+- `shared-memory-pointer.md` | P0 | 2026-05-08 | Shared Memory Pointer
+- `skill-evolution-log.md` | P0 | 2026-05-08 | [2026-05-01 07:22] dogfood
+- `skill-health-check.md` | P0 | 2026-05-08 | 技能健康自查报告
+- `skill-improvement-audit.md` | P0 | 2026-05-08 | 技能改进审计报告
+- `skill-improvement-final-report.md` | P0 | 2026-05-08 | 技能改进最终报告
+- `skill-improvement-summary.md` | P0 | 2026-05-08 | 技能改进总结报告
+- `startup-context.md` | P0 | 2026-05-06 | startup-context.md
+- `tool-call-quality.md` | P0 | 2026-05-08 | 工具调用质量监控报告
+- `watchdog-template.md` | P0 | 2026-05-07 | 看门狗配置模板
+- `working-buffer.md` | P0 | 2026-05-06 | Working Buffer - 2026-03-25 flush @ 00:35

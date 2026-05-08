@@ -10,13 +10,10 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 KEY_JOBS = [
-    {'id': 'ee4a7438-354a-4a56-aeae-82590a7e93ce', 'label': 'trend-heartbeat-hourly'},
-    {'id': '7a4c9a00-c197-43ee-afb4-3cfc4bb5d821', 'label': 'Skill Hub 自动巡检'},
-    {'id': 'ff2f35c5-6e98-4742-b081-1e733e76c41c', 'label': 'skill-graph-daily-audit（异常推送）-v3'},
-    {'id': 'd5ed7c9c-b52d-4d80-8aef-431fa33fb531', 'label': 'memory-lifecycle-daily-cleanup'},
-    {'id': 'fc7235c9-bb8e-4341-a7d4-399013127859', 'label': 'SEM-每日高价值经验写回（静默）-v3'},
-    {'id': '448a13a3-03ee-4d5f-8eeb-652790a4892d', 'label': 'memory-evolution-autopilot（静默）-v3'},
+    {'id': 'a5833074-40f4-4524-84ba-111894f6df5e', 'label': 'general-agent-daily-maintenance-combined'},
     {'id': '791d8091-18ee-4e33-a652-999734b736b7', 'label': '每日夜间汇总报告（21:20）-v4'},
+    {'id': '093b9b0c-2ed9-407b-9b63-6b1c44de269f', 'label': 'SEM-每周深度对齐与缝合'},
+    {'id': 'c6d81efd-91cd-4c1c-ac5f-eead107b2917', 'label': 'agents-drift-audit-weekly'},
 ]
 
 FIXED_RHYTHM = [

@@ -1,5 +1,5 @@
 {
-  "last_healed_at": "2026-03-20T18:00:00+08:00",
-  "last_healed_backup": "/root/.openclaw/agents/general-agent/sessions/sessions.json.watchdog.bak.20260320-180000",
-  "last_healed_msg": "om_x100b54e52766d8b4c34a81846ef0352"
+  "last_healed_at": "2026-05-07T18:00:00+08:00",
+  "last_healed_backup": "/root/.openclaw/agents/general-agent/sessions/sessions.json.watchdog.bak.20260507-180000",
+  "last_healed_msg": "om_x100b50f1b2b09cbcc297b64df1a2493"
 }

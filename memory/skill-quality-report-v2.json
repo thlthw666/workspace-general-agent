@@ -1,0 +1,1972 @@
+{
+  "total_skills": 93,
+  "average_score": 80.2,
+  "grade_distribution": {
+    "B": 36,
+    "A": 41,
+    "C": 13,
+    "D": 3
+  },
+  "results": [
+    {
+      "name": "tongdaxin-indicator-writing",
+      "score": 57.0,
+      "grade": "D",
+      "static": {
+        "score": 60,
+        "issues": [
+          "缺少 description 字段",
+          "文件过长 (887 行，建议 <500 行)",
+          "缺少必需字段: name",
+          "缺少必需字段: description"
+        ],
+        "line_count": 887,
+        "desc_length": 0
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 42.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "claude-token-optimizer",
+      "score": 64.0,
+      "grade": "D",
+      "static": {
+        "score": 70,
+        "issues": [
+          "缺少 description 字段",
+          "缺少必需字段: name",
+          "缺少必需字段: description"
+        ],
+        "line_count": 200,
+        "desc_length": 0
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 49.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "browser-use-agent",
+      "score": 64.0,
+      "grade": "D",
+      "static": {
+        "score": 70,
+        "issues": [
+          "缺少 description 字段",
+          "缺少必需字段: name",
+          "缺少必需字段: description"
+        ],
+        "line_count": 76,
+        "desc_length": 0
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 49.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "mcporter",
+      "score": 71.0,
+      "grade": "C",
+      "static": {
+        "score": 80,
+        "issues": [
+          "Description 缺少触发场景说明",
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 83,
+        "desc_length": 166
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 56.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "openclaw-mem",
+      "score": 71.0,
+      "grade": "C",
+      "static": {
+        "score": 80,
+        "issues": [
+          "Description 缺少触发场景说明",
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 58,
+        "desc_length": 105
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 56.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "proactive-agent",
+      "score": 71.0,
+      "grade": "C",
+      "static": {
+        "score": 80,
+        "issues": [
+          "Description 缺少触发场景说明",
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 92,
+        "desc_length": 224
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 56.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-writes",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 65,
+        "desc_length": 72
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ima-skill",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 58,
+        "desc_length": 74
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "signal-backtester",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 64,
+        "desc_length": 83
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "market-regime-review",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 62,
+        "desc_length": 95
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "nuwa-skill",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 66,
+        "desc_length": 96
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "report-and-push",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 49,
+        "desc_length": 75
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "watchlist-importer",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 60,
+        "desc_length": 87
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "strategy-ask-stock",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 49,
+        "desc_length": 94
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "multi-agent-memory-guard-deployment",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少明确的输出格式说明"
+        ],
+        "line_count": 474,
+        "desc_length": 300
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "agent-autonomy-kit",
+      "score": 74.5,
+      "grade": "C",
+      "static": {
+        "score": 85,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 66,
+        "desc_length": 88
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 59.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "agent-evolution-ledger",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 59,
+        "desc_length": 170
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "awesome-openclaw-skills",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 206,
+        "desc_length": 189
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "wang-yangming-perspective",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 223,
+        "desc_length": 171
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "dogfood",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 199,
+        "desc_length": 118
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "daily-stock-analysis-adapter",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 71,
+        "desc_length": 145
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "orchestration-frontdoor",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 100,
+        "desc_length": 282
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "miniqmt-skill",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 93,
+        "desc_length": 168
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "financial-report-reading",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 52,
+        "desc_length": 121
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "stock-single-analyzer",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 81,
+        "desc_length": 122
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "stock-analysis-orchestrator",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 51,
+        "desc_length": 101
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "deep-research",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 221,
+        "desc_length": 112
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "agent-browser-clawdbot",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 54,
+        "desc_length": 123
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "openclaw-admin",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 87,
+        "desc_length": 102
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "knowbster",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 55,
+        "desc_length": 107
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-relationship",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 53,
+        "desc_length": 374
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "brain-maintenance",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 158,
+        "desc_length": 106
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "tdx-main-formula-generator",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 151,
+        "desc_length": 173
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "memos-memory-guide",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 273,
+        "desc_length": 634
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-paper",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 59,
+        "desc_length": 316
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-invest",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 161,
+        "desc_length": 345
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "cognitive-model-analyzer",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 405,
+        "desc_length": 108
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "skill-manager",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 90,
+        "desc_length": 173
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "dinox-adapter",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 96,
+        "desc_length": 1747
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "skill-wiki-evolver",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "Description 缺少触发场景说明"
+        ],
+        "line_count": 283,
+        "desc_length": 161
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "trading-agents-cn",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 70,
+        "desc_length": 122
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "official-document-writing",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 62,
+        "desc_length": 140
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "skill-governor",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 113,
+        "desc_length": 129
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "crawler-search",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 78,
+        "desc_length": 190
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-rank",
+      "score": 78.0,
+      "grade": "B",
+      "static": {
+        "score": 90,
+        "issues": [
+          "缺少示例代码或用法说明"
+        ],
+        "line_count": 83,
+        "desc_length": 185
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 63.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "wechat-reader",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 226,
+        "desc_length": 81
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "bdpan-storage",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 219,
+        "desc_length": 94
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "weather",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 92,
+        "desc_length": 94
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "task-ledger-update",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 104,
+        "desc_length": 94
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "memory-optimizer",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 59,
+        "desc_length": 97
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "clawops",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 83,
+        "desc_length": 83
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "superpowers",
+      "score": 81.5,
+      "grade": "B",
+      "static": {
+        "score": 95,
+        "issues": [],
+        "line_count": 135,
+        "desc_length": 95
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 66.5,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-plain",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 139,
+        "desc_length": 193
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "qveris",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 121,
+        "desc_length": 229
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-roundtable",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 157,
+        "desc_length": 277
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 171,
+        "desc_length": 335
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-skill-map",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 102,
+        "desc_length": 297
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "multi-agent-memory-guard-deployment-with-circuit-breaker",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 437,
+        "desc_length": 199
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "moonkite-maliang",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 56,
+        "desc_length": 252
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "trend-agveyor",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 69,
+        "desc_length": 121
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "baoyu-image-gen",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 70,
+        "desc_length": 403
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "llm-wiki-full",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 313,
+        "desc_length": 335
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "skill-evolution-manager",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 142,
+        "desc_length": 158
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-travel",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 235,
+        "desc_length": 440
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "skill-seeker",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 58,
+        "desc_length": 130
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "vercel-react-native-skills",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 152,
+        "desc_length": 301
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "catalog-hot-swap",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 98,
+        "desc_length": 102
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "stock-analysis-skill",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 198,
+        "desc_length": 131
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "humanizer-zh",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 68,
+        "desc_length": 161
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-x-download",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 115,
+        "desc_length": 242
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "skill-graph-auditor",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 96,
+        "desc_length": 140
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "web-design-guidelines",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 73,
+        "desc_length": 188
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-card",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 141,
+        "desc_length": 477
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "dinox-cli",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 165,
+        "desc_length": 3028
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "trend-aggregator",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 202,
+        "desc_length": 141
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-word-flow",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 98,
+        "desc_length": 319
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "stock-data-analyzer",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 66,
+        "desc_length": 125
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "orchestration-frontdoor-shared",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 144,
+        "desc_length": 334
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-paper-flow",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 98,
+        "desc_length": 362
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "llm-wiki",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 180,
+        "desc_length": 3479
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-word",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 96,
+        "desc_length": 171
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "official-document-skill-evolution",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 371,
+        "desc_length": 156
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "planning-with-files",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 261,
+        "desc_length": 269
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "neat-freak",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 192,
+        "desc_length": 738
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-learn",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 115,
+        "desc_length": 438
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "stock-analysis",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 81,
+        "desc_length": 210
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "bdpan-video-summary",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 152,
+        "desc_length": 417
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "github-to-skills",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 92,
+        "desc_length": 370
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 119,
+        "desc_length": 316
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "ljg-paper-river",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 191,
+        "desc_length": 401
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "tavily-search",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 87,
+        "desc_length": 121
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "bilibili-cli",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 194,
+        "desc_length": 131
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    },
+    {
+      "name": "article-card-to-bitable",
+      "score": 85.0,
+      "grade": "A",
+      "static": {
+        "score": 100,
+        "issues": [],
+        "line_count": 224,
+        "desc_length": 241
+      },
+      "dynamic": {
+        "score": 50,
+        "reason": "缺少评估用例（evals/*.yaml）",
+        "cases_count": 0
+      },
+      "breakdown": {
+        "static_score": 70.0,
+        "dynamic_score": 15.0
+      }
+    }
+  ]
+}

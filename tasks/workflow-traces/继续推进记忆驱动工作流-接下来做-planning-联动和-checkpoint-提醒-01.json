@@ -1,0 +1,70 @@
+{
+  "task": "继续推进记忆驱动工作流，接下来做 planning 联动和 checkpoint 提醒",
+  "goal": "让 task_plan/progress/trace 真联动，并能自动提示 checkpoint",
+  "success_criteria": [
+    "trace 可 sync-plan",
+    "有 checkpoint hint"
+  ],
+  "failure_conditions": [
+    "提醒和联动都没产出"
+  ],
+  "estimated_tool_calls": 9,
+  "duration_min": 20,
+  "task_type": "long",
+  "interaction_scope": "internal",
+  "risk_level": "normal",
+  "task_state": "continuation",
+  "intake": {
+    "task": "继续推进记忆驱动工作流，接下来做 planning 联动和 checkpoint 提醒",
+    "task_type": "long",
+    "interaction_scope": "internal",
+    "risk_level": "normal",
+    "task_state": "continuation",
+    "needs_recall": true,
+    "needs_checkpoint": true,
+    "checkpoint_cadence": "each stage / every 3-5 tool calls / on failure or fork",
+    "suggested_writeback": [
+      "daily",
+      "procedural"
+    ],
+    "recommend_deputy": true,
+    "recommend_verify": true
+  },
+  "recall": {
+    "KNOWN": [
+      "已有 starter 与 trace 基础"
+    ],
+    "RULES": [
+      "长任务必须持续累积 trace"
+    ],
+    "ENTITIES": [
+      "task_plan.md",
+      "progress.md"
+    ],
+    "GAPS": [
+      "补 sync-plan 与 checkpoint-hint"
+    ]
+  },
+  "checkpoints": [
+    {
+      "DEC": "新增 sync-plan 与 checkpoint-hint 功能",
+      "FACT": "trace 可回写 planning 文件",
+      "RISK": "尚未接入全局执行器",
+      "NEXT": "做 validator 与 planning 联动验收",
+      "tool_calls_at_checkpoint": 4
+    }
+  ],
+  "verify": {},
+  "writeback_layers": [],
+  "metrics": {
+    "tool_calls": 4,
+    "retry_count": 0,
+    "fallback_count": 0
+  },
+  "executed_nodes": [
+    "intake",
+    "plan",
+    "recall",
+    "checkpoint"
+  ]
+}

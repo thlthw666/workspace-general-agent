@@ -1,0 +1,49 @@
+# Session: 2026-04-01 03:48:40 UTC
+
+- **Session Key**: agent:general-agent:main
+- **Session ID**: e09ac5fb-5752-443b-8dbc-44e16d1d9ca1
+- **Source**: feishu
+
+## Conversation Summary
+
+assistant: [[reply_to_current]]《支部读书分享书单（4月份学习计划）》草案已经整理好了。
+
+我建议正式报送，先用**精简 5 本版**，最稳妥：
+
+1. **《习近平著作选读（第一卷）》**  
+2. **《习近平的七年知青岁月》**  
+3. **《中国共产党简史》**  
+4. **《中国式现代化面对面》**  
+5. **《之江新语》**
+
+这版的优点是：
+- 政治性稳
+- 可读性够
+- 适合支部讨论和轮流分享
+- 不会显得太重，也不至于太散
+
+我这边同时也整理了：
+- **10 本完整候选书单**
+- 每本的**一句推荐理由**
+- 每本为什么**适合支部学习**
+
+如果你要，我下一步可以直接继续做三种版本里的任意一种：
+1. **正式提交版**（更像报给支部书记/组织委员的口径）
+2. **一页简版**（适合直接发群或贴计划表）
+3. **飞书文档版**（我直接帮你排版好）
+user: Read HEARTBEAT.md if it exists (workspace context). Follow it strictly. Do not infer or repeat old tasks from prior chats. If nothing needs attention, reply HEARTBEAT_OK.
+When reading HEARTBEAT.md, use workspace file /root/.openclaw/workspace-general-agent/HEARTBEAT.md (exact case). Do not read docs/heartbeat.md.
+Current time: Wednesday, April 1st, 2026 — 11:29 AM (Asia/Shanghai) / 2026-04-01 03:29 UTC
+assistant: [[reply_to_current]]注意两件事：
+
+1. **trend-heartbeat-hourly 仍在报错**
+   - 当前状态：`error`
+   - 连续错误：2 次
+   - 最新错误：`502 Upstream service temporarily unavailable`
+
+2. **磁盘占用已到 85%**
+   - 已进危险区，需要尽快清理或排查大文件增长
+
+其余轻量巡检正常：
+- trigger 主链路最近一次 11:30 正常，`watchdog=healthy`
+- 当前上下文占用 56%，不用 flush

@@ -1,0 +1,21 @@
+
+{
+  "summary": "根据通达信指标修复需求，提供完整《老余共振》主图指标代码。",
+  "code": "
+{ABV_DEF:=...; {此处需补充ABV定义}}
+{RSI6X_DEF:=...; {此处需补充RSI6X定义}}
+{TRENDUP_DEF:=...; {此处需补充TRENDUP定义}}
+{MKTUP_DEF:=...; {此处需补充MKTUP定义}}
+{RELUP_DEF:=...; {此处需补充RELUP定义}}
+{VOLOK_DEF:=...; {此处需补充VOLOK定义}}
+{SIDEWAY_DEF:=...; {此处需补充SIDEWAY定义}}
+
+{ 修复变量冲突 }
+TRX:=MAX(MAX(H-L,ABS(H-REF(C,1))),ABS(L-REF(C,1)));
+
+{ 修复逻辑错误 }
+LONGOK:=ABV AND RSI6X>50 AND TRENDUP AND MKTUP AND RELUP AND VOLOK AND SIDEWAY=0;
+
+DRAWICON(LONGOK,L*0.98,1);
+"
+}

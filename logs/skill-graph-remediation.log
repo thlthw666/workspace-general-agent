@@ -21,3 +21,88 @@ skill-graph ticket sync done | report=audit-2026-03-17_030706.json | offenders=4
 skill-graph ticket sync done | report=audit-2026-03-18_030015.json | offenders=5 | open=5 | critical_open=0
 skill-graph ticket sync done | report=audit-2026-03-19_030109.json | offenders=5 | open=5 | critical_open=0
 skill-graph ticket sync done | report=audit-2026-03-20_030014.json | offenders=5 | open=5 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-21_030014.json | offenders=6 | open=6 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-22_030003.json | offenders=6 | open=6 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-23_030015.json | offenders=6 | open=6 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-24_030004.json | offenders=7 | open=7 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-25_030003.json | offenders=10 | open=10 | critical_open=2
+skill-graph ticket sync done | report=audit-2026-03-26_030015.json | offenders=8 | open=8 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-27_030003.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-28_030300.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-29_030023.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-30_030004.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-03-31_030013.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-01_030019.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-02_030017.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-03_030020.json | offenders=9 | open=9 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-04_030019.json | offenders=10 | open=10 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-05_030719.json | offenders=18 | open=18 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-05_030719.json | offenders=18 | open=18 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-07_030756.json | offenders=20 | open=20 | critical_open=2
+skill-graph ticket sync done | report=audit-2026-04-08_030007.json | offenders=20 | open=20 | critical_open=2
+skill-graph ticket sync done | report=audit-2026-04-09_030045.json | offenders=10 | open=10 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-10_030019.json | offenders=10 | open=10 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-11_030348.json | offenders=2 | open=2 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-12_030011.json | offenders=3 | open=3 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-13_030050.json | offenders=3 | open=3 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-14_030020.json | offenders=3 | open=3 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-15_030107.json | offenders=1 | open=1 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-16_030027.json | offenders=1 | open=1 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-17_030034.json | offenders=0 | open=0 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-18_030026.json | offenders=0 | open=0 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-18_030026.json | offenders=0 | open=0 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-20_030313.json | offenders=1 | open=1 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-20_030313.json | offenders=1 | open=1 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-20_030313.json | offenders=1 | open=1 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-20_030313.json | offenders=1 | open=1 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-04-20_030313.json | offenders=1 | open=1 | critical_open=0
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 345, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 301, in main
+    report_path, report_ts = latest_audit_report(paths.reports_dir)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 83, in latest_audit_report
+    raise FileNotFoundError(f"未找到审计报告: {pattern}")
+FileNotFoundError: 未找到审计报告: /root/.openclaw/skills/skill-graph-auditor/reports/audit-*.json
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 345, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 301, in main
+    report_path, report_ts = latest_audit_report(paths.reports_dir)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 83, in latest_audit_report
+    raise FileNotFoundError(f"未找到审计报告: {pattern}")
+FileNotFoundError: 未找到审计报告: /root/.openclaw/skills/skill-graph-auditor/reports/audit-*.json
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 345, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 301, in main
+    report_path, report_ts = latest_audit_report(paths.reports_dir)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 83, in latest_audit_report
+    raise FileNotFoundError(f"未找到审计报告: {pattern}")
+FileNotFoundError: 未找到审计报告: /root/.openclaw/skills/skill-graph-auditor/reports/audit-*.json
+Traceback (most recent call last):
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 345, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 301, in main
+    report_path, report_ts = latest_audit_report(paths.reports_dir)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.openclaw/workspace-general-agent/scripts/skill_graph_auto_ticket.py", line 83, in latest_audit_report
+    raise FileNotFoundError(f"未找到审计报告: {pattern}")
+FileNotFoundError: 未找到审计报告: /root/.openclaw/skills/skill-graph-auditor/reports/audit-*.json
+skill-graph ticket sync done | report=audit-2026-04-29_030019.json | offenders=26 | open=26 | critical_open=6
+skill-graph ticket sync done | report=audit-2026-04-29_164702.json | offenders=27 | open=27 | critical_open=0
+skill-graph ticket sync done | report=audit-2026-05-01_030031.json | offenders=31 | open=31 | critical_open=1
+skill-graph ticket sync done | report=audit-2026-05-02_030031.json | offenders=31 | open=31 | critical_open=1
+skill-graph ticket sync done | report=audit-2026-05-03_030032.json | offenders=32 | open=32 | critical_open=1
+skill-graph ticket sync done | report=audit-2026-05-04_030037.json | offenders=38 | open=38 | critical_open=3
+skill-graph ticket sync done | report=audit-2026-05-05_030107.json | offenders=44 | open=44 | critical_open=4
+skill-graph ticket sync done | report=audit-2026-05-06_030034.json | offenders=45 | open=45 | critical_open=4
+skill-graph ticket sync done | report=audit-2026-05-07_030046.json | offenders=49 | open=49 | critical_open=7
+skill-graph ticket sync done | report=audit-2026-05-08_030041.json | offenders=38 | open=38 | critical_open=8

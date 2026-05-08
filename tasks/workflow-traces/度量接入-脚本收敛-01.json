@@ -1,0 +1,73 @@
+{
+  "task": "度量接入+脚本收敛",
+  "goal": "metrics_collector接入夜间汇总+收敛workflow/trace重叠脚本",
+  "success_criteria": [
+    "夜间汇总包含度量板块",
+    "workflow_trace相关脚本职责清晰无重叠"
+  ],
+  "failure_conditions": [],
+  "estimated_tool_calls": 15,
+  "duration_min": 20,
+  "task_type": "long",
+  "interaction_scope": "internal",
+  "risk_level": "normal",
+  "task_state": "new",
+  "intake": {
+    "task": "度量接入+脚本收敛",
+    "task_type": "long",
+    "interaction_scope": "internal",
+    "risk_level": "normal",
+    "task_state": "new",
+    "needs_recall": false,
+    "needs_checkpoint": true,
+    "checkpoint_cadence": "each stage / every 3-5 tool calls / on failure or fork",
+    "suggested_writeback": [
+      "daily"
+    ],
+    "recommend_deputy": true,
+    "recommend_verify": true
+  },
+  "recall": null,
+  "checkpoints": [
+    {
+      "DEC": "夜间汇总是prompt驱动的cron任务，需修改task内容加入度量调用",
+      "FACT": "当前夜间汇总包含6个板块：任务执行概览、新学习、错误与修复、经验写回、可固化技能、明日改进",
+      "RISK": "修改cron task可能影响现有汇总结构",
+      "NEXT": "修改791d8091任务，增加度量板块",
+      "tool_calls_at_checkpoint": 0
+    },
+    {
+      "DEC": "workflow_trace系列是分层架构不是重叠，无需收敛",
+      "FACT": "CLI/编排/存储/校验四层职责清晰，monthly_simplification误判为重叠",
+      "RISK": "memory系列可能也是合理分层",
+      "NEXT": "检查memory系列4个脚本职责",
+      "tool_calls_at_checkpoint": 0
+    },
+    {
+      "DEC": "memory系列也是合理分工，monthly_simplification的'重叠检测'是误报",
+      "FACT": "memory_evolution(跨workspace演化)、lifecycle(生命周期维护)、mece_normalize(碎片合并)、workflow_hook(半自动钩子)职责不重叠",
+      "RISK": "简化检测器当前只按文件名关键词分组，容易误判合理分层为重叠",
+      "NEXT": "优化monthly_simplification.py的重叠检测逻辑",
+      "tool_calls_at_checkpoint": 0
+    }
+  ],
+  "verify": {
+    "evidence_type": "file",
+    "evidence": "夜间汇总已增加度量板块(cron 791d8091)；workflow_trace系列和memory系列均为合理分层，无需收敛；已记录到memory/2026-04-10.md"
+  },
+  "writeback_layers": [
+    "daily"
+  ],
+  "metrics": {
+    "tool_calls": 0,
+    "retry_count": 0,
+    "fallback_count": 0
+  },
+  "executed_nodes": [
+    "intake",
+    "plan",
+    "checkpoint",
+    "verify",
+    "writeback"
+  ]
+}

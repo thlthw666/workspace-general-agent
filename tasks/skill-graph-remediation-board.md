@@ -1,33 +1,167 @@
 # Skill Graph 自动整改工单看板
 
-- 最新审计报告: `/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-03-20_030014.json`
-- 审计时间: `2026-03-20T03:00:14+08:00`
-- 同步结果: 新增 0 / 更新 5 / 重开 0 / 自动关闭 0
+- 最新审计报告: `/root/.openclaw/skills/skill-graph-auditor/reports/audit-2026-05-08_030041.json`
+- 审计时间: `2026-05-08T03:00:41+08:00`
+- 同步结果: 新增 1 / 更新 37 / 重开 0 / 自动关闭 12
 
 ## 待处理工单
-- [P2] SGR-agent-browser-clawdbot | `agent-browser-clawdbot` | warning | status=reopened | 出现20次
-  - 问题: SKILL.md 行数 206 超过警告阈值 200；大文件但没有 references/ 目录
+- [P1] SGR-cognitive-model-analyzer | `cognitive-model-analyzer` | critical | status=open | 出现10次
+  - 问题: SKILL.md 行数 406 超过阈值 400；SKILL.md 体积 12405B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-dinox-llm-wiki | `dinox-llm-wiki` | critical | status=open | 出现2次
+  - 问题: SKILL.md 行数 426 超过阈值 400；SKILL.md 体积 9140B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-feishu-bitable-stock-price-automation | `feishu-bitable-stock-price-automation` | critical | status=open | 出现2次
+  - 问题: SKILL.md 行数 401 超过阈值 400；SKILL.md 体积 15266B 超过警告阈值 8192B；2 个碎片文件缺少 YAML frontmatter；2 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-import-stock-trading-data-to-feishu-bitable | `import-stock-trading-data-to-feishu-bitable` | critical | status=open | 出现2次
+  - 问题: SKILL.md 行数 641 超过阈值 400；SKILL.md 体积 21841B 超过阈值 16384B；2 个碎片文件缺少 YAML frontmatter；2 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-investment-book-wiki | `investment-book-wiki` | critical | status=open | 出现1次
+  - 问题: SKILL.md 行数 595 超过阈值 400；SKILL.md 体积 13622B 超过警告阈值 8192B；缺少 YAML description 字段；大文件但没有 references/ 目录
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-multi-agent-memory-guard-deployment | `multi-agent-memory-guard-deployment` | critical | status=open | 出现5次
+  - 问题: SKILL.md 行数 477 超过阈值 400；SKILL.md 体积 14351B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-multi-agent-memory-guard-deployment-with-circuit-breaker | `multi-agent-memory-guard-deployment-with-circuit-breaker` | critical | status=open | 出现5次
+  - 问题: SKILL.md 行数 438 超过阈值 400；SKILL.md 体积 13375B 超过警告阈值 8192B；2 个碎片文件缺少 YAML frontmatter；2 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P1] SGR-tongdaxin-indicator-writing | `tongdaxin-indicator-writing` | critical | status=open | 出现8次
+  - 问题: SKILL.md 行数 1214 超过阈值 400；SKILL.md 体积 35007B 超过阈值 16384B；缺少 YAML description 字段；12 个碎片文件缺少 YAML frontmatter；12 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 确认是否存在重复技能；若重复，保留一份并删除冗余副本。
+- [P2] SGR-article-card-to-bitable | `article-card-to-bitable` | warning | status=open | 出现5次
+  - 问题: SKILL.md 行数 228 超过警告阈值 200
   - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
-- [P2] SGR-knowbster | `knowbster` | warning | status=reopened | 出现20次
-  - 问题: SKILL.md 行数 307 超过警告阈值 200；SKILL.md 体积 8792B 超过警告阈值 8192B；大文件但没有 references/ 目录
+- [P2] SGR-awesome-openclaw-skills | `awesome-openclaw-skills` | warning | status=open | 出现4次
+  - 问题: SKILL.md 行数 213 超过警告阈值 200；大文件但没有 references/ 目录
   - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
-- [P2] SGR-memory-optimizer | `memory-optimizer` | warning | status=reopened | 出现20次
-  - 问题: SKILL.md 行数 249 超过警告阈值 200；大文件但没有 references/ 目录
+- [P2] SGR-bdpan-storage | `bdpan-storage` | warning | status=open | 出现5次
+  - 问题: SKILL.md 行数 223 超过警告阈值 200；大文件但没有 references/ 目录
   - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
-- [P2] SGR-openclaw-mem | `openclaw-mem` | warning | status=reopened | 出现20次
-  - 问题: SKILL.md 行数 215 超过警告阈值 200；大文件但没有 references/ 目录
-  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
-- [P2] SGR-openclaw-model-governor | `openclaw-model-governor` | warning | status=open | 出现3次
+- [P2] SGR-bdpan-video-summary | `bdpan-video-summary` | warning | status=open | 出现10次
   - 问题: 1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-browser-use-agent | `browser-use-agent` | warning | status=open | 出现5次
+  - 问题: 缺少 YAML description 字段；1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-claude-token-optimizer | `claude-token-optimizer` | warning | status=open | 出现6次
+  - 问题: SKILL.md 行数 207 超过警告阈值 200；缺少 YAML description 字段；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-deep-research | `deep-research` | warning | status=open | 出现11次
+  - 问题: SKILL.md 行数 210 超过警告阈值 200；SKILL.md 体积 8702B 超过警告阈值 8192B
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-dogfood | `dogfood` | warning | status=open | 出现10次
+  - 问题: 1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-financial-report-reading | `financial-report-reading` | warning | status=reopened | 出现7次
+  - 问题: 2 个碎片文件缺少 YAML frontmatter；2 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-humanizer-zh | `humanizer-zh` | warning | status=open | 出现10次
+  - 问题: 14 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-ljg-travel | `ljg-travel` | warning | status=open | 出现4次
+  - 问题: SKILL.md 行数 238 超过警告阈值 200；SKILL.md 体积 8701B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-llm-wiki | `llm-wiki` | warning | status=open | 出现9次
+  - 问题: 1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-llm-wiki-full | `llm-wiki-full` | warning | status=open | 出现8次
+  - 问题: SKILL.md 行数 316 超过警告阈值 200；2 个碎片文件缺少 YAML frontmatter；2 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-memos-memory-guide | `memos-memory-guide` | warning | status=open | 出现9次
+  - 问题: SKILL.md 行数 238 超过警告阈值 200；SKILL.md 体积 14241B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-miniqmt-skill | `miniqmt-skill` | warning | status=open | 出现10次
+  - 问题: 18 个碎片文件缺少 YAML frontmatter；18 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-neat-freak | `neat-freak` | warning | status=open | 出现9次
+  - 问题: SKILL.md 体积 11058B 超过警告阈值 8192B；2 个碎片文件缺少 YAML frontmatter；2 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-official-document-skill-evolution | `official-document-skill-evolution` | warning | status=open | 出现10次
+  - 问题: SKILL.md 行数 374 超过警告阈值 200；SKILL.md 体积 9950B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-official-document-writing | `official-document-writing` | warning | status=open | 出现10次
+  - 问题: 40 个碎片文件缺少 YAML frontmatter；50 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-planning-with-files | `planning-with-files` | warning | status=open | 出现10次
+  - 问题: SKILL.md 行数 264 超过警告阈值 200；SKILL.md 体积 8322B 超过警告阈值 8192B；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-skill-evolution-system-design | `skill-evolution-system-design` | warning | status=open | 出现4次
+  - 问题: SKILL.md 行数 345 超过警告阈值 200；SKILL.md 体积 12413B 超过警告阈值 8192B；3 个碎片文件缺少 YAML frontmatter；3 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-skill-governor | `skill-governor` | warning | status=open | 出现8次
+  - 问题: 5 个碎片文件缺少 YAML frontmatter；15 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-skill-graph-auditor | `skill-graph-auditor` | warning | status=open | 出现7次
+  - 问题: 1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-skill-wiki-evolver | `skill-wiki-evolver` | warning | status=open | 出现5次
+  - 问题: SKILL.md 行数 300 超过警告阈值 200；SKILL.md 体积 9054B 超过警告阈值 8192B；1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-stock-analysis-skill | `stock-analysis-skill` | warning | status=open | 出现2次
+  - 问题: SKILL.md 行数 204 超过警告阈值 200；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-tdx-main-formula-generator | `tdx-main-formula-generator` | warning | status=open | 出现10次
+  - 问题: 8 个碎片文件缺少 YAML frontmatter；8 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-tool-call-repair | `tool-call-repair` | warning | status=open | 出现3次
+  - 问题: 1 个碎片文件缺少 YAML frontmatter；1 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-trading-agents-cn | `trading-agents-cn` | warning | status=reopened | 出现12次
+  - 问题: 19 个碎片的 description 质量不达标（占位符或机械截取）
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-trend-aggregator | `trend-aggregator` | warning | status=open | 出现4次
+  - 问题: SKILL.md 行数 209 超过警告阈值 200；大文件但没有 references/ 目录
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-wang-yangming-perspective | `wang-yangming-perspective` | warning | status=reopened | 出现6次
+  - 问题: SKILL.md 行数 226 超过警告阈值 200；SKILL.md 体积 8987B 超过警告阈值 8192B
+  - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
+- [P2] SGR-wechat-reader | `wechat-reader` | warning | status=open | 出现4次
+  - 问题: SKILL.md 行数 227 超过警告阈值 200；大文件但没有 references/ 目录
   - 建议动作: 创建 references/ 并拆出示例与长段说明，控制 SKILL.md 体积。
 
 ## 已关闭工单
+- SGR-baoyu-image-gen | `baoyu-image-gen` | status=resolved-auto | resolved_at=2026-03-26T03:00:15+08:00
+- SGR-moonkite-maliang | `moonkite-maliang` | status=resolved-auto | resolved_at=2026-03-26T03:00:15+08:00
+- SGR-official-document-writing.backup.root | `official-document-writing.backup.root` | status=resolved-auto | resolved_at=2026-04-29T16:47:02+08:00
 - SGR-self-improvement | `self-improvement` | status=resolved-auto | resolved_at=2026-02-26T21:26:17+08:00
+- SGR-agent-browser-clawdbot | `agent-browser-clawdbot` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-agent-evolution-ledger | `agent-evolution-ledger` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-autonomous-ai-agents | `autonomous-ai-agents` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-catalog-hot-swap | `catalog-hot-swap` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
 - SGR-crawler-search | `crawler-search` | status=resolved-auto | resolved_at=2026-03-14T03:00:03+08:00
+- SGR-creative | `creative` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-devops | `devops` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-dinox-adapter | `dinox-adapter` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
+- SGR-email | `email` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
 - SGR-feishu-doc | `feishu-doc` | status=resolved-auto | resolved_at=2026-03-12T03:01:02+08:00
+- SGR-feishu-memos-integration | `feishu-memos-integration` | status=resolved-auto | resolved_at=2026-04-29T16:47:02+08:00
+- SGR-gaming | `gaming` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-github | `github` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-ima-skill | `ima-skill` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-knowbster | `knowbster` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-ljg-card | `ljg-card` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
+- SGR-ljg-paper | `ljg-paper` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-ljg-plain | `ljg-plain` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
+- SGR-ljg-relationship | `ljg-relationship` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-ljg-roundtable | `ljg-roundtable` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
+- SGR-ljg-skill-map | `ljg-skill-map` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
+- SGR-ljg-word | `ljg-word` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
+- SGR-ljg-writes | `ljg-writes` | status=resolved-auto | resolved_at=2026-04-15T03:01:07+08:00
+- SGR-mcp | `mcp` | status=resolved-auto | resolved_at=2026-05-03T03:00:32+08:00
+- SGR-media | `media` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-memory-optimizer | `memory-optimizer` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-nuwa-skill | `nuwa-skill` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-openclaw-mem | `openclaw-mem` | status=resolved-auto | resolved_at=2026-04-11T03:03:48+08:00
+- SGR-openclaw-model-governor | `openclaw-model-governor` | status=resolved-auto | resolved_at=2026-04-17T03:00:34+08:00
+- SGR-orchestration-frontdoor-shared | `orchestration-frontdoor-shared` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
 - SGR-proactive-agent | `proactive-agent` | status=resolved-auto | resolved_at=2026-03-03T22:18:33+08:00
+- SGR-productivity | `productivity` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-red-teaming | `red-teaming` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-research | `research` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
 - SGR-self-improving-agent | `self-improving-agent` | status=resolved-auto | resolved_at=2026-03-03T22:18:33+08:00
-- SGR-trading-agents-cn | `trading-agents-cn` | status=resolved-auto | resolved_at=2026-03-03T22:18:33+08:00
+- SGR-social-media | `social-media` | status=resolved-auto | resolved_at=2026-05-08T03:00:41+08:00
+- SGR-task-ledger-update | `task-ledger-update` | status=resolved-auto | resolved_at=2026-04-09T03:00:45+08:00
 
 ## 执行说明
 - 每日审计后运行本同步器，自动刷新工单状态。

@@ -18,3 +18,13 @@
 2026-04-02 06:16 | heartbeat | checked fragments/trigger/context/task-graph/dream-log | no fragment merge needed; trigger healthy through 06:00; context 29%; disk 79%; trend heartbeat ok; auto-updated task-graph phase for autodream-v2-evolution after today dream_v2 done.
 2026-04-02 08:07:44 +0800 | heartbeat | context=29% | trigger=ok@2026-04-02T08:00:00+08:00 watchdog=healthy | disk=79% | task_graph=no-action
 [2026-04-02 09:27 Asia/Shanghai] heartbeat: reviewed task-graph; no autonomous phase change. general-agent tasks either waiting on user confirmation (party-branch-reading-list), external/API recovery (skill-audit-remediation), or new source material (dinox-shared-knowledge-base).
+[2026-04-02 15:06 CST] heartbeat自检：task-graph已检查；general-agent名下任务当前无可立即推进的新动作（skill-audit-remediation待API恢复，party-branch-reading-list已产出可报送版），无状态变更。
+[2026-04-02 16:04 Asia/Shanghai] heartbeat: checked task-graph; no autonomous phase change. general-agent/all tasks remain either blocked pending API recovery, waiting for user-facing use, or awaiting new source material.
+2026-04-02 19:35:23 +0800 | heartbeat checked task-graph: general-agent/all tasks reviewed; no immediately actionable next step beyond existing wait states or user-triggered delivery.
+2026-04-04 22:05 CST | heartbeat self-check: trigger healthy, context 20% no flush, no same-day memory fragments, task-graph reviewed with no new actionable phase change.
+[2026-04-05 04:12 CST] heartbeat check: task-graph reviewed; no actionable phase change for general-agent/all-owned tasks (skill-audit-remediation blocked pending API recovery; party-branch-reading-list already in deliverable-ready state; dinox/autodream require no immediate manual intervention).
+2026-04-05 08:15 CST heartbeat: trigger链路正常；context=20%；task-graph复核完成，无需自动推进（skill-audit待API恢复，Dinox待新产出，书单稿已可报送）。
+2026-04-05 10:07 CST heartbeat: trigger healthy, context 21%%, task-graph reviewed; no immediate heartbeat-sized phase change for general-agent/all tasks.
+2026-04-06 16:07 CST heartbeat: trigger=ok watchdog=healthy session_context=28%% flush=no task_graph=no_state_change notes=party-branch-reading-list_due_2026-04-07_ready_for_submission
+2026-04-07 16:34 CST | heartbeat check | trigger_log_fresh=1 | context_pct=27 | task_graph_checked=1 | action=none
+[2026-04-09 20:15 CST] heartbeat: fragments=0; trigger=ok@2026-04-09T20:00:02+08:00 watchdog=healthy; context=29%% no flush; disk=43%%; dream_v2 already logged today; task-graph reviewed, no safe autonomous phase change for general-agent/all tasks.

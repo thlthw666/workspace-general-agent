@@ -3,10 +3,7 @@ lifecycle: P1
 
 # Shared Memory Pointer
 
-- Workspace: `workspace-general-agent`
 - Shared path: `/root/.openclaw/shared-memory`
-- Shared abstract: `/root/.openclaw/shared-memory/.abstract`
-- Shared index: `/root/.openclaw/shared-memory/Index.md`
-- Local audit report: `/root/.openclaw/workspace-general-agent/reports/memory-mece/memory-mece-audit-2026-04-08.md`
-- Rule: 跨代理稳定且去敏后的结论进入 shared-memory；原始上下文、碎片记录与执行细节保留在本地 memory/ 与 memory-system/。
-- Fragment policy: `YYYY-MM-DD-HHMM.md` 先并入同日主文件，再归档到 `memory/archive/merged-fragments/YYYY-MM/`。
+- Index file: `/root/.openclaw/shared-memory/.abstract`
+- Rule: 跨 Agent 的稳定结论写入 shared-memory；原始私密上下文保留在各自本地 memory。
+- Compatibility: 现有 `memory_search` 默认只检索当前 workspace 的 `memory/*.md`，因此保留本指针文件用于可发现性。
